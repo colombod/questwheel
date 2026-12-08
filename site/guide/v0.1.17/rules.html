@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111923">
+  <meta name="color-scheme" content="dark">
+  <title>Rules coverage · Firmware 0.1.17 · Questwheel</title>
+  <link rel="stylesheet" href="../../guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to guide</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="../../index.html"><img src="../../dragon-eye.jpg" alt="" width="42" height="42"><span>Questwheel</span></a>
+      <details class="guide-menu" open><summary>Guide menu</summary><nav aria-label="Guide navigation"><a href="install.html">Updates &amp; recovery</a><a href="index.html">Manual</a><a href="features.html">Features</a><a href="rules.html" aria-current="page">Rules</a><a class="usb-link" href="../../usb/index.html">USB installer</a></nav></details>
+      <script>
+        const menu = document.querySelector(".guide-menu");
+        const narrow = matchMedia("(max-width: 58rem)");
+        function fitMenu() { menu.open = !narrow.matches; }
+        fitMenu(); narrow.addEventListener("change",fitMenu);
+        menu.addEventListener("keydown",event => { if (narrow.matches && event.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); } });
+      </script>
+    </div>
+  </header>
+  <main id="main"><header class="chapter"><div><p>Firmware 0.1.17</p><h1 id="which-dd-rules-does-my-dial-use">Which D&amp;D rules does my dial use?</h1></div><img src="screens/guide/saves.png" width="112" height="112" alt=""></header><div class="reading-layout">
+  <article class="reading">
+<p>The dial supports player characters built with <strong>D&amp;D fifth edition</strong>, using the <strong>2014 or 2024 rules</strong>, including mixed sheets. The version of each class, spell or feature on your saved sheet determines which supported rule applies. There is no global edition setting. Earlier D&amp;D editions and other tabletop systems need a different rules engine.</p>
+<p>For a character created in Setup, enter the totals your table uses. The dial applies those modifiers, rolls entered attack and damage dice, tracks HP and spends configured slots or counters. A class or spell name on a local sheet is a label. Resolve its individual effects at the table. The feature-specific automation below uses recognized data on linked sheets.</p>
+<h2 id="what-happens-when-i-use-a-feature">What happens when I use a feature?</h2>
+<ul>
+<li><strong>The dial calculates or spends.</strong> Spin for an Arcana check to roll with your imported modifier. Cast <em>Eldritch Blast</em> as a Warlock 4 / Sorcerer 2 and the dial offers two beams because your total character level is 6. Cast a spell using a recognized slot or feature and the preview shows what you will spend.</li>
+<li><strong>The dial prompts and you decide.</strong> Record Bardic Inspiration under <strong>Effects</strong> to see it on eligible rolls. You decide when the effect applies. A Cartographer’s Guided Precision reminder leaves the target and once-per-turn use to you.</li>
+<li><strong>Your table resolves the rest.</strong> A spell may display a save DC and damage dice. The target rolls its save and your table applies the outcome. Track general Concentration, conditions, Hit Dice and initiative order separately. A homebrew action can show its imported dice without automating the rest of its description.</li>
+</ul>
+<h2 id="rulebooks-and-expansions">Rulebooks and expansions</h2>
+<p>Find the source of the <strong>specific feature</strong> on your sheet. The table lists individual mechanics supported from each book. An imported name or description alone cannot grant a weapon bonus, spend a charge or apply an effect.</p>
+<table>
+<thead>
+<tr>
+<th>Book on your sheet</th>
+<th>What the dial handles</th>
+<th>What you handle at the table</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Player’s Handbook (2014)</strong> and corresponding Basic Rules</td>
+<td>Six ability checks, 18 skills, six saves, proficiency, advantage and disadvantage. HP, death saves and stabilization. Imported weapon attacks, supported armor and shields, regular and Pact slots, Font of Magic, Metamagic costs and legacy Sorcerous Restoration.</td>
+<td>Apply situational effects and adjudicate targets. Legacy Twinned Spell has a point cost in <strong>Magic</strong>. You decide whether the spell qualifies. The dedicated Armor of Agathys ward requires the revised spell. <a href="https://www.dndbeyond.com/sources/dnd/phb-2014">2014 PHB</a></td>
+</tr>
+<tr>
+<td><strong>Player’s Handbook (2024)</strong> and Free Rules</td>
+<td>The same core rolls, HP, death saves and gear. Revised Sorcerer slot creation, Sorcerous Restoration, eligible Twinned casts, and the Agathys ward. The Warlock’s imported grants can enable Pact Magic, Pact Weapon, Armor of Shadows and Agonizing Blast.</td>
+<td>Track Hit Dice, initiative order, conditions and general Concentration on your sheet. Many classes use the common roll and casting features without dedicated class-resource counters. <a href="https://www.dndbeyond.com/sources/dnd/phb-2024">2024 PHB</a></td>
+</tr>
+<tr>
+<td><strong>Xanathar’s Guide to Everything</strong></td>
+<td>For the legacy Hexblade, Hex Warrior’s designated weapon can use the granted attack ability when the sheet enables Hex Weapon, marks the equipped item, and the character is proficient with it. The Two-Handed property disqualifies this selection.</td>
+<td>Track Hexblade’s Curse and other subclass effects. Hex Weapon and Pact Weapon are separate grants. An old weapon mark alone grants neither bonus. <a href="https://www.dndbeyond.com/sources/dnd/xgte">Xanathar’s</a></td>
+</tr>
+<tr>
+<td><strong>Tasha’s Cauldron of Everything</strong></td>
+<td>Legacy Artificer spells and slots use sheet data. For a Sorcerer who learned them, <strong>Magic</strong> can spend the cost of Seeking Spell or Transmuted Spell.</td>
+<td>Resolve the reroll or change of damage type yourself. Manage legacy Infuse Item, item charges and specialist abilities on the sheet. <a href="https://www.dndbeyond.com/sources/dnd/tcoe">Tasha’s</a></td>
+</tr>
+<tr>
+<td><strong>Eberron: Rising from the Last War</strong></td>
+<td>The legacy Artificer uses the common class slot table, casting ability, and imported spell and action entries.</td>
+<td>Track legacy Flash of Genius uses, infusions and specialist resources. A legacy Artificer does not receive the revised class’s recovery rules. <a href="https://www.dndbeyond.com/sources/dnd/erftlw">Rising from the Last War</a></td>
+</tr>
+<tr>
+<td><strong>Eberron: Forge of the Artificer</strong></td>
+<td>The revised Artificer has multiclass slot rounding, Flash of Genius spending and recovery, and Cartographer’s two ways to cast <em>Faerie Fire</em>. Guided Precision supplies reminders. The feature table below gives the level and rest conditions.</td>
+<td>Track replicated items, stored spells, map placement, companions and Guided Precision’s turn and target. Alchemist, Armorer, Artillerist and Battle Smith can use eligible base-class features. Their specialist mechanics have no dedicated counters. <a href="https://www.dndbeyond.com/sources/dnd/efota">Forge of the Artificer</a></td>
+</tr>
+<tr>
+<td><strong>Arcana Unleashed</strong></td>
+<td>A Vestige Patron Warlock sheet imports through the ordinary checks, spells, actions and equipment paths. Recognized dice and modifiers work on those entries.</td>
+<td>Run the vestige and patron-specific effects from the sheet. The patron name alone grants no Pact Weapon benefit on the dial. <a href="https://www.dndbeyond.com/sources/dnd/au">Arcana Unleashed</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Weapon attacks.</strong> Core Fighter, Barbarian, Ranger, Paladin and Monk attacks use class levels for Extra Attack. For 2014 and 2024 Paladins and Monks, the dial resolves eligible Smite or Flurry payments, weapon damage and critical dice. Players decide the target and hit outcome. Masteries, opportunity attacks and subclass-specific riders remain table decisions. <a href="index.html#resolve-a-weapon-attack">Worked martial turns</a></p>
+<p><strong>Other sources.</strong> The importer accepts recognized entries regardless of the source book. A feat, magic item or homebrew action may therefore appear and have rollable dice. Its presence establishes only the displayed roll or cost. Unresolved entries can say <strong>Check your sheet</strong>. The Dungeon Master’s Guide, Monster Manual, other settings, playtest material and third-party books have no separately verified book-wide support here.</p>
+<p><strong>Reading a mixed-edition sheet.</strong> A character can have a revised Sorcerer class and a legacy spell. The class determines Sorcery Point costs and recovery. The spell’s own record determines which spell-specific effect the dial can run. For example, choosing the legacy <em>Armor of Agathys</em> leaves its temporary HP and retaliation to the player, even on a revised character. The common roll and casting rules are drawn from the <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014">2014 Basic Rules</a> and <a href="https://www.dndbeyond.com/sources/dnd/br-2024">2024 Free Rules</a>.</p>
+<h2 id="which-spells-have-their-own-rules">Which spells have their own rules?</h2>
+<table>
+<thead>
+<tr>
+<th>Imported spell version</th>
+<th>Additional behavior beyond the common spell roller</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Eldritch Blast</em>, both editions</td>
+<td>One attack per beam. The second, third and fourth beams arrive at <strong>total character levels 5, 11 and 17</strong>. A Warlock 4 / Sorcerer 2 gets two. An imported Agonizing Blast damage bonus applies to each beam that hits.</td>
+</tr>
+<tr>
+<td><em>Magic Missile</em>, both editions</td>
+<td>Two darts plus the slot level. A level 2 slot gives four darts. Players whose table uses a shared damage roll can reuse the displayed result.</td>
+</tr>
+<tr>
+<td><em>Mage Armor</em> and <em>Shield</em>, both editions</td>
+<td>Supported self-casts update AC. Body armor prevents Mage Armor. Armor of Shadows can supply the self-only at-will cast. Advance game time for expiry. Resolve Shield’s protection from <em>Magic Missile</em> at the table.</td>
+</tr>
+<tr>
+<td><em>Armor of Agathys</em>, 2024</td>
+<td>Track the one-hour ward, temporary HP choice, overlapping castings, and cold retaliation on a qualifying melee hit. Enter damage after reductions. With a confirmed HP maximum, the dial subtracts overflow from ordinary HP.</td>
+</tr>
+<tr>
+<td><em>Sorcerous Burst</em>, <em>Chromatic Orb</em> and <em>Witch Bolt</em>, 2024</td>
+<td>Respectively add bounded extra dice on maximum faces, flag matching dice for a possible leap, and keep the follow-up damage from doubling on a critical. The player resolves targets and ongoing effects.</td>
+</tr>
+<tr>
+<td><em>Faerie Fire</em>, 2024, on an eligible Forge Cartographer</td>
+<td>Distinguish the slot cast from the feature-use cast and display the applicable concentration reminder.</td>
+</tr>
+</tbody>
+</table>
+<p>Other spells can use their imported attack bonus or save DC, damage or healing dice, casting modifier and supported upcast increments. A target’s saving throw, a conditional rider or a resource with no recognized counter still needs the player.</p>
+<h2 id="published-supplements-and-class-versions">Published supplements and class versions</h2>
+<p>The engine uses the class, unlocked feature and spell grant on the accepted character sheet. The 2014 and revised versions of a class can coexist in the library. For multiclass slots the importer reads the divisor and rounding direction from each casting class or subclass. A level 3 Forge Artificer plus a level 2 Wizard has four level 1 slots and three level 2 slots. A level 3 legacy Paladin plus the same Wizard has four and two. A separate Warlock pool remains available for Pact Magic. An unknown multiclass rounding rule sends slot expenditure to sheet review. <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/customization-options#Multiclassing">2014 multiclassing</a> · <a href="https://www.dndbeyond.com/sources/dnd/br-2024/creating-a-character#Multiclassing">2024 multiclassing</a> · <a href="https://www.dndbeyond.com/api/config/json">D&amp;D Beyond class configuration</a></p>
+<table>
+<thead>
+<tr>
+<th>Forge Artificer feature</th>
+<th>Behavior on the dial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flash of Genius (Artificer 7)</td>
+<td>The player confirms a failed check or save and an available Reaction. The dial adds the Intelligence modifier, with a minimum bonus of +1, and spends one use. The same pool is available from Actions for another creature's roll.</td>
+</tr>
+<tr>
+<td>Advanced Artifice (14) and Soul of Artifice (20)</td>
+<td>A Long Rest restores all uses. A Short Rest restores one with Refreshed Genius, or all with Magical Guidance and at least one attuned magic item on the accepted sheet.</td>
+</tr>
+<tr>
+<td>Cartographer Spells and Mapping Magic</td>
+<td>The two grants of <em>Faerie Fire</em> keep separate sources. The ordinary casting spends an eligible slot. Mapping Magic spends one of its own uses, based on Intelligence with a minimum of one, and recharges on a Long Rest.</td>
+</tr>
+<tr>
+<td>Guided Precision</td>
+<td>Eligible spell and attack details remind the player of the once-per-turn damage adjustment. <em>Faerie Fire</em> details show its protection against losing Concentration from damage. The player tracks the turn, affected target and optional damage adjustment.</td>
+</tr>
+<tr>
+<td>Item and map features</td>
+<td>The Actions page shows entries supplied by the sheet. Replicated-item inventory, charge and drain transactions, Spell-Storing Item charges, deployed maps and subclass companions still require the sheet.</td>
+</tr>
+</tbody>
+</table>
+<p>Tap <strong>Undo</strong> to reverse the latest recorded spend or rest. If you gain a feature on Beyond, refresh the sheet and review the change. <a href="index.html#playing-a-forge-artificer">Play a Forge Artificer on the dial</a></p>
+<p>If a rule you use at the table is missing, tell us which edition and book it comes from and what you would expect to happen on the dial. <a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a rule or feature</a></p></article>
+    <aside class="contents" aria-label="Section navigation">
+    <details open>
+      <summary>On this page</summary>
+      <nav aria-label="Page contents"><ul>
+<li><a href="#which-dd-rules-does-my-dial-use" id="toc-which-dd-rules-does-my-dial-use">Which D&amp;D rules does my dial use?</a>
+<ul>
+<li><a href="#what-happens-when-i-use-a-feature" id="toc-what-happens-when-i-use-a-feature">What happens when I use a feature?</a></li>
+<li><a href="#rulebooks-and-expansions" id="toc-rulebooks-and-expansions">Rulebooks and expansions</a></li>
+<li><a href="#which-spells-have-their-own-rules" id="toc-which-spells-have-their-own-rules">Which spells have their own rules?</a></li>
+<li><a href="#published-supplements-and-class-versions" id="toc-published-supplements-and-class-versions">Published supplements and class versions</a></li>
+</ul></li>
+</ul></nav>
+    </details>
+    <script>
+      if (window.matchMedia('(max-width: 58rem)').matches) {
+        document.currentScript.previousElementSibling.open = false;
+      }
+    </script>
+  </aside>
+  </div>
+</main>
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <a class="footer-brand" href="../../index.html">Questwheel</a>
+      <div><a href="../../index.html#hardware">Hardware &amp; ports</a><a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a feature</a><a href="https://github.com/colombod/questwheel/releases">Releases</a><a href="https://github.com/colombod/questwheel">Source on GitHub</a></div>
+    </div>
+    <p class="independence">Questwheel is an independent fan project. It is not affiliated with or endorsed by Wizards of the Coast.</p>
+  </footer>
+</body>
+</html>

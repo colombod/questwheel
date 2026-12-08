@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111923">
+  <meta name="color-scheme" content="dark">
+  <title>Player manual · Firmware 0.1.16 · Questwheel</title>
+  <link rel="stylesheet" href="../../guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to guide</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="../../index.html"><img src="../../dragon-eye.jpg" alt="" width="42" height="42"><span>Questwheel</span></a>
+      <details class="guide-menu" open><summary>Guide menu</summary><nav aria-label="Guide navigation"><a href="install.html">Updates &amp; recovery</a><a href="index.html" aria-current="page">Manual</a><a href="features.html">Features</a><a href="rules.html">Rules</a><a class="usb-link" href="../../usb/index.html">USB installer</a></nav></details>
+      <script>
+        const menu = document.querySelector(".guide-menu");
+        const narrow = matchMedia("(max-width: 58rem)");
+        function fitMenu() { menu.open = !narrow.matches; }
+        fitMenu(); narrow.addEventListener("change",fitMenu);
+        menu.addEventListener("keydown",event => { if (narrow.matches && event.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); } });
+      </script>
+    </div>
+  </header>
+  <main id="main"><p class="archive-notice">Archived guide for firmware 0.1.16. <a href="../v0.1.17/index.html">See the current guide</a>.</p><header class="chapter"><div><p>Firmware 0.1.16</p><h1 id="player-manual">Player manual</h1></div><img src="screens/guide/skills.png" width="112" height="112" alt=""></header><div class="reading-layout">
+  <article class="reading">
+<p><a href="install.html">Install, update or restore your dial</a> · <a href="features.html">What the dial can do</a> · <a href="#gesture-reference">Gesture reference</a></p>
+<p><strong>Start at the character sheet.</strong> Tap <strong>Dice</strong> at the lower edge of the portrait whenever you want a handful of dice. Swipe sideways or turn the ring to change the two shortcuts beside it. Swipe upward to go back one screen.</p>
+<table>
+<thead>
+<tr>
+<th>Turn the ring to reach</th>
+<th>On the sheet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checks and Saves</td>
+<td>Choose a skill, ability check or saving throw.</td>
+</tr>
+<tr>
+<td>Spells and Actions</td>
+<td>Open your spellbook or use an attack.</td>
+</tr>
+<tr>
+<td>Magic and Rest</td>
+<td>Spend class resources or preview a rest.</td>
+</tr>
+<tr>
+<td>Health and Effects</td>
+<td>Adjust hit points or track a roll reminder.</td>
+</tr>
+<tr>
+<td>Pack and Turn</td>
+<td>Use an item or track your actions this turn.</td>
+</tr>
+</tbody>
+</table>
+<p>The skill selector, spell list, Forge, Health, Effects, Pack and Turn illustrations are Mac renders of the dial screens using example characters. Other play screens were captured on the dial. Phone illustrations show the English setup with example data. Your own sheet supplies the totals and available options.</p>
+<h2 id="gesture-reference">Gesture reference</h2>
+<p><strong>Swipe up to go back.</strong> Start on the glass, slide your finger toward twelve o’clock, then lift. Start anywhere, including on the portrait or a spell. A left swipe advances to the next page or option. A right swipe shows the previous one. A downward swipe has no navigation action. Lift between gestures.</p>
+<p><img src="screens/guide/gesture-directions.png" alt="Three dial diagrams show the direction of finger travel: up for Back, left for Next and right for Previous." /></p>
+<p><strong>Try it in the spellbook.</strong> Swipe sideways on the character sheet to <strong>Spells / Actions</strong>, tap <strong>Spells</strong>, and swipe left to browse the next group. Tap a spell to open it. Swipe up once to return to its group, again to the sheet, and again to the character picker. <strong>Health</strong> opens from the <strong>Health / Effects</strong> pair.</p>
+<h3 id="from-the-character-sheet">From the character sheet</h3>
+<table>
+<thead>
+<tr>
+<th>Where you start</th>
+<th>What to do</th>
+<th>Where you land</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Character picker</td>
+<td>Turn the ring or swipe left/right to browse. Tap the portrait to open the displayed character.</td>
+<td>That character’s sheet</td>
+</tr>
+<tr>
+<td>Open sheet</td>
+<td>Swipe <strong>up</strong> to return to the character picker. For hit points, browse sideways to <strong>Health / Effects</strong> and tap <strong>Health</strong>.</td>
+<td>Character selection or hit points</td>
+</tr>
+<tr>
+<td>Open sheet</td>
+<td>Swipe left for the next pair or right for the previous pair. Turning the ring also pages. Tap a side shortcut to open it.</td>
+<td>Checks/Saves → Spells/Actions → Magic/Rest → Health/Effects → Pack/Turn</td>
+</tr>
+<tr>
+<td>Open sheet</td>
+<td>Tap the <strong>Dice</strong> control below the portrait’s center.</td>
+<td>Mixed dice tray</td>
+</tr>
+<tr>
+<td>Top status arc</td>
+<td>Tap the Wi-Fi name or power indicator on the picker or sheet. Tap the Wi-Fi switch, <strong>Language</strong> or <strong>Firmware</strong>. Turn the ring or tap <strong>− / +</strong> here to adjust the screen.</td>
+<td>Device status</td>
+</tr>
+<tr>
+<td>Bottom arc</td>
+<td>Tap <strong>Phone setup</strong> on the picker or <strong>Refresh sheet</strong> on an open sheet.</td>
+<td>Setup QR or an online check for this character</td>
+</tr>
+<tr>
+<td>Detail screen</td>
+<td>Swipe up or tap the curved <strong>Back</strong> caption. Let a roll animation finish first.</td>
+<td>The parent screen. The character picker is the root.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Open Health</th>
+<th>Make a mixed roll</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/health-awake.png" alt="Health screen with current and maximum HP, Damage and Heal" /></td>
+<td><img src="screens/guide/dice-empty.png" alt="Empty dice tray with seven die sizes around the rim" /></td>
+</tr>
+<tr>
+<td>Tap <strong>Health</strong> in the <strong>Health / Effects</strong> pair. Tap <strong>Damage</strong> or <strong>Heal</strong>, turn to set the amount, then confirm. This illustration is a firmware render.</td>
+<td>Tap a rim die to add it. Hold the same die to remove one every half-second. Lift or slide off to stop. Spin the ring or tap the center to throw the pool.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="during-play">During play</h3>
+<p>A sideways swipe browses where there are siblings, such as spell pages, slots, effects or individual beams. On a single confirmation, tap the labeled action to commit. Swiping up closes the preview. If the dial is dim, touch it or turn the ring once to wake it at your saved brightness. Lift your finger or stop the ring before your next action.</p>
+<ul>
+<li><strong>Checks and saves.</strong> In Checks, swipe sideways or turn to browse skill groups and plain ability checks. Tap the named skill, ability or save. On a ready d20, tap <strong>Adv.</strong>, <strong>Normal</strong> or <strong>Disadv.</strong> to choose the mode. Spin in either direction or tap the center to roll. Tap the result total to ready another roll. On an eligible result, tap the effect prompt and confirm the die to use. <a href="#roll-a-check-or-a-save">Checks and saves</a></li>
+<li><strong>Dice tray.</strong> Tap <strong>− Remove</strong> to subtract with each tap and <strong>+ Add</strong> to resume adding. Spin speed changes the animation. On the result, swipe sideways to see more individual faces or tap the total to edit your pool. <a href="#build-a-dice-pool">Dice tray walkthrough</a></li>
+<li><strong>Spells and actions.</strong> Swipe sideways or turn to browse entries and detail text. Tap the spell or weapon. On a cast preview, turn, swipe sideways or tap the pool chevrons to choose an eligible slot. Tap a Metamagic option to preview it and tap it again to clear it. <strong>Cast</strong> commits the displayed cost. On the resolution screen turn or tap the sides of the beam or dart count to choose a shot, then tap the roll you need. Spin on the ready roll. <a href="#cast-a-spell">Casting</a> · <a href="#use-your-equipment">Weapon attacks</a></li>
+<li><strong>Health, death saves and effects.</strong> Tap the HP counter to edit your maximum. In <strong>Damage</strong> or <strong>Heal</strong>, turn or tap the sides of the amount, then confirm. At 0 HP, open <strong>Death save</strong>, spin or tap to roll, then review and apply. Tap <strong>Stabilize</strong> when your table stabilizes you. In <strong>Effects</strong>, turn or swipe sideways to browse effects and their choices. <a href="#hit-points-death-saves-and-stabilization">Health and stabilization</a> · <a href="#received-roll-effects">Received effects</a></li>
+<li><strong>Magic, rests and defenses.</strong> Tap a conversion or rest to preview it. Where a selector is shown, turn, swipe sideways or tap its sides to change the choice. Confirm the spend or tap <strong>Finish rest</strong>. In <strong>Actions → Defenses</strong>, tap AC for equipment or temporary HP for its adjustment. Turn to set damage or elapsed time, then confirm. <a href="#sorcery-points-and-metamagic">Sorcery Points</a> · <a href="#short-and-long-rests">Rests</a> · <a href="#track-a-defensive-spell">Defenses</a></li>
+<li><strong>Pack and Turn.</strong> Swipe sideways or turn to browse pack pages, choose a recipient or a coin denomination. Use the ring to adjust quantities. Tap the item or coin, check the preview, then confirm. <strong>Undo</strong> on the receipt reverses the recorded transaction. In <strong>Turn</strong>, tap a row to mark or correct an action, bonus action or reaction. Tap <strong>Next turn</strong> and confirm when your next turn begins. <a href="#use-your-pack-and-purse">Pack</a> · <a href="#track-your-turn">Turn</a></li>
+</ul>
+<h3 id="setup-sheet-review-and-firmware">Setup, sheet review and firmware</h3>
+<p>On the dial, swipe left for the open-page QR or right for the join-network QR. Tapping the code also switches between them. Tap the bottom <strong>Done</strong> arc or swipe up to exit. On the phone, choose the table network and tap <strong>Connect dial</strong>, or choose <strong>Connect saved</strong>. For artwork, drag the picture with one finger, adjust the Zoom slider and tap <strong>Use crop</strong>. <a href="#set-up-at-the-table">Phone setup</a> · <a href="#profile-icon-and-alternate-background">Artwork</a></p>
+<p>When a character has changed, tap <strong>Apply update</strong> to accept. Swipe up or tap <strong>Keep current</strong> to keep the cached sheet. In Device status, Language and Firmware, swipe up to return one level. Active firmware writes finish before navigation resumes. For a firmware offer, tap <strong>Install update</strong> to proceed or swipe up to dismiss the preview. <a href="#refresh-and-play-offline">Character refresh</a> · <a href="#update-the-dial-over-wi-fi">Firmware updates</a></p>
+<h2 id="use-your-pack-and-purse">Use your Pack and Purse</h2>
+<p>From the character sheet’s first pair, turn the ring one step back or swipe right to <strong>Pack / Turn</strong>. Tap <strong>Pack</strong> to see saved potions, scrolls and coins. A restored inventory or purse opens offline. If the older sheet has neither, <strong>Tap to refresh</strong> lets you import them over Wi-Fi. Review the proposed sheet changes before accepting.</p>
+<table>
+<thead>
+<tr>
+<th>Choose what to use</th>
+<th>Give a potion to an ally</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/pack-bag.png" alt="Pack showing 68 gold, three healing potions and one level-one scroll" /></td>
+<td><img src="screens/guide/pack-potion.png" alt="Potion preview with 2d4 plus 2 healing, Give to ally, 2024 bonus action and three bottles going to two" /></td>
+</tr>
+<tr>
+<td>Tap the actual stack. Swipe left or turn for additional stacks.</td>
+<td>Tap <strong>Use</strong>, then tap the recipient or turn the ring. Tap the edition to change timing. <strong>Roll &amp; use</strong> rolls once, spends the bottle and displays healing.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Drink</strong> heals you, up to your confirmed maximum. <strong>Give to ally</strong> shows how much the other player should heal. If you are at 0 HP and an ally uses a bottle from your pack on you, select <strong>Ally gives me mine</strong>. You regain consciousness when healed and keep your own turn resources. If the bottle came from the ally’s pack, use <strong>Health → Heal</strong> instead. <strong>Undo</strong> on the receipt reverses the whole transaction, including HP and any tracked action.</p>
+<table>
+<thead>
+<tr>
+<th>Pay for something</th>
+<th>Read a scroll</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/pack-purse.png" alt="Spend preview showing a payment of 12 gold from 68, leaving 56" /></td>
+<td><img src="screens/guide/pack-scroll.png" alt="Level-one scroll shows class list reminder, attack and save values, and one scroll going to zero" /></td>
+</tr>
+<tr>
+<td><strong>Purse → Spend</strong> opens at one coin. Turn eleven steps for a 12 GP payment. Tap <strong>Step</strong> for increments of 10 or 100. Check the balance and confirm.</td>
+<td>Identify the spell and its casting time at the table. Tap the timing, then <strong>Use one</strong> once the scroll is consumed. The dial shows a Beyond custom item name when supplied. A level-only entry leaves the written spell to the player.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Earn</strong> records receipts and loot. Turn on the purse face to choose GP, SP, CP, EP or PP. Each denomination has its own balance. To hand over a gold piece and receive silver change, record the gold spent and the silver earned.</p>
+<p><strong>Loot and refresh.</strong> Tap an imported stack and <strong>Adjust</strong> to add or remove units. If you have no imported common healing potion, <strong>Add healing potion</strong> creates a separate local stack for bottles picked up at the table. New scrolls and other kinds of potion can be added on Beyond and imported by refreshing. If you later add the same local bottles to Beyond, reduce <strong>Table healing potions</strong> to zero to avoid counting them twice.</p>
+<p>Each character can keep ten independently adjusted imported stacks plus the local potion stack and all five balances. Untouched stacks follow the accepted sheet. An edited stack or denomination keeps its local count until Beyond matches it or you choose <strong>Use sheet</strong> on the adjustment screen and confirm. Removing an imported stack on Beyond removes its dial entry after refresh. A changed source count also ends Undo for an earlier transaction on that stack or denomination. On-dial spending never syncs back to D&amp;D Beyond.</p>
+<h2 id="track-your-turn">Track your turn</h2>
+<p><img src="screens/guide/pack-turn.png" alt="My turn with action and reaction ready, bonus action spent, and separate Finish and Next turn controls" /></p>
+<p>Tap <strong>Turn → Start turn</strong> when your turn begins. For example, cast <em>Eldritch Blast</em> as your action and roll each beam from the cast screen. The cast spends the action once. Drink a 2024 healing potion as your bonus action. Your reaction is still available for <em>Shield</em> if its trigger occurs. Mark <strong>Next turn</strong> at the start of your own next turn to recover all three. <strong>Finish</strong> ends tracking. A qualifying rest also ends tracking.</p>
+<p>For a weapon attack, mark <strong>Action</strong> for the Attack action or <strong>Reaction</strong> for an opportunity attack. Roll the weapon normally from <strong>Actions</strong>. Imported actions with a recognized timing can also be marked from their detail screen while tracking. Tap a Turn row to correct it or to account for an extra action your rules grant. Checks and saves remain available at any time. The dial leaves movement, initiative order, triggers and exceptions to the table.</p>
+<h2 id="choose-a-language">Choose a language</h2>
+<p>Tap the top arc on the character picker or sheet, then <strong>Language</strong>. Tap <strong>English</strong>, <strong>Italiano</strong> or <strong>Español</strong>. Both setup pages also offer <strong>Language</strong> in <strong>Dial preferences</strong>. The choice applies to the whole dial, survives a restart and works offline. Imported character names, classes, spell names and rules descriptions keep the wording supplied by D&amp;D Beyond. The language choice changes the controls and built-in check names. Dice, modifiers and saved characters use the same rules in every language.</p>
+<p><a id="which-dd-beyond-characters-work"></a></p>
+<h2 id="import-a-character-from-dd-beyond">Import a character from D&amp;D Beyond</h2>
+<p>In USB or phone setup, open <strong>Your characters → Import from D&amp;D Beyond</strong>. Connect the dial to Wi-Fi, paste the individual share link and choose <strong>Add to dial</strong>. Once the import finishes, you can play the saved sheet offline. To check access, open the link in a private browser window. If you see a sign-in or permission prompt, the dial cannot refresh that sheet. A link to <strong>My Characters</strong> is an account page and cannot import a roster. The player chooses and shares each character separately. The dial never asks for D&amp;D Beyond credentials.</p>
+<h2 id="create-a-local-character">Create a local character</h2>
+<p>Open <strong>Your characters</strong> in USB or phone setup. Choose <strong>Create character</strong> to enter your name, level, six ability scores and maximum HP. Expand <strong>Check and save totals</strong> for exceptions. For example, a character with Strength 16 uses +3 on Strength checks. Enter +5 for Athletics if that is the total on your sheet. Add named attacks with their attack bonuses and damage dice, spells with their levels, slot counts, or limited-use counters.</p>
+<p><img src="screens/guide/local-character-editor.png" alt="USB Setup editing Mira Fen, a level 3 wizard with 19 maximum HP and ability scores entered from her sheet." /></p>
+<p>To prepare a file before connecting a dial, open the <a href="https://colombod.github.io/questwheel/usb/character.html">web character editor</a>, enter the values and choose <strong>Download character file</strong>. Transfer the saved JSON to the computer or phone you use for setup. In <strong>Your characters</strong>, choose <strong>Import character file</strong>, open the file and review the values.</p>
+<p><img src="screens/guide/web-character-editor.webp" alt="Standalone web editor with Willow Star’s ability scores and the Download character file button." /></p>
+<p>Choose <strong>Save character</strong>, then open the character on the dial. You can do the entire setup over USB with the dial’s Wi-Fi switched off. For phone setup, join the dial’s own network and use the second QR code. An internet connection is optional.</p>
+<p><img src="screens/guide/local-character-cast.png" alt="A local character preparing to cast Lantern veil, with four first-level slots available. Captured on the dial." /></p>
+<p>Choose <strong>Export character file</strong> on the character’s row to share the starting sheet. <strong>Import character file</strong> creates a new entry. To apply a file to an existing local character, use <strong>Edit character → Load character file</strong>, review it and save. Edits keep the same character and play session. For a move between firmware versions, the <a href="install.html#export-or-import-player-data">player-data backup</a> also carries HP, spent resources, Undo, artwork and device settings.</p>
+<h2 id="set-up-from-a-computer-over-usb">Set up from a computer over USB</h2>
+<ol type="1">
+<li>Plug the powered dial into your computer with a USB data cable and open <a href="../../usb/setup.html">USB setup</a> in desktop Chrome or Edge. Click <strong>Find dials</strong> to list dials you have already allowed in this browser. For a new dial, click <strong>Choose USB port</strong> and select its Espressif USB JTAG/serial port. If the port is missing, flip the plug at the dial. Close any serial monitor using the port.</li>
+<li>Tap the top status arc on the dial to find its six-character <strong>USB dial code</strong>. Select that code in the browser. <strong>Pulse this dial</strong> sends one vibration to the selected unit. Choose <strong>Use this dial</strong> to open its characters, artwork and settings. For D&amp;D Beyond imports, open <strong>Table Wi-Fi</strong>, click <strong>Scan nearby networks</strong> and choose a network or type its name. Enter the password and choose <strong>Connect dial</strong>. The computer keeps its usual network. The dial uses its own Wi-Fi to download characters. If its radio is off, enable it in <strong>Device status</strong>.</li>
+<li>To use a saved file, choose <strong>Your characters → Import character file</strong>, select the JSON, review the values and choose <strong>Save character</strong>. To use a public sheet, paste individually accessible D&amp;D Beyond links under <strong>Your characters → Import from D&amp;D Beyond</strong> and choose <strong>Add to dial</strong>. Watch for the character’s name. Expand a character and choose <strong>Check for sheet update</strong>. When a revision changes the sheet, compare the two versions and choose <strong>Apply update</strong> or <strong>Keep current</strong>. The open row previews the saved portrait and background. Use the controls beneath either picture to change it. <a href="#profile-icon-and-alternate-background">Edit or restore the pictures</a>.</li>
+<li>Click <strong>Disconnect</strong> when finished. The dial keeps its settings. If USB setup receives no compatible firmware reply, use the two phone codes below.</li>
+</ol>
+<p><img src="screens/guide/usb-dial-picker.png" alt="Two previously authorized dials listed by USB code, firmware version and build in the computer setup page." /></p>
+<p><img src="screens/guide/desktop-setup.png" alt="USB setup with Birch’s portrait, background and the table Wi-Fi connection. Illustrated with an example character." /></p>
+<p><img src="screens/guide/usb-art-crop.png" alt="Round crop preview with a game illustration, zoom control and Use crop button in the USB setup page." /></p>
+<h2 id="set-up-at-the-table">Set up at the table</h2>
+<ol type="1">
+<li>Open <strong>Phone setup</strong> on the picker. Scan the QR code with your phone and join the dial’s network. Once the dial shows <strong>2 · Open setup</strong>, scan that second QR and tap the address to open setup in your browser. You can also type <code>http://192.168.4.1/</code> while joined. The setup network is local. If your phone asks whether to stay connected without internet, stay connected.</li>
+<li><strong>From Files.</strong> Before joining the dial, save your JSON to <strong>On My iPhone</strong> or download it for offline use. You can practice with <a href="ember-vale.questwheel.json" download="ember-vale.questwheel.json">Ember Vale’s character file</a>. Use the download link or the web editor’s <strong>Download character file</strong> button. If Files shows a Safari Web Archive under <strong>Get Info</strong>, download the JSON again. In <strong>Your characters → Import character file</strong>, browse Files, choose the JSON and check the preview. Your phone can show the preview offline. Rejoin the dial’s setup network before saving if the connection has dropped. For Ember Vale, look for level 3 and maximum HP 29. Under <strong>Character artwork</strong>, optionally choose a portrait, a background, or both. Drag and zoom each picture, then tap <strong>Use crop</strong>. Tap <strong>Save character</strong> to add the new entry, then go to step 4.</li>
+<li><strong>From D&amp;D Beyond.</strong> In <strong>Table Wi-Fi</strong>, select a nearby 2.4 GHz network or enter a hidden network manually. <strong>Show password</strong> reveals what you type. Tap <strong>Connect dial</strong> to join and save a working connection, or <strong>Save network</strong> to store credentials for later. <strong>Connect saved</strong> reuses them. To delete one, tap <strong>Forget</strong> on its row, check the network name, then tap <strong>Forget network</strong>. <strong>Cancel</strong> keeps it. Then open <strong>Your characters → Import from D&amp;D Beyond</strong>, paste one character link per line and tap <strong>Add to dial</strong>. Keep setup open to see the result. <strong>Edit link</strong> checks a replacement before changing the entry. <strong>Remove character</strong> deletes the dial’s local entry. Your D&amp;D Beyond sheet stays under your control.</li>
+<li>Tap <strong>Done</strong> on the dial. Turn the wheel or swipe to browse, then tap a portrait. Swipe up on the character sheet to return to Characters.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>1 · Join dial Wi-Fi</th>
+<th>2 · Open setup on your phone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/setup-join.png" alt="First QR screen labeled 1 · Join dial Wi-Fi" /></td>
+<td><img src="screens/guide/setup-page.png" alt="Second QR screen labeled 2 · Open setup with Done at the bottom" /></td>
+</tr>
+<tr>
+<td>Tap <strong>Phone setup</strong> and scan the join code on <strong>your own dial</strong>.</td>
+<td>Once connected, scan the <strong>second</strong> code on that same dial to open setup in your browser.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>3 · Connect the dial to table Wi-Fi</th>
+<th>4 · Add the character</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/phone-wifi.png" alt="Table Wi-Fi with the nearby network Game Night selected and the Connect dial and Save network buttons below its password field" /></td>
+<td><img src="screens/guide/phone-links.png" alt="Phone form with D&amp;D Beyond links, optional background and Add to dial" /></td>
+</tr>
+<tr>
+<td>Choose <strong>Connect dial</strong> to join now or <strong>Save network</strong> to keep it for later.</td>
+<td>Paste an individually accessible character link, tap <strong>Add to dial</strong>, and wait for the import result.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Forget a saved network.</strong> Tap <strong>Forget</strong> next to its name. In this example, <strong>Forget network</strong> removes Game Night from the dial. The Lantern stays saved.</p>
+<p><img src="screens/guide/phone-forget.png" alt="Phone asking “Forget Game Night on this dial?” with Forget network and Cancel under that row" /></p>
+<h2 id="browse-saved-characters">Browse saved characters</h2>
+<p>On the picker, the gold line immediately above the name reads <strong>Character 1 of 2</strong> when you are looking at the first of two saved characters. Turn the ring or swipe sideways to see the next name and position. Tap the portrait to play that character. A dial with one character shows <strong>1 saved character</strong>.</p>
+<p><img src="screens/guide/picker-position.png" alt="Host render of Birch on the round picker, with Character 1 of 2 above the name and Wi-Fi and power on the outer rim." /></p>
+<h2 id="profile-icon-and-alternate-background">Profile icon and alternate background</h2>
+<p>Open <strong>Your characters</strong> in either <strong>Phone setup</strong> or <strong>USB setup</strong> and select <strong>Edit artwork</strong> under the character’s name. This opens the same controls for a character imported from JSON, created on the dial’s setup page, or linked from D&amp;D Beyond. The <strong>Portrait</strong> and <strong>Background</strong> controls let you edit the pictures independently.</p>
+<table>
+<thead>
+<tr>
+<th>What you want to change</th>
+<th>What to choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The face in the center</td>
+<td>Under <strong>Portrait</strong>, choose <strong>Upload portrait</strong>. Drag and zoom in the round preview, then choose <strong>Use crop</strong>. This becomes the character’s portrait on the picker and sheet, even if their D&amp;D Beyond profile has no picture.</td>
+</tr>
+<tr>
+<td>An existing custom portrait</td>
+<td><strong>Reframe portrait</strong> opens the picture at its last zoom and position. Zoom out or drag to bring a different part of the picture into view. <strong>Replace portrait</strong> starts with a new file. <strong>Cancel</strong> keeps the current portrait.</td>
+</tr>
+<tr>
+<td>Return to the profile picture</td>
+<td>Choose <strong>Use D&amp;D Beyond portrait</strong>. The current cached icon works offline. If the linked picture has changed, keep setup open while the dial fetches it over Wi-Fi. A character with no linked picture offers <strong>Use character initial</strong>.</td>
+</tr>
+<tr>
+<td>The illustration behind the face</td>
+<td>Under <strong>Background</strong>, choose <strong>Upload background</strong>, <strong>Replace background</strong>, <strong>Reframe background</strong>, or <strong>Remove background</strong>. You can also attach a background when adding a single link.</td>
+</tr>
+</tbody>
+</table>
+<p><img src="screens/guide/character-art-edit.png" alt="Birch’s cropped portrait and full-screen background, each shown above its replace and reframe controls." /></p>
+<p>A sheet refresh preserves your custom portrait and background for that character. Both work offline. The centered portrait is a <strong>128 × 128 JPEG, up to 12 KiB</strong>. The full-screen background is a <strong>360 × 360 JPEG, up to 40 KiB</strong>. You can choose an original image up to 16 MiB. For a new picture, the dial keeps a compact copy of the whole image and its framing within that same size limit. Choose <strong>Reframe portrait</strong> or <strong>Reframe background</strong> before saving a new character or later from either setup screen. For example, choose a photo on your phone, then open USB Setup the next day to move the face to the center. Pictures saved with an older editor can be reframed within their saved square. To recover parts an older editor discarded, replace the picture once with the original.</p>
+<p>Under <strong>Dial preferences</strong>, choose <strong>Background + icon</strong>, <strong>Icon only</strong>, or <strong>Background only</strong> for the picker. The character sheet shows both layers. Removing a background returns that character to the dial’s built-in illustration.</p>
+<p><img src="screens/guide/phone-crop.png" alt="Phone crop dialog framing a dragon eye inside the circular preview, with Zoom and Use crop below it" /></p>
+<h2 id="battery-and-wi-fi">Battery and Wi-Fi</h2>
+<p>Tap the <strong>top status arc</strong> on the picker or sheet to see the full network name. <strong>Turn Wi-Fi off</strong> disables the radio, including phone setup. The dial remembers this choice across restarts. Tap <strong>Turn Wi-Fi on</strong> to reconnect. You can also reach this switch from <strong>Wi-Fi settings</strong> on the picker while offline with the radio off.</p>
+<p>At startup or after losing a connection, the dial scans for saved networks and tries the strongest visible one first. If it cannot join, it tries the others. It keeps searching when the table router appears later. A working connection stays in use. Hidden saved networks are tried in rotation when visible options are exhausted.</p>
+<table>
+<thead>
+<tr>
+<th>Connected to table Wi-Fi</th>
+<th>Radio switched off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/device-wifi.png" alt="Device status with The Lantern connected, Turn Wi-Fi off and the charger indicator and 60% screen brightness" /></td>
+<td><img src="screens/guide/device-wifi-off.png" alt="Device status with Wi-Fi off, Turn Wi-Fi on and an estimated 80% battery level above 60% screen brightness" /></td>
+</tr>
+</tbody>
+</table>
+<p>These 360 × 360 host renders show Device status. On battery, the top arc shows an estimate such as <strong>~80%</strong>. Device status labels it <strong>Estimated level</strong>. Allow up to ten seconds after unplugging for the reading to settle. The dial rounds to the nearest ten percentage points. Temperature, the installed cell and the load on it affect the estimate.</p>
+<p>With USB power detected, the dial shows <strong>⚡ On charger</strong>. Device status adds <strong>Last on battery</strong> if the dial has taken a battery reading since it started. Otherwise it shows <strong>Unplug for level</strong>. The board cannot tell how much the battery has charged while plugged in or whether charging has finished. The percentage beside <strong>Brightness</strong> is the screen setting.</p>
+<p><strong>Adjust the screen for your table.</strong> Tap the top arc, then turn the ring or tap <strong>− / +</strong> beside <strong>Brightness</strong>. Choose 20%, 40%, 60%, 80% or 100%. This percentage controls the screen. The dial remembers it after a restart, for every character.</p>
+<p>After two minutes without a touch or ring turn, a moving gold flare covers the screen and the backlight dims to 8%, on battery or USB. Tap once or turn the ring to return to the same screen at your chosen brightness. The wake gesture is consumed. If you left dice selected, lift your finger or let the ring settle, then spin again when you want to roll.</p>
+<p><img src="screens/guide/idle-flare.png" alt="Two frames of the moving flare on the idle round display. Host render of the firmware animation." /></p>
+<h2 id="refresh-and-play-offline">Refresh and play offline</h2>
+<p><strong>Taking a break.</strong> Once the dial confirms a change, you can switch it off. On startup it opens the active character’s sheet. Spent spell slots, HP and temporary HP, item counts, coins and tracked turn actions resume from the local save, including values at zero. You can continue offline. If you want a spell or an item use to count before you stop, finish its confirmation first.</p>
+<p><strong>D&amp;D Beyond → dial is a one-way import.</strong> Using a potion, spending gold or adjusting inventory on the dial never updates your Beyond profile. Checking the link leaves your local data in place. When you accept a changed sheet, an item removed on Beyond and its local adjustment disappear. A changed source quantity can also clear the previous Undo. Adjusted counts for items still on the sheet keep their local value until the source matches or you choose <strong>Use sheet</strong>.</p>
+<p>To keep a point-in-time copy before a refresh, <a href="install.html#export-or-import-player-data">export your player data over USB</a>. To carry a change back to Beyond, edit the character there yourself.</p>
+<p>Tap <strong>Refresh sheet</strong> while connected. The dial checks an available HTTP version tag first and skips rapid repeat checks. Some D&amp;D Beyond responses carry their revision inside the full sheet and require a download to compare. When a change is detected, review the old and new summaries and choose <strong>Apply update</strong> or <strong>Keep current</strong>, on the dial or phone. The cache arc shows how many KiB have arrived. The dial requests a compressed copy when available, so this count can be smaller than the full character sheet. It retries an early network interruption once. If the check fails or you decline the update, the previously saved sheet stays available offline.</p>
+<p><img src="screens/guide/phone-review.png" alt="Phone update review comparing Mira at Wizard 4 with Wizard 5, with Apply update and Keep current choices" /></p>
+<p>In this example, <strong>Apply update</strong> brings Mira’s fifth Wizard level onto the dial. <strong>Keep current</strong> leaves the fourth-level sheet ready to play.</p>
+<p>The name curves above the portrait, with total level and proficiency on the next arc out. The lower arc shows each class with its own level. Below it, the sheet shows when it was cached or the outcome of your last refresh.</p>
+<p><strong>Level</strong> is the sum of the character’s class levels. <strong>Proficiency</strong> is the bonus added when a roll uses a proficiency. A level 6 character has a proficiency bonus of +3. <a href="https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game">D&amp;D 2024 basic rules</a></p>
+<h2 id="roll-a-check-or-a-save">Roll a check or a save</h2>
+<p>Swipe sideways on the sheet or turn the ring to switch between five pairs of landmarks. On the first pair, tap <strong>Checks</strong> on the left of the portrait or <strong>Saves</strong> on the right. The six saving throws fit on one face. For a check, tap a named skill such as <strong>History</strong> or <strong>Arcana</strong>. Swipe sideways or turn the ring to browse three groups of six skills, followed by the six plain ability checks. Each shows your character’s modifier. An older cached character may need one online refresh to fill in these numbers.</p>
+<p>Choose the circumstances by touch. Tap <strong>Adv.</strong>, <strong>Normal</strong> or <strong>Disadv.</strong>. Tap the large modifier or spin in either direction. Both dice appear when two were rolled, along with the kept face, modifier and total. Tap the total to ready another roll. A Constitution save with a concentration-specific benefit shows a reminder so you can choose advantage when appropriate. An unresolved modifier shows <strong>Check your sheet</strong>.</p>
+<p>Swipe up to go back one screen, or tap the curved destination at six o’clock.</p>
+<table>
+<thead>
+<tr>
+<th>Pick the roll</th>
+<th>Read the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/saves.png" alt="Six saves around the center die with CON +2 on the right" /></td>
+<td><img src="screens/guide/save-total.png" alt="Constitution save result 8, from a d20 showing 6 plus 2, with a concentration reminder" /></td>
+</tr>
+<tr>
+<td>Tap <strong>CON +2</strong>, choose the circumstances, then spin.</td>
+<td><strong>6 + 2 = 8.</strong> Compare 8 to the DC at the table. The concentration reminder helps you decide when advantage applies.</td>
+</tr>
+</tbody>
+</table>
+<p><img src="screens/guide/skills.png" alt="Skills page three of four showing Performance, Persuasion, Religion, Sleight of Hand, Stealth and Survival around the center die" /></p>
+<p>For <strong>History</strong> or <strong>Arcana</strong>, open <strong>Checks</strong> and browse the groups. Tap the <strong>skill name</strong> to use its training and modifiers. Tap a plain ability on the fourth page when the DM calls for an ability check without a named skill.</p>
+<h2 id="hit-points-death-saves-and-stabilization">Hit points, death saves and stabilization</h2>
+<p>Open <strong>Health</strong> from the sheet’s <strong>Health / Effects</strong> pair, or choose <strong>Set maximum</strong> in Defenses. On first use choose <strong>Set maximum</strong>, check the suggested number against the full HP maximum on D&amp;D Beyond, turn the ring if needed, then confirm. If the import cannot resolve Constitution or a maximum, enter the maximum shown on the sheet. Refresh your sheet once after upgrading for the imported HP and death-save data. The preview subtracts the imported damage from your confirmed maximum. If you started offline with an old cache, use <strong>Damage</strong> or <strong>Heal</strong> to match the table. Later refreshes preserve local HP. Tap the HP number to edit the maximum after leveling. The fourth pair shows your HP on the lower sheet arc. At zero, that arc shows your condition on every pair.</p>
+<p>Open <strong>Damage</strong>, enter the amount <strong>after</strong> reductions, and choose melee or other damage and normal or critical. Temporary HP absorb damage first. <strong>Heal</strong> restores ordinary HP up to the maximum. <strong>Undo</strong> on the receipt reverses the last transaction, including any change to temporary HP or death saves.</p>
+<table>
+<thead>
+<tr>
+<th>A hit drops you to zero</th>
+<th>Your turn starts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/health-dying.png" alt="Dying at zero of 32 HP, with success and failure counts, Death save and Stabilize" /></td>
+<td><img src="screens/guide/health-save.png" alt="Death-save review with a natural nine, an eligible Bardic Inspiration die, Modifier and Record" /></td>
+</tr>
+<tr>
+<td>Tap <strong>Death save</strong> if you are still dying. A fall from positive HP ordinarily starts with zero failures, even on a critical. Excess damage at least equal to your maximum kills outright.</td>
+<td>Tap the mode if advantage or disadvantage applies, then spin or tap to roll. Tap an active effect at the top to use its die, or <strong>Modifier</strong> for other table bonuses. Tap <strong>Record</strong> once.</td>
+</tr>
+</tbody>
+</table>
+<p>A total of 10 succeeds. A <strong>natural 1</strong> gives two failures and a <strong>natural 20</strong> restores 1 HP regardless of modifiers. Three successes stabilize you. Three failures mean death. Further damage while already at 0 causes one failure, or two on a critical. Damage at least equal to your maximum at 0 causes instant death. Follow a feature that changes the outcome, such as Death Ward, at the table before recording the hit.</p>
+<table>
+<thead>
+<tr>
+<th>An ally casts <em>Spare the Dying</em></th>
+<th>An ally then restores 1 HP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/health-stable.png" alt="Stable and unconscious at zero of 32 HP with 60 game minutes until natural recovery" /></td>
+<td><img src="screens/guide/health-awake.png" alt="Awake at one of 32 HP with damage and healing available" /></td>
+</tr>
+<tr>
+<td>After the spell resolves on you, tap <strong>Stabilize</strong>. Use the same control after successful first aid. It clears both counters, leaves you unconscious at 0 and stops the saves.</td>
+<td>Tap <strong>Heal</strong>, enter the HP actually restored and confirm. You regain consciousness. Temporary HP alone leave you at 0.</td>
+</tr>
+</tbody>
+</table>
+<p>On stabilization the dial rolls <strong>1d4 game hours</strong> until natural recovery of 1 HP. Advance the clock in <strong>Actions → Defenses → Pass time</strong>. Damage before recovery breaks stability, cancels the timer and counts the failure for being hit at 0. A character first imported already stable has an unknown start time. Record <strong>Heal → 1</strong> when the table says that recovery is due. A dead character needs an actual revival effect. <strong>Revival → Return at 1 HP</strong> records that result. For a revival that gives more HP, enter the remainder with <strong>Heal</strong>.</p>
+<h2 id="received-roll-effects">Received roll effects</h2>
+<p>Open the fourth sheet pair and tap <strong>Effects</strong>. Turn the ring to the effect, tap <strong>Set</strong>, choose the version, skill or die supplied by the caster, then tap <strong>Received</strong>. Do this when the effect reaches your character. Knowing the spell, or having ordinary Inspiration checked on the sheet, does not grant a received die.</p>
+<table>
+<thead>
+<tr>
+<th>Register what you received</th>
+<th>Use it on the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/effect-bardic.png" alt="Bardic Inspiration configured as a revised d8, with the prompt After a failed D20 Test" /></td>
+<td><img src="screens/guide/effect-roll.png" alt="Apply roll effect showing Bardic Inspiration plus d8 and Failed, use die" /></td>
+</tr>
+<tr>
+<td>Here a bard gave you a <strong>2024 d8</strong>. Choose the giving bard’s die.</td>
+<td>Tap the reminder above an eligible result. If several effects apply, turn the ring to one. The dial rolls the die, adjusts the result and spends a one-use effect. On a death save, finish by tapping <strong>Record</strong>.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Received effect</th>
+<th>When the reminder appears</th>
+<th>What happens when you use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Guidance, 2014</strong></td>
+<td>One ability check, including a plain ability check</td>
+<td>Add 1d4. The effect ends on use.</td>
+</tr>
+<tr>
+<td><strong>Guidance, 2024</strong></td>
+<td>Only checks using the skill chosen when cast</td>
+<td>Add 1d4 on each qualifying roll while the spell lasts. Selecting Arcana leaves History unchanged.</td>
+</tr>
+<tr>
+<td><strong>Bardic Inspiration</strong></td>
+<td>An ability check, attack or save, including a death save</td>
+<td>Add the giving bard’s d6, d8, d10 or d12 once. For 2014, decide before the DM announces the outcome, within 10 minutes. For 2024, use it after a failure, within one hour.</td>
+</tr>
+<tr>
+<td><strong>Bless / Bane</strong></td>
+<td>An attack or saving throw, including a death save</td>
+<td>Add or subtract 1d4 on each qualifying roll during the spell. Neither changes an ordinary skill check.</td>
+</tr>
+</tbody>
+</table>
+<p>The dial allows each effect once per roll. Apply each qualifying die before settling the outcome. A natural 1 or 20 on a death save keeps its special outcome. <strong>Pass time</strong> advances the durations in game time. Use <strong>Clear</strong> immediately if the caster loses concentration or the effect ends early. Heroic Inspiration is a separate reroll and remains table-managed.</p>
+<h2 id="build-a-dice-pool">Build a dice pool</h2>
+<p>Tap <strong>Dice</strong> on your character sheet, or the central die on a check or save selector. Each visit starts with an empty tray. If this character has rolled a pool before, tap <strong>Tap for last pool</strong> to bring it back.</p>
+<table>
+<thead>
+<tr>
+<th>Start empty</th>
+<th>Choose your dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/dice-empty.png" alt="Empty tray on the Waveshare dial with seven dice around the rim and Tap for last pool in the center" /></td>
+<td><img src="screens/guide/dice-selected.png" alt="Three-count badge on d6 and one-count badge on d8, with 3d6 + 1d8 in the center" /></td>
+</tr>
+<tr>
+<td>The rim shows the seven die sizes you can tap.</td>
+<td>For <strong>3d6 + 1d8</strong>, tap <strong>d6</strong> three times and <strong>d8</strong> once.</td>
+</tr>
+</tbody>
+</table>
+<p>To remove one, hold that die for half a second. Keep holding to remove one every half second. Lift when you feel the last pulse you want. You can also tap <strong>− Remove</strong> and tap individual dice, then tap <strong>+ Add</strong> to resume adding.</p>
+<table>
+<thead>
+<tr>
+<th>Spin the ring</th>
+<th>Read the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/dice-rolling.png" alt="Physical dial during a roll, showing three green six-sided dice and one blue eight-sided die" /></td>
+<td><img src="screens/guide/dice-result.png" alt="Dial showing a total of 21 with individual results d6 5, d6 6, d6 2 and d8 8" /></td>
+</tr>
+<tr>
+<td>A faster spin makes the dice turn faster and longer. Tapping the center also rolls.</td>
+<td>This roll gave <strong>5 + 6 + 2 + 8 = 21</strong>. Tap the total to edit the same pool.</td>
+</tr>
+</tbody>
+</table>
+<p>The dial shows up to eight tumbling dice individually. For larger pools, it shows one die of each selected type with a quantity badge. Every die counts toward the total, up to 100 dice. Percentile dice show tens and units. Swipe sideways on the result to read groups of six faces.</p>
+<h2 id="look-up-spells-and-actions">Look up spells and actions</h2>
+<p>Swipe sideways on the character sheet for <strong>Spells</strong> and <strong>Actions</strong>. Wheel turns also switch the pair. Tap a landmark, swipe sideways through groups of three, and tap a name to read its details. On detail pages, swipe sideways to read more, then swipe up to return to the same group.</p>
+<p>At the top of the spellbook, <strong>Spell</strong> and <strong>Pact</strong> show slots left out of the total. <strong>Pact 1/2</strong> means one is ready and one is used. For pools of five or fewer, each filled dot is a ready slot and each hollow dot is spent. A temporary slot created with Sorcery Points counts toward the total until you spend it or finish a long rest. Open a spell to see the pools that can cast it, including higher-level slots. A cantrip shows <strong>No slot needed</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Browse the book</th>
+<th>Open a spell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/spellbook.png" alt="Spellbook with four available slots, three spells, and left and right chevrons showing page 1 of 3" /></td>
+<td><img src="screens/guide/eldritch-blast.png" alt="Eldritch Blast detail showing no slot needed, attack plus seven and two beams" /></td>
+</tr>
+<tr>
+<td>Swipe left or turn the ring for the next three spells.</td>
+<td>Tap <strong>Eldritch Blast</strong>. This character can still cast the cantrip and roll an attack for each of its two beams.</td>
+</tr>
+</tbody>
+</table>
+<p>The spellbook keeps separate grants of the same spell. It shows casting time, range, concentration, spell attack or save DC when available, and the imported effect. Actions include listed class, species and feat actions and equipped weapons.</p>
+<h3 id="use-your-equipment">Use your equipment</h3>
+<table>
+<thead>
+<tr>
+<th>Find the weapon</th>
+<th>Choose what to roll</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/actions.png" alt="Actions list showing Defenses and two equipped weapons, a quarterstaff and a handaxe" /></td>
+<td><img src="screens/guide/weapon.png" alt="Equipped plus-one quarterstaff showing a one-handed Strength attack at plus three, with Roll attack and Damage below" /></td>
+</tr>
+<tr>
+<td>Open <strong>Actions</strong>, then the equipped item.</td>
+<td>Tap <strong>Roll attack</strong> first. On a hit, tap <strong>Damage</strong>. This quarterstaff uses the character’s ordinary proficient Strength attack at <strong>+3</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>Open <strong>Actions</strong>. <strong>Defenses</strong> shows your current AC and temporary HP. Equipped weapons follow it, ahead of class and species actions. Open a weapon and tap <strong>Roll attack</strong> or <strong>Damage</strong>. A versatile weapon can switch between one and two hands when a shield is not equipped. Change your equipment on D&amp;D Beyond and refresh the character on the dial.</p>
+<p>Open <strong>Actions → your weapon</strong> to see its attack bonus, damage die and ability. A character with Pact Weapon enabled on their linked sheet gets a <strong>Bonded weapon</strong> label on the one marked weapon. If Beyond sends conflicting marks, open the equipped weapon you use and tap <strong>Choose bond → Bond weapon</strong>. You can move that choice to another marked weapon. A Hex Weapon uses its own feature and weapon selection.</p>
+<p>The dial checks saved choices against the accepted sheet, including offline. Removing the enabling feature, the mark or the equipped item clears a conflicting saved choice. An older cache with an inseparable pact bonus asks for a sheet refresh before that weapon can roll. Review an online profile change before applying it.</p>
+<p>Tap the AC number under <strong>Defenses</strong> to see your equipment. If your character has <strong>Armor of Shadows</strong> and wears no body armor, tap <strong>Mage Armor</strong> here. The preview shows your current and warded AC. Tap <strong>Cast</strong> to start eight game hours, or swipe back to cancel. With Dexterity 14 and no armor or shield, your AC goes from 12 to 15. The dial calculates both values even when your sheet has no manual bonus.</p>
+<p>The optional <strong>Sheet +N</strong> control is for an independent miscellaneous AC adjustment from D&amp;D Beyond. It starts off. If the sheet bonus represents Mage Armor, casting the spell on the dial is the only step needed.</p>
+<h3 id="track-a-defensive-spell">Track a defensive spell</h3>
+<table>
+<thead>
+<tr>
+<th>Read the equipment AC</th>
+<th>Preview the spell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/armor-base.png" alt="Unarmored equipment AC 12 with a separate optional sheet bonus of plus three" /></td>
+<td><img src="screens/guide/mage-armor.png" alt="Armor of Shadows self-cast showing At will and AC 12 increasing to 15" /></td>
+</tr>
+<tr>
+<td>Here the sheet has a manual <strong>+3</strong>. Leave it out if it represents the spell you are about to cast.</td>
+<td>Tap <strong>Cast</strong> for Armor of Shadows. This character reaches <strong>AC 15</strong> without spending a slot or counting the +3 twice.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Mage Armor</strong> on yourself sets the unarmored base to 13 + DEX for eight game hours. Worn body armor prevents it. The Armor of Shadows grant targets yourself and costs no slot. A regular grant can target an ally and spends its displayed slot. A qualifying equipped shield can still contribute AC.</li>
+<li><strong>Armor of Agathys (2024)</strong> grants 5 temporary HP per slot level. If you already have temporary HP when a casting offers a new pool, tap <strong>Keep</strong> for the current pool or <strong>Take</strong> for the spell’s pool, then <strong>Cast</strong>. The slot is spent on confirmation. The pools never add together.</li>
+<li>Each Agathys casting lasts one game hour while you have temporary HP. During an overlap the stronger casting supplies the cold damage. An equal-level recast renews that level. A weaker recast is tracked for its own hour: the dial preserves your current temporary HP during the overlap and applies the weaker cold damage if its timer outlasts the stronger one. Running out of temporary HP ends every active Agathys casting. Wearing armor or casting Mage Armor leaves Agathys active.</li>
+<li>In <strong>Defenses → Take hit</strong>, select <strong>Melee hit</strong> or <strong>Other</strong>, enter damage after reductions, and confirm. The melee hit that removes the last temporary HP still triggers cold damage. The receipt shows what the attacker takes. Overflow automatically reduces ordinary HP after you have set your maximum in Health. Tap the temporary HP on the defense face to record a replacement pool. Temporary HP alone never activate Agathys.</li>
+<li>The <strong>Shield</strong> reaction spell adds 5 AC until your next turn. Use <strong>Pass time</strong> for your next turn or a longer interval in the story. It advances spell durations in game time. Short and long rests also advance or clear tracked defenses. Remaining 2024 temporary HP can outlast the one-hour Agathys retaliation and expire on a long rest.</li>
+</ul>
+<p><img src="screens/guide/melee-receipt.png" alt="Agathys melee hit receipt showing five cold damage, zero overflow to normal HP, zero temporary HP remaining and Undo" /></p>
+<p>This hit consumed the last temporary HP. The eligible melee attacker still takes <strong>5 cold</strong>, and <strong>0</strong> carries through to ordinary HP. Tap <strong>Undo</strong> here if you recorded the wrong hit.</p>
+<h3 id="cast-a-spell">Cast a spell</h3>
+<p>Tap <strong>Cast...</strong>. Turn the ring, swipe sideways, or tap the chevrons beside the pool name to choose an eligible regular or Pact slot. The preview shows how many slots of that level are left and how many are used. Cantrips and supported at-will spells show <strong>At will</strong>. A restricted or limited-use grant can require checking your sheet. Tap <strong>Cast</strong> to spend the displayed cost.</p>
+<p>The resolution screen shows a spell attack, target save, or automatic hit. Tap <strong>Roll attack</strong> or <strong>Roll dice</strong>, then tap the center or spin. An upward swipe returns to the same cast. Tap the sides of a beam or dart count to select the next one. Each attack has its own roll. A critical doubles the damage dice and adds the flat modifier once. Toggle critical damage after confirming a critical hit. For multiple effects, touch either side of the effect line. Save-based spells with recognized half-damage text also show the halved total. Slot spending happens once, at confirmation. <strong>Undo cast</strong> returns the resources spent.</p>
+<p>Eldritch Blast uses total character level for the beam count and applies the imported Agonizing Blast modifier per hit. Magic Missile uses the confirmed slot level for the dart count and deals 1d4 + 1 per dart. Tables that share one damage roll across the darts can reuse the displayed result. Healing dice marked with the casting stat include that character’s modifier. The spell description remains available for secondary effects, target eligibility and table rulings.</p>
+<h3 id="sorcery-points-and-metamagic">Sorcery Points and Metamagic</h3>
+<p>Open <strong>Magic</strong> on the third sheet page. <strong>Slot to points</strong> previews the balance before you spend a regular or Pact slot. At Sorcerer level 2, converting a level-2 slot at 0/2 restores both points. At 1/2 it restores one. At 2/2 the dial keeps your slot. <strong>Points to slot</strong> shows the cost of creating one ordinary slot. Created slots can take you above your usual slot count and expire on a long rest. The dial uses your Sorcerer class level and edition for eligibility. <strong>Metamagic</strong> spends points on your learned options.</p>
+<p>On <strong>Cast preview</strong>, tap <strong>Distant</strong> to see the new range or <strong>Twinned</strong> to see the effective spell level and extra target. Each appears when your character knows the option and the spell qualifies. Twinned uses the 2024 rule for spells that gain a target when upcast. With 2 points available, selecting either shows <strong>2 › 1 left</strong>. Tap the same choice to clear it, tap the other to switch, or swipe up to leave. Only <strong>Cast</strong> spends the point and any selected slot together. At zero points you can still cast normally if you have the required slot. Other supported Metamagic costs are available under <strong>Magic</strong>. <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#MetamagicOptions">2024 Sorcerer rules</a></p>
+<table>
+<thead>
+<tr>
+<th>Before choosing Metamagic</th>
+<th>After tapping Twinned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/metamagic-ready.png" alt="Bane at spell level one, two Sorcery Points available, Distant and Twinned each costing one" /></td>
+<td><img src="screens/guide/metamagic-twinned.png" alt="Twinned selected on Bane with one extra target, effective level two and one Sorcery Point left after casting" /></td>
+</tr>
+<tr>
+<td>Here <strong>Bane</strong> can use either learned option.</td>
+<td>You still spend a <strong>level 1 slot</strong>. Twinned raises the spell’s effective level for the extra target. Tap <strong>Cast</strong> to spend the slot and one point.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="short-and-long-rests">Short and long rests</h3>
+<p>Open <strong>Rest</strong>, choose <strong>Short rest</strong> or <strong>Long rest</strong>, read the before-and-after counts, then tap <strong>Finish rest</strong>. A short rest restores Pact slots. An eligible 2024 Sorcerer can choose Sorcerous Restoration once per long rest, while a 2014 level 20 Sorcerer regains four spent points. A long rest restores regular and Pact slots and Sorcery Points, removes temporary created slots and readies Restoration. For a Forge Artificer, the rest preview includes any Flash of Genius or Mapping Magic uses the rest will restore. A qualifying long rest refills ordinary HP once you have confirmed your maximum. Record Hit Dice expenditure on the sheet and apply short-rest healing in Health.</p>
+<p><img src="screens/guide/long-rest.png" alt="Long rest preview showing spell slots going from four to three, Pact slots from zero to two and Sorcery Points staying at two" /></p>
+<p>Here a temporary created slot expires, so <strong>Spell slots 4 to 3</strong> is expected. Both Pact slots return. Read the counts before tapping <strong>Finish rest</strong>.</p>
+<p>Each character keeps local spending in flash. Switching characters, rebooting and refreshing a profile preserve recorded play. A fresh session starts with the source sheet’s spent counts. Use <strong>Undo</strong> on the receipt or <strong>Undo</strong> in the Rest menu to reverse the most recent stored change. Play changes stay on the dial.</p>
+<h2 id="resolve-a-weapon-attack">Resolve a weapon attack</h2>
+<h3 id="attack-with-your-equipped-weapon">Attack with your equipped weapon</h3>
+<ol type="1">
+<li>On the sheet, turn or swipe to <strong>Spells / Actions</strong> and tap <strong>Actions</strong>. Choose the equipped weapon, select the grip for a versatile weapon, then tap <strong>Roll attack</strong>.</li>
+<li>Tap <strong>Start turn</strong> if tracking is off. <strong>Attack 2</strong> means the Attack action offers two swings. Choose <strong>Attack</strong>, set advantage or disadvantage by touch, then spin. Tap the total or <strong>Resolve attack</strong> after the die settles.</li>
+<li>Compare the roll with the target at the table. Tap <strong>Miss</strong>, <strong>Hit</strong> or <strong>Critical</strong>. A natural 1 can only miss. A natural 20 hits, with <strong>Hit</strong> available if the target negates the critical. Review the damage and any Smite cost. <strong>Confirm</strong> records the swing and rolls the damage. The first swing spends the action even on a miss. The next swing uses the remaining attack.</li>
+<li><strong>Next</strong> returns to attack choices. <strong>Undo</strong> on the receipt restores the turn and resource state immediately before that swing. Return to the sheet’s <strong>Turn</strong> page to begin the next turn.</li>
+</ol>
+<h3 id="paladin">Paladin</h3>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>2014 Paladin</th>
+<th>2024 Paladin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eligible hit</td>
+<td>Melee weapon hit</td>
+<td>Melee weapon hit or damaging Unarmed Strike</td>
+</tr>
+<tr>
+<td>Payment</td>
+<td>Choose an available spell slot, including Pact Magic</td>
+<td>Choose a slot or the available level-2 feature’s free casting</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>May spend on each eligible hit</td>
+<td>Uses the bonus action. A slotted casting also checks the tracked spell-slot casting limit for this turn</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Each slot follows its own recovery rules</td>
+<td>The free casting returns on a long rest</td>
+</tr>
+</tbody>
+</table>
+<p>On the confirmation screen, tap <strong>No Smite</strong> or turn the ring to cycle through eligible payments. Tap the target type for a Fiend or Undead. Each change updates the damage formula before you commit. When no payment is eligible, the preview shows the weapon damage alone. The receipt separates the weapon damage from radiant damage. <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes#Paladin">(2014) Divine Smite</a> · <a href="https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#DivineSmite">(2024) Divine Smite</a></p>
+<p><img src="screens/guide/martial-paladin.png" alt="On-dial capture. A critical longsword hit against a Fiend or Undead previews 2d8+4 weapon damage and 6d8 radiant using a level-one slot." /></p>
+<h3 id="monk">Monk</h3>
+<p>Open <strong>Unarmed Strike</strong> to choose <strong>Attack</strong>, <strong>Bonus strike</strong> or <strong>Flurry of Blows</strong> as available. A 2014 Monk starts Flurry after taking the Attack action. Starting Flurry closes any unused swings from that action. A 2024 Monk can use Flurry first and take the Attack action afterward. The first Flurry strike spends one Ki or Focus and the bonus action. Further Flurry strikes use the same payment. From 2024 Monk level 10, Flurry grants three strikes. <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes#Monk">(2014) Monk</a> · <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Monk">(2024) Monk</a></p>
+<p><img src="screens/guide/martial-monk.png" alt="On-dial capture. A 2024 Monk&#39;s opening Flurry receipt shows the unarmed damage, remaining attacks, remaining Flurry strike and Focus." /></p>
+<p>A level-five 2024 Monk with STR 10, DEX 18 and WIS 16, wearing no armor or shield and wielding a quarterstaff, has <strong>AC 17</strong>, <strong>+7 to hit</strong> and <strong>1d8+4</strong> one-handed damage. The same 2014 Monk uses <strong>1d6+4</strong> one-handed. A shield removes the Martial Arts and Monk defense benefits. The imported equipped weapon list determines whether the Monk is wielding only eligible weapons. During a 2014 rest, tap <strong>Meditated 30 min?</strong> if the Monk met the meditation requirement to recover Ki. A 2024 short or long rest restores Focus.</p>
+<h3 id="what-the-table-decides">What the table decides</h3>
+<p>The player supplies the target, range, hit outcome, creature type, advantage sources and situational modifiers. Use the melee weapon entry for a melee swing. Resolve thrown use of that weapon, grapple, shove, opportunity attacks, special weapon mastery effects, subclasses that grant extra attacks, and other on-hit riders at the table. The dial covers ordinary Extra Attack for the core Fighter, Barbarian, Monk, Ranger and Paladin, using class levels for progression. Unknown class definitions and homebrew grants need their own rule mapping. For supported Monks, the dial picks the higher eligible attack ability and retains the larger ordinary weapon die when appropriate.</p>
+<h2 id="update-the-dial-over-wi-fi">Update the dial over Wi-Fi</h2>
+<p>On the picker or sheet, tap the <strong>top status arc → Firmware</strong>. <strong>Installed</strong> and <strong>Build ID</strong> identify the software on your dial. Tap <strong>Check now</strong> on Wi-Fi to see an offer. Read the changes, then tap <strong>Install update</strong> or swipe up to dismiss the offer. Keep the dial powered through its restart.</p>
+<p>From 0.1.15, <strong>Check now</strong> offers Questwheel 0.1.16 over Wi-Fi. After installation, <strong>Previous firmware</strong> lets you return to 0.1.15. For first installs and earlier supported builds, follow the <a href="install.html">USB installation guide</a>.</p>
+<h2 id="playing-a-forge-artificer">Playing a Forge Artificer</h2>
+<p>Open <strong>Refresh sheet</strong> and accept the update if your dial is missing a feature you gained on D&amp;D Beyond. Once your Forge Artificer has Flash of Genius, you can use it on your own roll or help another creature. For a failed check or save, tap <strong>Failed? Use reaction</strong> if you want to spend Flash of Genius. The dial keeps the die and adds your bonus. For someone else's failed roll, open <strong>Actions → Flash of Genius</strong>. Confirm that you can see the creature within range and have your Reaction available.</p>
+<p>A Cartographer can have two entries for <em>Faerie Fire</em>. Choose <strong>Cartographer Spells</strong> to spend a spell slot or <strong>Mapping Magic</strong> to spend a feature use. The cast preview shows the cost. <strong>Rest</strong> restores the appropriate uses and offers Undo. <a href="rules.html#published-supplements-and-class-versions">Supported features and sheet-managed effects</a></p>
+<table>
+<thead>
+<tr>
+<th>Spend a slot</th>
+<th>Keep the slot and spend a use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/forge-slot.png" alt="Faerie Fire cast from a first-level spell slot, with four remaining before confirmation" /></td>
+<td><img src="screens/guide/forge-mapping.png" alt="Faerie Fire cast from Mapping Magic, previewing five uses falling to four" /></td>
+</tr>
+<tr>
+<td><strong>Spell L1</strong> is the ordinary slot. Turn the ring here to see other eligible slots.</td>
+<td><strong>Mapping Magic</strong> names the feature paying for this casting. Tap <strong>Cast</strong> to confirm.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Another creature failed a check or save</th>
+<th>After using the reaction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/forge-reaction.png" alt="Flash of Genius action with plus five, five of five uses and Use reaction" /></td>
+<td><img src="screens/guide/forge-spent.png" alt="Flash of Genius after spending the reaction, showing four of five uses and Undo" /></td>
+</tr>
+<tr>
+<td>Confirm a visible creature within 30 feet and an available Reaction. Tap <strong>Use reaction</strong>.</td>
+<td>Tell the player to add <strong>5</strong> to their result. The dial records <strong>4/5</strong> uses. Tap <strong>Undo</strong> to restore the use if needed.</td>
+</tr>
+</tbody>
+</table></article>
+    <aside class="contents" aria-label="Section navigation">
+    <details open>
+      <summary>On this page</summary>
+      <nav aria-label="Page contents"><ul>
+<li><a href="#player-manual" id="toc-player-manual">Player manual</a>
+<ul>
+<li><a href="#gesture-reference" id="toc-gesture-reference">Gesture reference</a>
+<ul>
+<li><a href="#from-the-character-sheet" id="toc-from-the-character-sheet">From the character sheet</a></li>
+<li><a href="#during-play" id="toc-during-play">During play</a></li>
+<li><a href="#setup-sheet-review-and-firmware" id="toc-setup-sheet-review-and-firmware">Setup, sheet review and firmware</a></li>
+</ul></li>
+<li><a href="#use-your-pack-and-purse" id="toc-use-your-pack-and-purse">Use your Pack and Purse</a></li>
+<li><a href="#track-your-turn" id="toc-track-your-turn">Track your turn</a></li>
+<li><a href="#choose-a-language" id="toc-choose-a-language">Choose a language</a></li>
+<li><a href="#import-a-character-from-dd-beyond" id="toc-import-a-character-from-dd-beyond">Import a character from D&amp;D Beyond</a></li>
+<li><a href="#create-a-local-character" id="toc-create-a-local-character">Create a local character</a></li>
+<li><a href="#set-up-from-a-computer-over-usb" id="toc-set-up-from-a-computer-over-usb">Set up from a computer over USB</a></li>
+<li><a href="#set-up-at-the-table" id="toc-set-up-at-the-table">Set up at the table</a></li>
+<li><a href="#browse-saved-characters" id="toc-browse-saved-characters">Browse saved characters</a></li>
+<li><a href="#profile-icon-and-alternate-background" id="toc-profile-icon-and-alternate-background">Profile icon and alternate background</a></li>
+<li><a href="#battery-and-wi-fi" id="toc-battery-and-wi-fi">Battery and Wi-Fi</a></li>
+<li><a href="#refresh-and-play-offline" id="toc-refresh-and-play-offline">Refresh and play offline</a></li>
+<li><a href="#roll-a-check-or-a-save" id="toc-roll-a-check-or-a-save">Roll a check or a save</a></li>
+<li><a href="#hit-points-death-saves-and-stabilization" id="toc-hit-points-death-saves-and-stabilization">Hit points, death saves and stabilization</a></li>
+<li><a href="#received-roll-effects" id="toc-received-roll-effects">Received roll effects</a></li>
+<li><a href="#build-a-dice-pool" id="toc-build-a-dice-pool">Build a dice pool</a></li>
+<li><a href="#look-up-spells-and-actions" id="toc-look-up-spells-and-actions">Look up spells and actions</a>
+<ul>
+<li><a href="#use-your-equipment" id="toc-use-your-equipment">Use your equipment</a></li>
+<li><a href="#track-a-defensive-spell" id="toc-track-a-defensive-spell">Track a defensive spell</a></li>
+<li><a href="#cast-a-spell" id="toc-cast-a-spell">Cast a spell</a></li>
+<li><a href="#sorcery-points-and-metamagic" id="toc-sorcery-points-and-metamagic">Sorcery Points and Metamagic</a></li>
+<li><a href="#short-and-long-rests" id="toc-short-and-long-rests">Short and long rests</a></li>
+</ul></li>
+<li><a href="#resolve-a-weapon-attack" id="toc-resolve-a-weapon-attack">Resolve a weapon attack</a>
+<ul>
+<li><a href="#attack-with-your-equipped-weapon" id="toc-attack-with-your-equipped-weapon">Attack with your equipped weapon</a></li>
+<li><a href="#paladin" id="toc-paladin">Paladin</a></li>
+<li><a href="#monk" id="toc-monk">Monk</a></li>
+<li><a href="#what-the-table-decides" id="toc-what-the-table-decides">What the table decides</a></li>
+</ul></li>
+<li><a href="#update-the-dial-over-wi-fi" id="toc-update-the-dial-over-wi-fi">Update the dial over Wi-Fi</a></li>
+<li><a href="#playing-a-forge-artificer" id="toc-playing-a-forge-artificer">Playing a Forge Artificer</a></li>
+</ul></li>
+</ul></nav>
+    </details>
+    <script>
+      if (window.matchMedia('(max-width: 58rem)').matches) {
+        document.currentScript.previousElementSibling.open = false;
+      }
+    </script>
+  </aside>
+  </div>
+</main>
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <a class="footer-brand" href="../../index.html">Questwheel</a>
+      <div><a href="../../index.html#hardware">Hardware &amp; ports</a><a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a feature</a><a href="https://github.com/colombod/questwheel/releases">Releases</a><a href="https://github.com/colombod/questwheel">Source on GitHub</a></div>
+    </div>
+    <p class="independence">Questwheel is an independent fan project. It is not affiliated with or endorsed by Wizards of the Coast.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111923">
+  <meta name="color-scheme" content="dark">
+  <title>Installation · Firmware 0.1.15 · Questwheel</title>
+  <link rel="stylesheet" href="../../guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to guide</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="../../index.html"><img src="../../dragon-eye.jpg" alt="" width="42" height="42"><span>Questwheel</span></a>
+      <details class="guide-menu" open><summary>Guide menu</summary><nav aria-label="Guide navigation"><a href="install.html" aria-current="page">Updates &amp; recovery</a><a href="index.html">Manual</a><a href="features.html">Features</a><a href="rules.html">Rules</a><a class="usb-link" href="../../usb/index.html">USB installer</a></nav></details>
+      <script>
+        const menu = document.querySelector(".guide-menu");
+        const narrow = matchMedia("(max-width: 58rem)");
+        function fitMenu() { menu.open = !narrow.matches; }
+        fitMenu(); narrow.addEventListener("change",fitMenu);
+        menu.addEventListener("keydown",event => { if (narrow.matches && event.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); } });
+      </script>
+    </div>
+  </header>
+  <main id="main"><p class="archive-notice">Archived guide for firmware 0.1.15. <a href="../v0.1.17/install.html">See the current guide</a>.</p><header class="chapter"><div><p>Firmware 0.1.15</p><h1 id="install-or-update-questwheel-0115">Install or update Questwheel 0.1.15</h1></div><img src="../../usb/dial-end.svg" width="112" height="112" alt=""></header><div class="reading-layout">
+  <article class="reading">
+<p>On the Waveshare ESP32-S3-Knob-Touch-LCD-1.8, tap the top status arc and open <strong>Firmware</strong> to see your version and build ID. The 0.1.15 release build ID is <strong>a4311e3f0</strong>.</p>
+<p>The player guide and USB installer have moved to the <a href="https://colombod.github.io/questwheel/">Questwheel site</a>. Replace bookmarks for the old <code>/dnd-companion/</code> Pages site. Existing dials can use their normal Firmware menu.</p>
+<h2 id="first-install-over-usb">First install over USB</h2>
+<p>A factory dial installs the latest stable player release, even when you open the installer from an older manual. The installer shows the exact version before it writes.</p>
+<ol type="1">
+<li>Open the <a href="https://colombod.github.io/questwheel/usb/index.html">USB installer</a> in desktop Chrome or Edge and connect a USB data cable. Choose <strong>Choose dial</strong>. With several Espressif devices attached, unplug only the dial and select the port that returns. If the checker sees the other processor, flip the plug <strong>at the dial</strong>.</li>
+<li>After the checker identifies the Waveshare factory demo, choose <strong>Save recovery backup</strong>. Choose a new file on your computer. The installer saves all 16 MiB and reopens that file to verify it. If your browser uses Downloads instead, select the downloaded file when prompted. Keep the verified backup for recovery.</li>
+<li>Choose <strong>Install Questwheel</strong> for the version shown. Keep the cable connected until the installer confirms the same version and its build ID. Open <strong>USB setup</strong> or scan the two phone setup QR codes on the dial to add your character.</li>
+</ol>
+<p><img src="screens/guide/usb-check.png" alt="USB cable orientation at the Waveshare dial" /></p>
+<h2 id="update-over-wi-fi-from-0114">Update over Wi-Fi from 0.1.14</h2>
+<ol type="1">
+<li>Connect to your saved Wi-Fi. On the dial, tap the top status arc, open <strong>Firmware</strong>, then tap <strong>Check now</strong>. Read the 0.1.15 offer.</li>
+<li>Tap <strong>Install update</strong> and keep the dial powered through restart. Open <strong>Firmware</strong> again and check for <strong>0.1.15</strong> and build <strong>a4311e3f0</strong>.</li>
+<li>To go back, tap <strong>Previous firmware</strong>, review <strong>0.1.14</strong>, and confirm. Your existing linked characters and settings stay on the dial. To use local file import and the character editor again, return to 0.1.15 with <strong>Check now → Install update</strong>.</li>
+</ol>
+<p><img src="screens/guide/previous-firmware.png" alt="Previous firmware control on the dial after a Wi-Fi installation on an earlier build" /></p>
+<h2 id="update-over-usb-from-0110-through-0114">Update over USB from 0.1.10 through 0.1.14</h2>
+<ol type="1">
+<li>Connect the dial and open the <a href="https://colombod.github.io/questwheel/usb/index.html">USB installer</a>. Select <strong>Choose dial</strong> and check the reported version and build. Use <strong>Pulse this dial</strong> if several units are connected.</li>
+<li>Under <strong>Player data</strong>, enter and repeat a file password, then select <strong>Export player data</strong>. Once the installer verifies the export, select <strong>Install 0.1.15</strong>. Keep the cable connected until the installer confirms the restarted dial and its build ID.</li>
+<li>Open your character and its Pack. Saved inventory and coin balances are available immediately when the cached sheet contains them. The USB route preserves player data. Use the Wi-Fi route from 0.1.14 if you want the on-dial <strong>Previous firmware</strong> option.</li>
+</ol>
+<h2 id="export-or-import-player-data">Export or import player data</h2>
+<p>Connect the dial to desktop Chrome or Edge and open the <a href="https://colombod.github.io/questwheel/usb/index.html#player-data">USB installer and data utility</a>. Choose the dial’s port. <strong>Pulse this dial</strong> helps identify it when several are connected.</p>
+<p><img src="screens/guide/player-data.png" alt="Desktop USB utility showing the password fields, Export player data and the import controls" /></p>
+<ol type="1">
+<li><strong>Export.</strong> Enter and repeat a password of at least eight characters. Select <strong>Export player data</strong> and choose a new file. Keep the dial connected while two independent USB reads are checked. The browser reopens and verifies the saved copy. If your browser downloads it instead, select that same file when prompted. Keep the password separately. It cannot be reset.</li>
+<li><strong>Preview.</strong> For an import, first export the current dial to a separate file. Open <strong>Import a saved export</strong>, enter the original file’s password, choose its <code>.dialdata</code> file and select <strong>Preview import</strong>. Check the date, dial identifier, source firmware and destination firmware. An import replaces the full saved state on that dial.</li>
+<li><strong>Restore or migrate.</strong> Confirm the replacement or migration. The utility writes the changed data, verifies it, then checks the restarted dial and roster. Open a character and check Pack, artwork and Wi-Fi.</li>
+</ol>
+<p>The encrypted file includes cached characters and books, artwork, local inventory, HP, rolls, Undo and device settings including Wi-Fi credentials. It stays on your computer. The firmware stays installed. Exports are bound to the same physical dial. The utility supports same-version restores on official builds <strong>0.1.10</strong> through <strong>0.1.15</strong>. An export from any of the first five versions can also be imported onto a later version in this range. When migrating from 0.1.10, the newer firmware converts the older session the next time you save an action.</p>
+<p><strong>Interrupted import.</strong> Keep both exports. Reconnect, choose the dial again and save the current state to a new file. Then retry the original import. If the running app cannot identify itself, open <strong>Cable &amp; browser help → Recover player data</strong>. It verifies the dial and installed firmware before enabling data transfer. If any check fails, keep the backups.</p>
+<p><strong>Inventory stays local.</strong> Beyond receives no updates from the dial. An accepted sheet refresh can remove an item and its local adjustments. <a href="index.html#refresh-and-play-offline">See which quantities survive refresh</a>.</p>
+<h2 id="restore-a-usb-recovery-backup">Restore a USB recovery backup</h2>
+<p>A full USB recovery image returns this individual dial to the firmware, characters and settings it held when the backup was taken. Later play changes are lost when you restore that snapshot.</p>
+<p>For a full recovery, use Espressif’s <code>esptool</code> 5 with the same physical dial and its own 16 MiB recovery file. In the commands below, replace <code>PORT</code> with the dial’s serial port and <code>BACKUP.bin</code> with the saved file. Close the browser’s USB connection first. Run <code>read-mac</code> and match the chip address to the one recorded with your backup before writing.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">esptool</span> <span class="at">--chip</span> esp32s3 <span class="at">--port</span> PORT <span class="at">--no-stub</span> read-mac</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">esptool</span> <span class="at">--chip</span> esp32s3 <span class="at">--port</span> PORT <span class="at">--no-stub</span> <span class="at">--after</span> no-reset write-flash 0x0 BACKUP.bin</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">esptool</span> <span class="at">--chip</span> esp32s3 <span class="at">--port</span> PORT <span class="at">--no-stub</span> <span class="at">--after</span> hard-reset verify-flash 0x0 BACKUP.bin</span></code></pre></div></article>
+    <aside class="contents" aria-label="Section navigation">
+    <details open>
+      <summary>On this page</summary>
+      <nav aria-label="Page contents"><ul>
+<li><a href="#install-or-update-questwheel-0115" id="toc-install-or-update-questwheel-0115">Install or update Questwheel 0.1.15</a>
+<ul>
+<li><a href="#first-install-over-usb" id="toc-first-install-over-usb">First install over USB</a></li>
+<li><a href="#update-over-wi-fi-from-0114" id="toc-update-over-wi-fi-from-0114">Update over Wi-Fi from 0.1.14</a></li>
+<li><a href="#update-over-usb-from-0110-through-0114" id="toc-update-over-usb-from-0110-through-0114">Update over USB from 0.1.10 through 0.1.14</a></li>
+<li><a href="#export-or-import-player-data" id="toc-export-or-import-player-data">Export or import player data</a></li>
+<li><a href="#restore-a-usb-recovery-backup" id="toc-restore-a-usb-recovery-backup">Restore a USB recovery backup</a></li>
+</ul></li>
+</ul></nav>
+    </details>
+    <script>
+      if (window.matchMedia('(max-width: 58rem)').matches) {
+        document.currentScript.previousElementSibling.open = false;
+      }
+    </script>
+  </aside>
+  </div>
+</main>
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <a class="footer-brand" href="../../index.html">Questwheel</a>
+      <div><a href="../../index.html#hardware">Hardware &amp; ports</a><a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a feature</a><a href="https://github.com/colombod/questwheel/releases">Releases</a><a href="https://github.com/colombod/questwheel">Source on GitHub</a></div>
+    </div>
+    <p class="independence">Questwheel is an independent fan project. It is not affiliated with or endorsed by Wizards of the Coast.</p>
+  </footer>
+</body>
+</html>

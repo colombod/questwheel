@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111923">
+  <meta name="color-scheme" content="dark">
+  <title>Player guide · Questwheel</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to guide</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="index.html"><img src="dragon-eye.jpg" alt="" width="42" height="42"><span>Questwheel</span></a>
+      <details class="guide-menu" open><summary>Guide menu</summary><nav aria-label="Guide navigation"><a href="#setup">Setup</a><a href="#at-the-table">Play</a><a href="#hardware">Hardware</a><a class="usb-link" href="usb/index.html">USB installer</a></nav></details>
+      <script>
+        const menu = document.querySelector(".guide-menu");
+        const narrow = matchMedia("(max-width: 58rem)");
+        function fitMenu() { menu.open = !narrow.matches; }
+        fitMenu(); narrow.addEventListener("change",fitMenu);
+        menu.addEventListener("keydown",event => { if (narrow.matches && event.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); } });
+      </script>
+    </div>
+  </header>
+  <main id="main"><section class="hero" aria-labelledby="guide-title">
+  <div class="hero-content">
+    <p class="version">Firmware 0.1.17</p>
+    <h1 id="guide-title">The player’s<br><em>field guide</em></h1>
+    <p class="hero-intro">Bring your D&amp;D character to the dial. Roll checks, cast spells and track your turn at the table.</p>
+    <div class="hero-actions">
+      <a class="primary" href="usb/index.html">Install on my dial</a>
+      <a class="secondary" href="guide/v0.1.17/index.html">Open the manual</a>
+      <a class="secondary" href="#films">Watch the films</a>
+    </div>
+  </div>
+  <figure class="hero-instrument">
+    <img src="guide/v0.1.17/screens/guide/eldritch-blast.png" width="360" height="360" alt="Eldritch Blast on the dial, with the attack bonus, beam count and damage roll.">
+    <figcaption>Eldritch Blast <span>·</span> Spellbook</figcaption>
+  </figure>
+</section>
+
+<section class="table-films inset" id="films" aria-labelledby="films-title">
+  <div class="section-heading"><h2 id="films-title">Stories from the table</h2></div>
+  <div class="film-grid">
+    <article class="film">
+      <div class="film-heading"><h3 id="five-verses">Five Verses</h3><span>40 sec</span></div>
+      <video controls playsinline preload="none" width="720" height="1280" poster="films/five-verses.jpg" aria-labelledby="five-verses">
+        <source src="films/five-verses.mp4" type="video/mp4">
+        <track kind="captions" src="films/five-verses.vtt" srclang="en" label="English" default>
+        <a href="films/five-verses.mp4">Watch Five Verses</a>
+      </video>
+      <p>Milo needs a healing potion. Last time she gave him one, he wrote a song about her.</p>
+      <a href="guide/v0.1.17/index.html#use-your-pack-and-purse">Use your pack</a>
+    </article>
+    <article class="film">
+      <div class="film-heading"><h3 id="ferrymans-wager">The Ferryman’s Wager</h3><span>19 sec</span></div>
+      <video controls playsinline preload="none" width="720" height="1280" poster="films/ferrymans-wager.jpg" aria-labelledby="ferrymans-wager">
+        <source src="films/ferrymans-wager.mp4" type="video/mp4">
+        <track kind="captions" src="films/ferrymans-wager.vtt" srclang="en" label="English" default>
+        <a href="films/ferrymans-wager.mp4">Watch The Ferryman’s Wager</a>
+      </video>
+      <p>The ferryman has a map. One spin decides who keeps it.</p>
+      <a href="guide/v0.1.17/index.html#build-a-dice-pool">Build a dice pool</a>
+    </article>
+    <article class="film">
+      <div class="film-heading"><h3 id="crooked-hat">The Crooked Hat</h3><span>26 sec</span></div>
+      <video controls playsinline preload="none" width="720" height="1280" poster="films/crooked-hat.jpg" aria-labelledby="crooked-hat">
+        <source src="films/crooked-hat.mp4" type="video/mp4">
+        <track kind="captions" src="films/crooked-hat.vtt" srclang="en" label="English" default>
+        <a href="films/crooked-hat.mp4">Watch The Crooked Hat</a>
+      </video>
+      <p>Pip drew the party’s wizard. Her dad has one question about the hat.</p>
+      <a href="guide/v0.1.17/index.html#profile-icon-and-alternate-background">Add your own portrait</a>
+    </article>
+  </div>
+</section>
+
+<section class="setup-path inset" id="setup" aria-labelledby="setup-title">
+  <div><h2 id="setup-title">Set up a character</h2>
+  <p>Create a character from your sheet, import a character file, or use a public D&amp;D Beyond link. You can set up a local character over USB with Wi-Fi off.</p></div>
+  <div class="setup-routes"><a href="usb/character.html">Create a character file</a><a href="usb/setup.html">Configure over USB</a><a href="guide/v0.1.17/index.html#set-up-at-the-table">Set up by phone</a><a href="guide/v0.1.17/install.html#export-or-import-player-data">Back up player data</a></div>
+</section>
+
+<section class="table-guide inset" id="at-the-table" aria-labelledby="table-title">
+  <div class="section-heading">
+    <h2 id="table-title">At the table</h2>
+    <a class="text-link" href="guide/v0.1.17/index.html#gesture-reference">Touch and wheel gestures</a>
+  </div>
+  <div class="dial-shelf">
+    <a class="move" href="guide/v0.1.17/index.html#roll-a-check-or-a-save">
+      <span class="dial-well"><img src="guide/v0.1.17/screens/guide/skills.png" width="360" height="360" loading="lazy" alt=""></span>
+      <span class="move-text"><strong>Checks &amp; saves</strong><span>Choose a skill or save and spin to roll with your character’s modifier.</span></span>
+    </a>
+    <a class="move" href="guide/v0.1.17/index.html#cast-a-spell">
+      <span class="dial-well"><img src="guide/v0.1.17/screens/guide/eldritch-blast.png" width="360" height="360" loading="lazy" alt=""></span>
+      <span class="move-text"><strong>Spellcasting</strong><span>Pick a spell, review its cost, and roll its attack or damage.</span></span>
+    </a>
+    <a class="move" href="guide/v0.1.17/index.html#use-your-pack-and-purse">
+      <span class="dial-well"><img src="guide/v0.1.17/screens/guide/pack-bag.png" width="360" height="360" loading="lazy" alt=""></span>
+      <span class="move-text"><strong>Pack &amp; purse</strong><span>Find your potions, spend coin and keep track of what you carry.</span></span>
+    </a>
+  </div>
+</section>
+
+<section class="references inset" id="release" aria-labelledby="release-title">
+  <div class="reference-version">
+    <h2 id="release-title">What’s new in 0.1.17</h2>
+    <p>See your characters’ saved portraits and backgrounds as you scroll the list in Phone setup or USB Setup. Open a character to inspect each picture, adjust its crop or retry a preview that failed to load. The pictures come directly from your dial and work offline.</p>
+  </div>
+  <div class="reference-links">
+    <a href="guide/v0.1.17/features.html#what-works-today">Supported features</a>
+    <a href="guide/v0.1.17/install.html">Update an existing dial</a>
+  </div>
+</section>
+
+<section class="references inset" id="rules" aria-labelledby="rules-title">
+  <div class="reference-version">
+    <h2 id="rules-title">Will it play my character?</h2>
+    <p>Questwheel supports selected fifth-edition rules from 2014 and 2024. A character can use features from both editions. Check the rules guide for the spells, attacks and class features the dial can resolve.</p>
+  </div>
+  <div class="reference-links">
+    <a href="guide/v0.1.17/features.html">Supported player features</a>
+    <a href="guide/v0.1.17/rules.html">Game rules and table decisions</a>
+    <a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a feature or rule</a>
+  </div>
+</section>
+
+<section class="references inset" id="hardware" aria-labelledby="hardware-title">
+  <div class="reference-version">
+    <h2 id="hardware-title">Which dial do I need?</h2>
+    <p>This firmware is built and tested for the <strong>Waveshare ESP32-S3-Knob-Touch-LCD-1.8</strong> with its 1.8-inch round touchscreen and rotary ring. Other boards, including other ESP32-S3 models, need a hardware port before they can run it.</p>
+  </div>
+  <div class="reference-links">
+    <a href="https://www.waveshare.com/wiki/ESP32-S3-Knob-Touch-LCD-1.8">Board specifications</a>
+    <a href="https://www.waveshare.com/product/esp32-related/boards-kits/esp32-s3/esp32-s3-knob-touch-lcd-1.8.htm">Buy from Waveshare</a>
+    <a href="https://thepihut.com/products/esp32-s3-1-8-knob-display-development-board">Buy from The Pi Hut</a>
+    <a href="https://github.com/colombod/questwheel/issues/new/?template=hardware-port.yml">Suggest a device for a port</a>
+  </div>
+</section>
+
+<section class="references inset" aria-labelledby="versions">
+  <div class="reference-version">
+    <h2 id="versions">Find your firmware guide</h2>
+    <p>The dial shows its installed version under the top status arc → <strong>Firmware</strong>.</p>
+    <details><summary>Earlier firmware guides</summary><ul class="version-list"><li><a href="guide/v0.1.16/index.html">Firmware 0.1.16</a></li><li><a href="guide/v0.1.15/index.html">Firmware 0.1.15</a></li><li><a href="guide/v0.1.14/index.html">Firmware 0.1.14</a></li><li><a href="guide/v0.1.13/index.html">Firmware 0.1.13</a></li><li><a href="guide/v0.1.12/index.html">Firmware 0.1.12</a></li><li><a href="guide/v0.1.11/index.html">Firmware 0.1.11</a></li></ul></details>
+  </div>
+
+</section>
+</main>
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <a class="footer-brand" href="index.html">Questwheel</a>
+      <div><a href="index.html#hardware">Hardware &amp; ports</a><a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a feature</a><a href="https://github.com/colombod/questwheel/releases">Releases</a><a href="https://github.com/colombod/questwheel">Source on GitHub</a></div>
+    </div>
+    <p class="independence">Questwheel is an independent fan project. It is not affiliated with or endorsed by Wizards of the Coast.</p>
+  </footer>
+</body>
+</html>
