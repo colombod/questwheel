@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111923">
+  <meta name="color-scheme" content="dark">
+  <title>Take the DM seat · Firmware 0.1.21 · Questwheel</title>
+  <link rel="stylesheet" href="../../guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to guide</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="../../index.html"><img src="../../dragon-eye.jpg" alt="" width="42" height="42"><span>Questwheel</span></a>
+      <details class="guide-menu" open><summary>Guide menu</summary><nav aria-label="Guide navigation"><a href="install.html">Updates &amp; recovery</a><a href="index.html">Manual</a><a href="features.html">Features</a><a href="rules.html">Rules</a><a class="usb-link" href="../../usb/index.html">USB installer</a></nav></details>
+      <script>
+        const menu = document.querySelector(".guide-menu");
+        const narrow = matchMedia("(max-width: 58rem)");
+        function fitMenu() { menu.open = !narrow.matches; }
+        fitMenu(); narrow.addEventListener("change",fitMenu);
+        menu.addEventListener("keydown",event => { if (narrow.matches && event.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); } });
+      </script>
+    </div>
+  </header>
+  <main id="main"><header class="chapter"><div><p>DM guide · Firmware 0.1.21</p><h1>Take the DM seat</h1></div><img src="screens/guide/party-guest-dm-vote.webp" alt=""></header><article class="reading lesson"><nav aria-label="Learning guides"><a href="start.html">First session</a> · <a href="index.html">Full manual</a></nav><p class="lesson-intro">For a new game where you want initiative and individual saves on your dial, start the party yourself. If the players already have a table, ask to join it as their DM.</p><h2>Start Lanterns yourself</h2><ol><li>Open <strong>Party</strong> from your sheet. Turn the ring to a suggested name and choose <strong>Create as DM</strong>. You hold the DM seat immediately.</li><li>Open the hosted table and tap <strong>Invite player</strong>. Compare the pairing digits on first contact. When the player asks to join, check their name and choose <strong>Approve player</strong>. Repeat for each player.</li><li>When everyone is seated, open <strong>DM desk</strong>. You can now ask the whole table for initiative.</li></ol><h2>Join a table a player already started</h2><ol><li>Have the host seat all players first. When they invite you, use <strong>Find party</strong>, compare the codes if prompted, and choose <strong>Request DM seat</strong> on the offer.</li><li>The host taps <strong>Approve DM</strong>. Each other seated player taps <strong>Approve</strong> on their sheet. A disconnected voter can rejoin to vote. One decline ends this request.</li><li>Once admitted, <strong>Ask host for save</strong> requests a Dexterity save from the player hosting. The full group initiative desk described in the next guide belongs to a DM-founded table.</li></ol><figure><img src="screens/guide/party-guest-dm-vote.webp" alt="A player is asked to approve the guest DM" loading="lazy"><figcaption>Every seated player has a say when the table was founded by a player.</figcaption></figure><p class="lesson-next"><a href="dm-encounter.html">Next · Run initiative and call for a save</a></p></article></main><footer class="colophon">
+    <div class="colophon-inner">
+      <a class="footer-brand" href="../../index.html">Questwheel</a>
+      <div><a href="../../index.html#hardware">Hardware &amp; ports</a><a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a feature</a><a href="https://github.com/colombod/questwheel/releases">Releases</a><a href="https://github.com/colombod/questwheel">Questwheel on GitHub</a></div>
+    </div>
+    <p class="independence">Questwheel is an independent fan project. It is not affiliated with or endorsed by Wizards of the Coast.</p>
+  </footer>
+</body>
+</html>
