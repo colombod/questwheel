@@ -1,14 +1,15 @@
 // Addresses and build identities are supplied by the installer, never by an archive.
-import {checkFlash, checkRom, flashDigest, bootPlan, words, prelaunch, launch, offlinePack, gestures, questwheel014, questwheel015, questwheel016, questwheel017, questwheel021, release} from "./update.mjs";
+import {checkFlash, checkRom, flashDigest, bootPlan, words, questwheel024, prelaunch, launch, offlinePack, gestures, questwheel014, questwheel015, questwheel016, questwheel017, questwheel021, release} from "./update.mjs";
 import {digest} from "./factory.mjs";
 
 // Qualification build; the public installer target is selected independently.
 export const guardCandidate = {"version": "0.1.23", "buildId": "3e8bed975", "size": 3135888, "md5": "9f6f49c823e212ffdb257332bbc606b0"};
 
-const builds = [guardCandidate,prelaunch, launch, offlinePack, gestures, questwheel014, questwheel015, questwheel016, questwheel017, questwheel021, release];
+const builds = [questwheel024,guardCandidate,prelaunch, launch, offlinePack, gestures, questwheel014, questwheel015, questwheel016, questwheel017, questwheel021, release];
 // Each forward edge names exact builds and the data conversion the target runs.
 // Adding a new target to the download catalog must never create an import route.
 const migrations = new Map([
+  ["3e8bed975/de710d9a1", "preserve-session-v7"],
   ["a7b3baaeb/3e8bed975", "preserve-session-v7"],
   ["2cfdf2195/a7b3baaeb", "session-v6-to-v7-on-save"],
   ["fe8370202/a7b3baaeb", "preserve-session-v7"],
@@ -102,7 +103,7 @@ export async function identify(loader,expected) {
   }
   if(!slot || (expected?.slot && expected.slot!==slot))throw Error("The installed boot selection could not be confirmed.");
   for(const build of builds){
-    if(!cleanBoot && build!==guardCandidate)continue;
+    if(!cleanBoot && build!==guardCandidate && build!==questwheel024)continue;
     if(expected?.buildId && (build.buildId!==expected.buildId || build.version!==expected.version))continue;
     const at=slot==="app0"?0x10000:0x310000;
     if(await flashDigest(loader,at,build.size,"installed firmware")===build.md5)
@@ -197,7 +198,7 @@ export async function restore(loader,archive,expected,current,progress=report,gu
   }else await checkCurrent(loader,target,current?.meta);
 
   loader.FLASH_WRITE_SIZE=0x400;
-  const protectedBuild=target.buildId===guardCandidate.buildId;
+  const protectedBuild=[guardCandidate,questwheel024].some(build=>build.buildId===target.buildId);
   const erased=new Uint8Array(4096).fill(255);
   const erasedHash="6ae59e64850377ee5470c854761551ea";
   async function writeGuard(bytes,expectedHash){
