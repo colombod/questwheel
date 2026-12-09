@@ -1,7 +1,7 @@
 import {snapshot, identify, migration, seal, unseal, restore, maxArchive} from "./player-data.mjs";
 import {digest} from "./factory.mjs";
 import {openSetup} from "./setup-port.mjs";
-import {readCompanion} from "./probe.mjs";
+import {readCompanion,restoreInterrupted} from "./probe.mjs";
 
 const el=id=>document.getElementById(id);
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -95,9 +95,13 @@ export function playerDataControls({withRom,lock,onReceipt}){
     if(!receipt || !proposal)throw Error("Preview the file and export the current dial first.");
     const chosen=proposal;
     message.textContent="Checking the dial and current backup…";
+    const retry=restoreInterrupted(port);
     try{
-      await withRom(port,loader=>restore(loader,chosen,app,receipt,progress));
+      await withRom(port,(loader,guard)=>restore(loader,chosen,app,receipt,progress,guard,retry));
     }catch(error){
+      if(restoreInterrupted(port)){
+        throw Error(error.message+" The dial is in recovery. Keep it powered. Reconnect the same cable and confirm the import again in this tab.");
+      }
       receipt=null;
       throw Error(error.message+" Keep both export files. Reconnect, save the current state to a new file and retry the original import.");
     }

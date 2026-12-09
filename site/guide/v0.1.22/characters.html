@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111923">
+  <meta name="color-scheme" content="dark">
+  <title>Get your character onto the dial · Firmware 0.1.22 · Questwheel</title>
+  <link rel="stylesheet" href="../../guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to guide</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="../../index.html"><img src="../../dragon-eye.jpg" alt="" width="42" height="42"><span>Questwheel</span></a>
+      <details class="guide-menu" open><summary>Guide menu</summary><nav aria-label="Guide navigation"><a href="install.html">Updates &amp; recovery</a><a href="index.html">Manual</a><a href="features.html">Features</a><a href="rules.html">Rules</a><a class="usb-link" href="../../usb/index.html">USB installer</a></nav></details>
+      <script>
+        const menu = document.querySelector(".guide-menu");
+        const narrow = matchMedia("(max-width: 58rem)");
+        function fitMenu() { menu.open = !narrow.matches; }
+        fitMenu(); narrow.addEventListener("change",fitMenu);
+        menu.addEventListener("keydown",event => { if (narrow.matches && event.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); } });
+      </script>
+    </div>
+  </header>
+  <main id="main"><header class="chapter"><div><p>Player guide · Firmware 0.1.22</p><h1>Get your character onto the dial</h1></div><img src="screens/guide/character-list-art.png" alt=""></header><article class="reading lesson"><nav aria-label="Learning guides"><a href="start.html">First session</a> · <a href="index.html">Full manual</a></nav><p class="lesson-intro">Have your character sheet, a character file, or a public D&D Beyond link handy. One of those is enough.</p><h2>Open setup</h2><ol><li><strong>From your computer</strong>, plug in a USB data cable and open <a href="../../usb/setup.html">USB setup in desktop Chrome or Edge</a>. Choose the USB port. Tap the top status arc on the dial and match its six-character code. Use <strong>Pulse this dial</strong> if several are connected, then <strong>Use this dial</strong>. If the Espressif port is missing, rotate the USB-C plug at the dial end.</li><li><strong>From your phone</strong>, tap <strong>Phone setup</strong> on the character picker. Scan the first QR to join the dial’s network. Stay connected and scan the second QR to open setup. Open <strong>Your characters</strong>.</li></ol><figure><img src="screens/guide/setup-page.png" alt="The dial showing the second QR code" loading="lazy"><figcaption>Already on the dial’s Wi-Fi? The second code opens the setup page.</figcaption></figure><h2>Choose how to load your sheet</h2><ol><li><strong>Enter it yourself.</strong> Choose <strong>Create character</strong>. Copy your level, abilities and maximum HP from your sheet. Add any trained skill totals, attacks, spells and resources you use, then save.</li><li><strong>Use a file.</strong> Choose <strong>Import character file</strong>, select a Questwheel JSON from Files or your computer, review the name and maximum HP, then tap <strong>Save character</strong>. You can prepare the file in the <a href="../../usb/character.html">web character editor</a> or try <a href="ember-vale.questwheel.json">Ember Vale’s example file</a>. Import creates a new entry.</li><li><strong>Use D&D Beyond.</strong> Connect the dial to an internet-connected network in <strong>Table Wi-Fi</strong>. Under <strong>Import from D&D Beyond</strong>, paste a character link that opens signed out and select <strong>Add to dial</strong>. Wait for the character’s name. Play changes stay on the dial. Review a refresh before applying it.</li></ol><p>On the dial, browse the picker and tap your character’s portrait. Once the sheet is stored, you can play offline. To change the art, expand the character in setup and choose the portrait or background.</p><p class="lesson-next"><a href="first-roll.html">Next · Play your first turn</a></p></article></main><footer class="colophon">
+    <div class="colophon-inner">
+      <a class="footer-brand" href="../../index.html">Questwheel</a>
+      <div><a href="../../index.html#hardware">Hardware &amp; ports</a><a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a feature</a><a href="https://github.com/colombod/questwheel/releases">Releases</a><a href="https://github.com/colombod/questwheel">Questwheel on GitHub</a></div>
+    </div>
+    <p class="independence">Questwheel is an independent fan project. It is not affiliated with or endorsed by Wizards of the Coast.</p>
+  </footer>
+</body>
+</html>
