@@ -1,11 +1,20 @@
 // Addresses and build identities are supplied by the installer, never by an archive.
-import {checkFlash, checkRom, flashDigest, bootPlan, words, prelaunch, launch, offlinePack, gestures, questwheel014, questwheel015, questwheel016, questwheel017, release} from "./update.mjs";
+import {checkFlash, checkRom, flashDigest, bootPlan, words, prelaunch, launch, offlinePack, gestures, questwheel014, questwheel015, questwheel016, questwheel017, questwheel021, release} from "./update.mjs";
 import {digest} from "./factory.mjs";
 
-const builds = [prelaunch, launch, offlinePack, gestures, questwheel014, questwheel015, questwheel016, questwheel017, release];
+const builds = [prelaunch, launch, offlinePack, gestures, questwheel014, questwheel015, questwheel016, questwheel017, questwheel021, release];
 // Each forward edge names exact builds and the data conversion the target runs.
 // Adding a new target to the download catalog must never create an import route.
 const migrations = new Map([
+  ["2cfdf2195/a7b3baaeb", "session-v6-to-v7-on-save"],
+  ["fe8370202/a7b3baaeb", "preserve-session-v7"],
+  ["936b8a358/a7b3baaeb", "preserve-session-v7"],
+  ["b66bc9949/a7b3baaeb", "preserve-session-v7"],
+  ["fe467dca4/a7b3baaeb", "preserve-session-v7"],
+  ["a4311e3f0/a7b3baaeb", "preserve-session-v7"],
+  ["28a1490c2/a7b3baaeb", "preserve-session-v7"],
+  ["5f40fe6fc/a7b3baaeb", "preserve-session-v7"],
+  ["464e51083/a7b3baaeb", "preserve-session-v7"],
   ["2cfdf2195/464e51083", "session-v6-to-v7-on-save"],
   ["fe8370202/464e51083", "preserve-session-v7"],
   ["936b8a358/464e51083", "preserve-session-v7"],
@@ -173,10 +182,14 @@ export async function checkCurrent(loader,identity,receipt){
       throw Error("The dial changed since your export. Save a new copy before continuing.");
   }
 }
-export async function restore(loader,archive,expected,current,progress=report){
+export async function restore(loader,archive,expected,current,progress=report,guard, retry=false){
   const target=await identify(loader,{...expected,mac:archive.meta.mac});
   migration(archive.meta,target);
-  await checkCurrent(loader,target,current?.meta);
+  if(retry){
+    if(!guard || !current || current.meta.mac!==target.mac || current.meta.buildId!==target.buildId)
+      throw Error("Retry requires the original verified export and the same dial.");
+  }else await checkCurrent(loader,target,current?.meta);
+
   loader.FLASH_WRITE_SIZE=0x400;
   // Install files before their settings and bank selectors. A retry can skip
   // previously verified blocks, even after losing power.
@@ -186,7 +199,8 @@ export async function restore(loader,archive,expected,current,progress=report){
     for(let pos=0;pos<r.length;pos+=blockSize){
       const size=Math.min(blockSize,r.length-pos),at=r.at+pos;
       const block=data.subarray(pos,pos+size);
-      if(!block.every((value,j)=>value===current.parts[i][pos+j])){
+      if(retry || !block.every((value,j)=>value===current.parts[i][pos+j])){
+        guard?.beginRestore();
         await loader.writeFlash({eraseAll:false,compress:true,flashMode:"keep",flashFreq:"keep",flashSize:"keep",
           fileArray:[{address:at,data:block}]});
         written++;
@@ -196,5 +210,6 @@ export async function restore(loader,archive,expected,current,progress=report){
     const readback=await readRegion(loader,r,(name,p)=>progress("Verifying restored "+name,p));
     if(await digest(readback)!==info.sha)throw Error("Restored "+r.name+" failed verification.");
   }
+  guard?.finishRestore();
   return written;
 }

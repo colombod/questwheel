@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111923">
+  <meta name="color-scheme" content="dark">
+  <title>Keep the encounter after a disconnect · Firmware 0.1.22 · Questwheel</title>
+  <link rel="stylesheet" href="../../guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to guide</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="../../index.html"><img src="../../dragon-eye.jpg" alt="" width="42" height="42"><span>Questwheel</span></a>
+      <details class="guide-menu" open><summary>Guide menu</summary><nav aria-label="Guide navigation"><a href="install.html">Updates &amp; recovery</a><a href="index.html">Manual</a><a href="features.html">Features</a><a href="rules.html">Rules</a><a class="usb-link" href="../../usb/index.html">USB installer</a></nav></details>
+      <script>
+        const menu = document.querySelector(".guide-menu");
+        const narrow = matchMedia("(max-width: 58rem)");
+        function fitMenu() { menu.open = !narrow.matches; }
+        fitMenu(); narrow.addEventListener("change",fitMenu);
+        menu.addEventListener("keydown",event => { if (narrow.matches && event.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); } });
+      </script>
+    </div>
+  </header>
+  <main id="main"><header class="chapter"><div><p>DM guide · Firmware 0.1.22</p><h1>Keep the encounter after a disconnect</h1></div><img src="screens/guide/party-second-takeover.png" alt=""></header><article class="reading lesson"><nav aria-label="Learning guides"><a href="start.html">First session</a> · <a href="index.html">Full manual</a></nav><p class="lesson-intro">Someone’s dial drops just after a roll. Give the table time to deliver the saved result before asking for another one.</p><h2>When a roll is in flight</h2><ol><li>If the rolling player already sees <strong>Saved · sending</strong>, keep the dial nearby. A second roll would be a new action.</li><li>Bring the missing dial back into range, powered on with its saved character. Open <strong>Party</strong> to inspect the table. Keep the saved seats while the remaining dials recover the host.</li><li>Check the displayed turn and saved result before advancing. When two members remain, both must be present for a majority. If the table cannot recover yet, bring the missing member back.</li></ol><figure><img src="screens/guide/party-second-takeover.png" alt="Recovered party state showing the turn and saved result" loading="lazy"><figcaption>Use the turn and result on the returning dials to check where play resumes.</figcaption></figure><p>The three-dial recovery test followed one pending save across host changes. Multiple outstanding rolls across repeated outages and eight independent radios still need hardware qualification.</p><p><a href="start.html">Return to your first session</a></p></article></main><footer class="colophon">
+    <div class="colophon-inner">
+      <a class="footer-brand" href="../../index.html">Questwheel</a>
+      <div><a href="../../index.html#hardware">Hardware &amp; ports</a><a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a feature</a><a href="https://github.com/colombod/questwheel/releases">Releases</a><a href="https://github.com/colombod/questwheel">Questwheel on GitHub</a></div>
+    </div>
+    <p class="independence">Questwheel is an independent fan project. It is not affiliated with or endorsed by Wizards of the Coast.</p>
+  </footer>
+</body>
+</html>

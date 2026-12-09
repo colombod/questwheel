@@ -50,6 +50,9 @@ export function pulseCompanion(port) {
 
 // A native USB reset returns before the factory demo has finished starting.
 const nextProbe = new WeakMap();
+const interruptedRestore = new WeakSet();
+export function restoreInterrupted(port) { return interruptedRestore.has(port); }
+
 
 export async function withProcessor(port, { ESPLoader, Transport }, inspect) {
   const remaining = (nextProbe.get(port) || 0) - Date.now();
@@ -60,7 +63,11 @@ export async function withProcessor(port, { ESPLoader, Transport }, inspect) {
   let operationError;
   try {
     await loader.detectChip("default_reset", 2);
-    return await inspect(loader);
+    const guard = {
+      beginRestore: () => interruptedRestore.add(port),
+      finishRestore: () => interruptedRestore.delete(port),
+    };
+    return await inspect(loader, guard);
   } catch (error) {
     operationError = error;
     throw error;
@@ -68,7 +75,7 @@ export async function withProcessor(port, { ESPLoader, Transport }, inspect) {
     try {
       // On the native USB Serial/JTAG port, pulse RTS with GPIO0 released.
       // esptool-js 0.7.1's hard_reset only deasserts RTS on this transport.
-      if (loader.chip) await loader.after("custom_reset", false, "D0|R1|W150|R0");
+      if (loader.chip && !restoreInterrupted(port)) await loader.after("custom_reset", false, "D0|R1|W150|R0");
     } catch (error) {
       if (!operationError) throw error;
     } finally {
