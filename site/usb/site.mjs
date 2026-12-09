@@ -159,11 +159,13 @@ confirm.addEventListener("click", async () => {
   const progress = detail => show("Updating over USB", detail);
   try {
     progress("Checking the installed build and flash layout…");
-    const published = await factoryRelease();
+    const intermediate = selectedRoute.target.buildId === "a7b3baaeb";
+    const folder = intermediate ? "./via-0.1.22" : "./firmware";
+    const published = await factoryRelease(folder);
     if (published.sha256 !== selectedRoute.target.sha256 || published.version !== selectedRoute.target.version)
       throw Error("The release changed. Reload the installer.");
-    await verifyLatest(published);
-    const response = await fetch("./firmware/app.bin", {cache:"no-store"});
+    await verifyLatest(published, intermediate ? "tags/v0.1.22" : "latest");
+    const response = await fetch(folder+"/app.bin", {cache:"no-store"});
     if (!response.ok) throw Error("Could not download the firmware.");
     const bytes = new Uint8Array(await response.arrayBuffer());
     await verifyImage(bytes, selectedRoute.target);

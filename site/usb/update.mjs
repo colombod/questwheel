@@ -63,7 +63,15 @@ export const launch = Object.freeze({
   "sha256": "79ea75a293007157b1c9b7bf5c5f274e7684d8b0ccf6fc77a65a7a3dbb53aadb"
 });
 export const prelaunch = Object.freeze({"version": "0.1.10", "buildId": "2cfdf2195", "size": 2657344, "md5": "d4dd83f12cd9315591bfbae3e90f5d7e", "sha256": "02b7421ae776921c3861be4da8d8cfc9d4209effaa192a7182166c464455dc7c"});
+export const staged023 = Object.freeze({
+  "version": "0.1.23",
+  "buildId": "3e8bed975",
+  "size": 3135888,
+  "sha256": "2e2afe1b41a119ebeb282815be01fe719cf3d1f16624dce78c7327d708fb0bc3",
+  "md5": "9f6f49c823e212ffdb257332bbc606b0"
+});
 const routes = [
+  { source: release, channel: "release", target: staged023 },
   { source: questwheel021, channel: "release", target: release },
   { source: questwheel017, channel: "release", target: release },
   { source: questwheel016, channel: "release", target: release },
