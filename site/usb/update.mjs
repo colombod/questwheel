@@ -77,7 +77,15 @@ export const questwheel024 = Object.freeze({
   "sha256": "691edb470979ae7c776f9e4b9e3261282c14a7de2426fc7bfd34bb799e9d87a8",
   "md5": "cae416701477c2e7bc0bcc299e9948fa"
 });
+export const questwheel025 = Object.freeze({
+  "version": "0.1.25",
+  "buildId": "0485c7e89",
+  "size": 3136880,
+  "sha256": "7772b205d2ba37bb38cf62f79f894182d5b5d758f09b821fba05cbdf271d9e8d",
+  "md5": "ae8fb7b23e5e4b0c567e47df9d25b8ef"
+});
 const routes = [
+  { source: questwheel024, channel: "release", target: questwheel025 },
   { source: staged023, channel: "release", target: questwheel024 },
   { source: release, channel: "release", target: staged023 },
   { source: questwheel021, channel: "release", target: release },
