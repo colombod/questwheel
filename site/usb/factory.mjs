@@ -12,8 +12,8 @@ function flashFiles(release) {
   return [{name:"app.bin", address:0x10000, version, size, sha256, md5}, ...bootFiles];
 }
 
-export async function factoryRelease() {
-  const result = await fetch("./firmware/release.json", {cache:"no-store"});
+export async function factoryRelease(folder="./firmware") {
+  const result = await fetch(folder+"/release.json", {cache:"no-store"});
   if (!result.ok) throw Error("Could not read the USB install version. Try again.");
   const release = await result.json();
   if (!/^\d+\.\d+\.\d+$/.test(release.version) || !/^[0-9a-f]{9}$/.test(release.buildId) ||
@@ -25,8 +25,8 @@ export async function factoryRelease() {
   return release;
 }
 
-export async function verifyLatest(release) {
-  const response = await fetch("https://api.github.com/repositories/1488674357/releases/latest", {cache:"no-store"});
+export async function verifyLatest(release, endpoint="latest") {
+  const response = await fetch("https://api.github.com/repositories/1488674357/releases/"+endpoint, {cache:"no-store"});
   if (!response.ok) throw Error("Could not confirm the latest GitHub release. Try again before installing.");
   const latest = await response.json();
   const digest = name => latest.assets?.find(asset => asset.name === name)?.digest;
