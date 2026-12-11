@@ -1,14 +1,15 @@
 // Addresses and build identities are supplied by the installer, never by an archive.
-import {checkFlash, checkRom, flashDigest, bootPlan, words, questwheel026, questwheel025, questwheel024, prelaunch, launch, offlinePack, gestures, questwheel014, questwheel015, questwheel016, questwheel017, questwheel021, release} from "./update.mjs";
+import {checkFlash, checkRom, flashDigest, bootPlan, words, questwheel027, questwheel026, questwheel025, questwheel024, prelaunch, launch, offlinePack, gestures, questwheel014, questwheel015, questwheel016, questwheel017, questwheel021, release} from "./update.mjs";
 import {digest} from "./factory.mjs";
 
 // Qualification build; the public installer target is selected independently.
 export const guardCandidate = {"version": "0.1.23", "buildId": "3e8bed975", "size": 3135888, "md5": "9f6f49c823e212ffdb257332bbc606b0"};
 
-const builds = [questwheel026,questwheel025,questwheel024,guardCandidate,prelaunch, launch, offlinePack, gestures, questwheel014, questwheel015, questwheel016, questwheel017, questwheel021, release];
+const builds = [questwheel027,questwheel026,questwheel025,questwheel024,guardCandidate,prelaunch, launch, offlinePack, gestures, questwheel014, questwheel015, questwheel016, questwheel017, questwheel021, release];
 // Each forward edge names exact builds and the data conversion the target runs.
 // Adding a new target to the download catalog must never create an import route.
 const migrations = new Map([
+  ["7d09f6f80/f250d22d7", "preserve-session-v7-clock-and-party-banks"],
   ["0485c7e89/7d09f6f80", "preserve-session-v7-add-local-timer-bank"],
   ["de710d9a1/0485c7e89", "preserve-session-v7"],
   ["3e8bed975/de710d9a1", "preserve-session-v7"],
