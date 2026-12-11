@@ -114,7 +114,10 @@ connect.addEventListener("click", async () => {
       const [major,minor,patch]=app.version.split(".").map(Number);
       setupLink.hidden=major===0 && (minor<1 || (minor===1 && patch<9));
       if(supported(app))data.attach(selected,app);
-      route = updateRoute(app);
+      const candidate = updateRoute(app);
+      const current = await factoryRelease();
+      route = candidate?.target.version === current.version &&
+        candidate.target.sha256 === current.sha256 ? candidate : null;
       update.hidden = !route;
       if (route) {
         const version = route.target.version;
