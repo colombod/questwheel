@@ -1,6 +1,6 @@
 # Questwheel
 
-**First release for players and DMs: 0.1.26.**
+**Current release for players and DMs: 0.1.27.** Player releases begin at 0.1.26.
 
 Bring your D&D character to the dial. Roll checks, cast spells and track your turn at the table.
 
