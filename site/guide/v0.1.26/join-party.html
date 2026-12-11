@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111923">
+  <meta name="color-scheme" content="dark">
+  <title>Join the table as a player · Firmware 0.1.26 · Questwheel</title>
+  <link rel="stylesheet" href="../../guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to guide</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="../../index.html"><img src="../../dragon-eye.jpg" alt="" width="42" height="42"><span>Questwheel</span></a>
+      <details class="guide-menu" open><summary>Guide menu</summary><nav aria-label="Guide navigation"><a href="install.html">Updates &amp; recovery</a><a href="index.html">Manual</a><a href="features.html">Features</a><a href="rules.html">Rules</a><a class="usb-link" href="../../usb/index.html">USB installer</a></nav></details>
+      <script>
+        const menu = document.querySelector(".guide-menu");
+        const narrow = matchMedia("(max-width: 58rem)");
+        function fitMenu() { menu.open = !narrow.matches; }
+        fitMenu(); narrow.addEventListener("change",fitMenu);
+        menu.addEventListener("keydown",event => { if (narrow.matches && event.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); } });
+      </script>
+    </div>
+  </header>
+  <main id="main"><header class="chapter"><div><p>Party guide · Firmware 0.1.26</p><h1>Join the table as a player</h1></div><img src="screens/guide/party-invitations.webp" alt=""></header><article class="reading lesson"><nav aria-label="Learning guides"><a href="start.html">First session</a> · <a href="index.html">Full manual</a></nav><p class="lesson-intro">Choose the character you’ll play before you join. The host runs the table’s private Wi-Fi, so you can leave your phone in your pocket.</p><h2>Join Lanterns</h2><ol><li>Open your character’s sheet. Browse sideways to <strong>Party</strong> and tap it. When the host sees <strong>Table code</strong>, tap <strong>Find party</strong> on your dial. If someone has already joined, the host taps <strong>Invite player</strong> to invite the next person.</li><li>On first contact, compare the six digits with the host. If they match, tap <strong>Confirm</strong> on your dial. The host taps <strong>Codes match</strong>.</li><li>Check the offered party and host names, then tap <strong>Join as player</strong>. The host taps <strong>Approve player</strong>. Wait through <strong>Joining table</strong>. Your character sheet opens automatically when the dial connects. Keep it open for the DM’s first roll.</li></ol><figure><img src="screens/guide/party-invitations.webp" alt="Invitation screens on the host and joining dials" loading="lazy"><figcaption>Check the table name with the person hosting before taking a seat.</figcaption></figure><h2>When the DM asks you to roll</h2><p>On a DM-founded table, your sheet shows <strong>DM request</strong> and the roll name. Spin or tap <strong>Roll d20</strong> once. <strong>Saved · sending</strong> means your roll is recorded. Let the dial deliver it. A save addressed to someone else leaves your sheet free.</p><figure><img src="screens/guide/party-founding-request.webp" alt="Orphen’s sheet prompting him to roll a Dexterity save"><figcaption>When the request is yours, the roll appears on your sheet.</figcaption></figure><p>If a DM asks to join a player-founded table, the host taps <strong>Approve DM</strong> to cast their own vote. Each other player sees the candidate’s name on their sheet and taps <strong>Approve</strong> or <strong>Decline</strong>. After the vote, the host swipes up to return to their sheet for any save request. A saved seat lets you rejoin after a restart. Use <strong>Leave party</strong> when you intend to give up that seat.</p><p class="lesson-next"><a href="dm-seat.html">Next · Take the DM seat</a></p></article></main><footer class="colophon">
+    <div class="colophon-inner">
+      <a class="footer-brand" href="../../index.html">Questwheel</a>
+      <div><a href="../../index.html#hardware">Hardware &amp; ports</a><a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a feature</a><a href="https://github.com/colombod/questwheel/releases">Releases</a><a href="https://github.com/colombod/questwheel">Questwheel on GitHub</a></div>
+    </div>
+    <p class="independence">Questwheel is an independent fan project. It is not affiliated with or endorsed by Wizards of the Coast.</p>
+  </footer>
+</body>
+</html>
