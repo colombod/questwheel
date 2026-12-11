@@ -1,5 +1,7 @@
 # Questwheel
 
+**First player release: 0.1.26.**
+
 Bring your D&D character to the dial. Roll checks, cast spells and track your turn at the table.
 
 - [Open the player guide](https://colombod.github.io/questwheel/)
