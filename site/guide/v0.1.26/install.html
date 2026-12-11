@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#111923">
   <meta name="color-scheme" content="dark">
-  <title>Installation · Firmware 0.1.26 · Questwheel</title>
+  <title>Installation · Firmware 0.1.26 · first release · Questwheel</title>
   <link rel="stylesheet" href="../../guide.css">
 </head>
 <body>
@@ -23,10 +23,10 @@
       </script>
     </div>
   </header>
-  <main id="main"><p class="archive-notice"><a href="../../usb/index.html">First install? Identify the dial and install in your browser.</a></p><header class="chapter"><div><p>Firmware 0.1.26</p><h1 id="install-or-update-questwheel-0126">Install or update Questwheel 0.1.26</h1></div><img src="../../usb/dial-end.svg" width="112" height="112" alt=""></header><div class="reading-layout">
+  <main id="main"><header class="chapter"><div><p>Firmware 0.1.26 · first release</p><h1 id="install-or-update-questwheel-0126">Install or update Questwheel 0.1.26</h1></div><img src="../../usb/dial-end.svg" width="112" height="112" alt=""></header><div class="reading-layout">
   <article class="reading">
 <p>On the Waveshare ESP32-S3-Knob-Touch-LCD-1.8, tap the top status arc and open <strong>Firmware</strong> to see your version and build ID. The 0.1.26 release build ID is <strong>7d09f6f80</strong>.</p>
-<p>The player guide and USB installer have moved to the <a href="https://colombod.github.io/questwheel/">Questwheel site</a>. Replace bookmarks for the old <code>/dnd-companion/</code> Pages site. Existing dials can use their normal Firmware menu.</p>
+<p><strong>0.1.26 is the first Questwheel player release.</strong> Start with the USB installer, add your character, and play.</p>
 <h2 id="first-install-over-usb">First install over USB</h2>
 <p>A factory dial installs the latest stable player release, even when you open the installer from an older manual. The installer shows the exact version before it writes.</p>
 <ol type="1">
@@ -35,20 +35,12 @@
 <li>Choose <strong>Install Questwheel</strong> for the version shown. Keep the cable connected until the installer confirms the same version and its build ID. Open <strong>USB setup</strong> or scan the two phone setup QR codes on the dial to add your character.</li>
 </ol>
 <p><img src="screens/guide/usb-check.png" alt="USB cable orientation at the Waveshare dial" /></p>
-<h2 id="update-over-wi-fi-from-0125">Update over Wi-Fi from 0.1.25</h2>
-<p>A private party network has no internet access. <strong>If 0.1.25 has a saved private party, update over USB to keep that party.</strong> Its reconnect logic can interrupt a Wi-Fi download even after you select an internet network; the incomplete image is rejected and the old application stays installed. Solo 0.1.25 dials can use the Wi-Fi steps below. In 0.1.26, Firmware can temporarily use saved internet Wi-Fi and then rejoin the saved party. The Mac or phone does not need to change its own network.</p>
-<p><strong>Export player data first.</strong> This release adds timer state. After successful installation it does not offer Previous firmware for 0.1.25 or older. A full pre-update recovery image remains a way to restore the earlier snapshot; it cannot retain later timer play.</p>
-<ol type="1">
-<li>Connect to your saved Wi-Fi. On the dial, tap the top status arc, open <strong>Firmware</strong>, then tap <strong>Check now</strong>. Read the 0.1.26 offer.</li>
-<li>Tap <strong>Install update</strong> and keep the dial powered through restart. Open <strong>Firmware</strong> again and check for <strong>0.1.26</strong> and build <strong>7d09f6f80</strong>.</li>
-<li>Reopen your character and party. Check saved HP, resources and artwork. Keep the pre-update export; the older application is not a compatible reader of the new timer state.</li>
-</ol>
-<h2 id="update-over-usb-from-earlier-supported-releases">Update over USB from earlier supported releases</h2>
-<ol type="1">
-<li>Connect the dial and open the <a href="https://colombod.github.io/questwheel/usb/index.html">USB installer</a>. Select <strong>Choose dial</strong> and check the reported version and build. Use <strong>Pulse this dial</strong> if several units are connected.</li>
-<li>Under <strong>Player data</strong>, enter and repeat a file password, then select <strong>Export player data</strong>. Once the installer verifies the export, install the version offered. The installer takes older builds through each supported step. Reconnect and export again to install 0.1.26. Keep the cable connected until the installer confirms the restarted dial and its build ID.</li>
-<li>Open your character and its Pack. Saved inventory and coin balances are available immediately when the cached sheet contains them. The USB route preserves player data. The same 0.1.26 application is used for USB and Wi-Fi.</li>
-</ol>
+<h2 id="future-updates-over-wi-fi">Future updates over Wi-Fi</h2>
+<p>Updates are optional. On the dial, tap the <strong>top status arc → Firmware → Check now</strong>. When an update is available, read its changes and choose <strong>Install update</strong>, or swipe up to keep playing.</p>
+<p>The dial needs a saved internet-connected Wi-Fi network. During a private-party update check, Questwheel temporarily uses that network and then returns to the saved party. You do not need to leave the party or change your phone or computer's network.</p>
+<p>Export player data before installing an update and keep the dial powered through restart. <strong>Previous firmware</strong> is available only when a compatible installed version exists; it is not available on a first installation.</p>
+<h2 id="update-over-usb">Update over USB</h2>
+<p>Connect to the <a href="https://colombod.github.io/questwheel/usb/index.html">USB installer</a>, choose your dial and check its identity. Export player data, then follow the offered update. Keep the cable connected until the installer verifies the running version and build ID. USB and Wi-Fi use the same release application.</p>
 <h2 id="export-or-import-player-data">Export or import player data</h2>
 <p>Connect the dial to desktop Chrome or Edge and open the <a href="https://colombod.github.io/questwheel/usb/index.html#player-data">USB installer and data utility</a>. Choose the dial’s port. <strong>Pulse this dial</strong> helps identify it when several are connected.</p>
 <p><img src="screens/guide/player-data.png" alt="Desktop USB utility showing the password fields, Export player data and the import controls" /></p>
@@ -57,7 +49,7 @@
 <li><strong>Preview.</strong> For an import, first export the current dial to a separate file. Open <strong>Import a saved export</strong>, enter the original file’s password, choose its <code>.dialdata</code> file and select <strong>Preview import</strong>. Check the date, dial identifier, source firmware and destination firmware. An import replaces the full saved state on that dial.</li>
 <li><strong>Restore or migrate.</strong> Confirm the replacement or migration. The utility writes the changed data, verifies it, then checks the restarted dial and roster. Open a character and check Pack, artwork and Wi-Fi.</li>
 </ol>
-<p>The encrypted file includes cached characters and books, artwork, local inventory, HP, rolls, Undo and device settings including Wi-Fi credentials. It stays on your computer. The firmware stays installed. Exports are bound to the same physical dial. The utility supports same-version restores on official builds <strong>0.1.10</strong> through <strong>0.1.17</strong> and on <strong>0.1.21</strong>, <strong>0.1.22</strong>, <strong>0.1.23</strong>, <strong>0.1.24</strong>, <strong>0.1.25</strong> and <strong>0.1.26</strong>. To import an older export onto 0.1.26, restore it on a supported build through 0.1.25 and export again on 0.1.25. When migrating from 0.1.10, the newer firmware converts the older session the next time you save an action.</p>
+<p>The encrypted file includes cached characters and books, artwork, local inventory, HP, rolls, Undo and device settings including Wi-Fi credentials. It stays on your computer. The firmware stays installed. Exports are bound to the same physical dial. The utility supports restoring a 0.1.26 export to the same physical dial on 0.1.26. It checks firmware compatibility before enabling import.</p>
 <p><strong>Interrupted import.</strong> Keep both exports and keep the dial powered. If the page reports recovery, leave that tab open, reconnect the same USB cable and confirm the original import again. If the running app cannot identify itself, open <strong>Cable &amp; browser help → Recover player data</strong>. It verifies the dial and installed firmware before enabling data transfer. If any check fails, keep the backups.</p>
 <p><strong>Inventory stays local.</strong> Beyond receives no updates from the dial. An accepted sheet refresh can remove an item and its local adjustments. <a href="index.html#refresh-and-play-offline">See which quantities survive refresh</a>.</p>
 <h2 id="restore-a-usb-recovery-backup">Restore a USB recovery backup</h2>
@@ -73,8 +65,8 @@
 <li><a href="#install-or-update-questwheel-0126" id="toc-install-or-update-questwheel-0126">Install or update Questwheel 0.1.26</a>
 <ul>
 <li><a href="#first-install-over-usb" id="toc-first-install-over-usb">First install over USB</a></li>
-<li><a href="#update-over-wi-fi-from-0125" id="toc-update-over-wi-fi-from-0125">Update over Wi-Fi from 0.1.25</a></li>
-<li><a href="#update-over-usb-from-earlier-supported-releases" id="toc-update-over-usb-from-earlier-supported-releases">Update over USB from earlier supported releases</a></li>
+<li><a href="#future-updates-over-wi-fi" id="toc-future-updates-over-wi-fi">Future updates over Wi-Fi</a></li>
+<li><a href="#update-over-usb" id="toc-update-over-usb">Update over USB</a></li>
 <li><a href="#export-or-import-player-data" id="toc-export-or-import-player-data">Export or import player data</a></li>
 <li><a href="#restore-a-usb-recovery-backup" id="toc-restore-a-usb-recovery-backup">Restore a USB recovery backup</a></li>
 </ul></li>
