@@ -320,3 +320,6 @@ a:hover { color: #e5fff7; }
 .lesson figure img { display: block; width: auto; max-width: 100%; max-height: 18rem; }
 .lesson figcaption { margin-top: .6rem; color: var(--sea); }
 .lesson-next { padding-top: 1.4rem; border-top: 1px solid #42514f; }
+
+/* Native dial captures retain the visible circular glass boundary. */
+.reading img[src$="short-rest-timers.png"] { border-radius:50%; width:360px; max-width:100%; }
