@@ -1,8 +1,10 @@
 # Questwheel
 
-**First player release: 0.1.26.**
+**First release for players and DMs: 0.1.26.**
 
 Bring your D&D character to the dial. Roll checks, cast spells and track your turn at the table.
+
+One firmware includes both player and DM modes. On the dial, choose **Create as DM** to host the table, collect initiative and request a player’s Dexterity save. A player-founded table can instead approve a guest DM. No separate DM download or laptop is required.
 
 - [Open the player guide](https://colombod.github.io/questwheel/)
 - [Install or update over USB](https://colombod.github.io/questwheel/usb/index.html)
