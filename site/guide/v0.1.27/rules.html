@@ -13,7 +13,7 @@
   <header class="masthead">
     <div class="mast-inner">
       <a class="brand" href="../../index.html"><img src="../../dragon-eye.jpg" alt="" width="42" height="42"><span>Questwheel</span></a>
-      <details class="guide-menu" open><summary>Guide menu</summary><nav aria-label="Guide navigation"><a href="install.html">Updates &amp; recovery</a><a href="index.html">Manual</a><a href="features.html">Features</a><a href="rules.html" aria-current="page">Rules</a><a class="usb-link" href="../../usb/index.html">USB installer</a></nav></details>
+      <details class="guide-menu" open><summary>Guide menu</summary><nav aria-label="Guide navigation"><a href="start.html">Start here</a><a href="install.html">Updates &amp; recovery</a><a href="index.html">Manual</a><a href="features.html">Features</a><a href="rules.html" aria-current="page">Rules</a><a class="usb-link" href="../../usb/index.html">USB installer</a></nav></details>
       <script>
         const menu = document.querySelector(".guide-menu");
         const narrow = matchMedia("(max-width: 58rem)");
@@ -23,7 +23,7 @@
       </script>
     </div>
   </header>
-  <main id="main"><p class="archive-notice">Archived guide for firmware 0.1.27. <a href="../v0.1.28/rules.html">See the current guide</a>.</p><header class="chapter"><div><p>Firmware 0.1.27</p><h1 id="which-dd-rules-does-my-dial-use">Which D&amp;D rules does my dial use?</h1></div><img src="screens/guide/saves.png" width="112" height="112" alt=""></header><div class="reading-layout">
+  <main id="main"><p class="archive-notice">Archived guide for firmware 0.1.27. <a href="../v0.1.29/rules.html">See the current guide</a>.</p><header class="chapter"><div><p>Firmware 0.1.27</p><h1 id="which-dd-rules-does-my-dial-use">Which D&amp;D rules does my dial use?</h1></div><img src="screens/guide/saves.png" width="112" height="112" alt=""></header><div class="reading-layout">
   <article class="reading">
 <p>The dial supports player characters built with <strong>D&amp;D fifth edition</strong>, using the <strong>2014 or 2024 rules</strong>, including mixed sheets. The version of each class, spell or feature on your saved sheet determines which supported rule applies. There is no global edition setting. Earlier D&amp;D editions and other tabletop systems need a different rules engine.</p>
 <p>For a character created in Setup, enter the totals your table uses. The dial applies those modifiers, rolls entered attack and damage dice, tracks HP and spends configured slots or counters. A class or spell name on a local sheet is a label. Resolve its individual effects at the table. The feature-specific automation below uses recognized data on linked sheets.</p>
@@ -175,10 +175,19 @@
   </aside>
   </div>
 </main>
+  <script>
+    // Keep dialogue audible when moving between stories.
+    const stories = document.querySelectorAll(".film video");
+    for (const story of stories) {
+      story.addEventListener("play", () => {
+        for (const other of stories) if (story !== other) other.pause();
+      });
+    }
+  </script>
   <footer class="colophon">
     <div class="colophon-inner">
       <a class="footer-brand" href="../../index.html">Questwheel</a>
-      <div><a href="../../index.html#hardware">Hardware &amp; ports</a><a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a feature</a><a href="https://github.com/colombod/questwheel/releases">Releases</a><a href="https://github.com/colombod/questwheel">Source on GitHub</a></div>
+      <div><a href="../../index.html#hardware">Hardware &amp; ports</a><a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a feature</a><a href="https://github.com/colombod/questwheel/releases">Releases</a><a href="https://github.com/colombod/questwheel">Questwheel on GitHub</a></div>
     </div>
     <p class="independence">Questwheel is an independent fan project. It is not affiliated with or endorsed by Wizards of the Coast.</p>
   </footer>
