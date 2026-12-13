@@ -23,7 +23,7 @@
       </script>
     </div>
   </header>
-  <main id="main"><header class="chapter"><div><p>Firmware 0.1.28</p><h1 id="what-can-i-do-with-my-character">What can I do with my character?</h1></div><img src="screens/guide/spellbook.png" width="112" height="112" alt=""></header><div class="reading-layout">
+  <main id="main"><p class="archive-notice">Archived guide for firmware 0.1.28. <a href="../v0.1.29/features.html">See the current guide</a>.</p><header class="chapter"><div><p>Firmware 0.1.28</p><h1 id="what-can-i-do-with-my-character">What can I do with my character?</h1></div><img src="screens/guide/spellbook.png" width="112" height="112" alt=""></header><div class="reading-layout">
   <article class="reading">
 <h2 id="whats-new-in-0128">What’s new in 0.1.28</h2>
 <p>Go straight to solo play even when the rest of the party is offline. <strong>Play solo</strong> remembers the party for an explicit return and stays selected after restart. Use <strong>New game</strong> to change tables or <strong>Forget party</strong> to clear this dial's remembered seat without waiting for other dials.</p>
@@ -134,10 +134,19 @@
   </aside>
   </div>
 </main>
+  <script>
+    // Keep dialogue audible when moving between stories.
+    const stories = document.querySelectorAll(".film video");
+    for (const story of stories) {
+      story.addEventListener("play", () => {
+        for (const other of stories) if (story !== other) other.pause();
+      });
+    }
+  </script>
   <footer class="colophon">
     <div class="colophon-inner">
       <a class="footer-brand" href="../../index.html">Questwheel</a>
-      <div><a href="../../index.html#hardware">Hardware &amp; ports</a><a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a feature</a><a href="https://github.com/colombod/questwheel/releases">Releases</a><a href="https://github.com/colombod/questwheel">Source on GitHub</a></div>
+      <div><a href="../../index.html#hardware">Hardware &amp; ports</a><a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a feature</a><a href="https://github.com/colombod/questwheel/releases">Releases</a><a href="https://github.com/colombod/questwheel">Questwheel on GitHub</a></div>
     </div>
     <p class="independence">Questwheel is an independent fan project. It is not affiliated with or endorsed by Wizards of the Coast.</p>
   </footer>
