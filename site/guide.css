@@ -395,7 +395,11 @@ a:hover { color: #e5fff7; }
 }
 
 .hero-instrument {
-  position:absolute; bottom:-1%; right:0; width:min(48vw, 55rem);
+  position:absolute; bottom:-1%; right:0; width:min(44vw, 55rem);
+  /* Feather the map, shadow catcher and animated light as one foreground. */
+  mask-image:
+    radial-gradient(ellipse 10% 14% at 14% 66%, black 57%, #000b 72%, transparent),
+    radial-gradient(ellipse 75% 116% at 75% 86%, black 70%, #000e 78%, #0007 88%, #0001 97%, transparent 100%);
   pointer-events:none; isolation:isolate;
 }
 .hero-instrument img { width:100%; height:auto; display:block; }
@@ -404,8 +408,7 @@ a:hover { color: #e5fff7; }
 }
 .hero-instrument::before {
   z-index:-1; background:url("campaign-map.webp") center / cover;
-  mask-image:linear-gradient(transparent, black 36%),linear-gradient(90deg, transparent, black 14%);
-  mask-composite:intersect;
+  mask-image:linear-gradient(transparent, #0002 9%, black 42%);
 }
 @media (prefers-reduced-motion:no-preference) {
   .hero-instrument::after {
@@ -416,8 +419,11 @@ a:hover { color: #e5fff7; }
   @keyframes glint { from {opacity:.12} to {opacity:.85} }
 }
 @media (max-width:47rem) {
-  .hero { display:block; padding-top:min(85vw,29rem); background-size:auto min(95vw,33rem); background-position:72% top; }
+  .hero { display:block; padding-top:min(85vw,29rem); background-size:auto min(95vw,33rem); background-position:calc(72% - max(0px, (100vw - 600px) * .55)) top; }
   .hero-content { display:block; padding:0; }
-  .hero-instrument { top:min(26vw,9rem); bottom:auto; width:min(90vw,31rem); right:0; }
-  .hero-instrument::before { mask-image:linear-gradient(transparent,black 35%,black 76%,transparent), linear-gradient(90deg,transparent,black 14%); }
+  .hero-instrument { top:min(26vw,9rem); bottom:auto; width:min(90vw,31rem); right:0;
+    mask-image:radial-gradient(ellipse 75% 116% at 75% 72%,black 87%, #0004 95%, transparent),linear-gradient(black 89%,transparent);
+    mask-composite:intersect;
+  }
+  .hero-instrument::before { mask-image:linear-gradient(transparent,black 35%,black 76%,transparent); }
 }
