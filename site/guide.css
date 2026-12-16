@@ -108,7 +108,7 @@ a:hover { color: #e5fff7; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem 1.5rem; margin-bottom: 2rem; }
 .section-heading h2, .references h2 { color: var(--ivory); font-size: clamp(2.8rem, 4.3vw, 4.25rem); letter-spacing: -.025em; }
 .text-link { white-space: nowrap; text-underline-offset: .35rem; color: var(--gold); }
-.dial-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.3rem, 3.6vw, 3.7rem); }
+.dial-shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.3rem, 3.6vw, 3.7rem); }
 .move {
   min-width: 0;
   display: grid;
@@ -192,6 +192,7 @@ a:hover { color: #e5fff7; }
 .colophon .footer-brand { color: #cfc9b9; font-size: 1.4rem; }
 .colophon-inner > div { font-size: .88rem; }
 @media (max-width: 58rem) {
+  .dial-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mast-inner { flex-wrap: wrap; }
   .masthead nav { justify-content: start; gap: .5rem .95rem; }
   .reading-layout { display: flex; flex-direction: column; gap: 1.4rem; }
@@ -279,9 +280,9 @@ a:hover { color: #e5fff7; }
   .hero h1 { font-size:clamp(3.35rem,10vw,5.2rem); }
   .setup-path { align-items:start; flex-direction:column; gap:.55rem; padding-block:1.5rem; }
   .reading table { font-size:.92rem; }
-  /* Pair each step with its screen when three round displays would shrink
-     to unreadable thumbnails. Only the single-row spell sequences use this. */
-  .reading table:has(img:is([src$="party-savecall.png"],[src$="party-six.png"],[src$="party-rolled.png"],[src$="party-spell-picked.png"])) {
+  /* Pair each step with its screen when round displays would shrink
+     to unreadable thumbnails. Scope this to single-row sequences. */
+  .reading table:has(img:is([src$="party-savecall.png"],[src$="party-six.png"],[src$="party-rolled.png"],[src$="party-spell-picked.png"],[src$="guest-host.png"],[src$="guest-waiting.png"],[src$="defender-repair.png"])) {
     display:grid; grid-template-columns: minmax(5rem,1fr) minmax(0,2fr);
     & :is(thead,tbody,tr) { display:contents; }
     & th { grid-column:1; align-content:center; }
