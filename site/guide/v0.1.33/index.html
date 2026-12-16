@@ -62,7 +62,7 @@
 </tr>
 </tbody>
 </table>
-<p>The skill selector, spell list, Forge, Health, Rest, Effects, Pack and Turn illustrations are Mac renders of the dial screens using example characters. Other play screens were captured on the dial. Phone illustrations show the English setup with example data. Your own sheet supplies the totals and available options.</p>
+<p>The skill selector, spell list, guest DM save sequence, Battle Smith, Wizard, Forge, Health, Rest, Effects, Pack and Turn illustrations are Mac renders of the dial screens using example characters. Other play screens were captured on the dial. Phone illustrations show the English setup with example data. Your own sheet supplies the totals and available options.</p>
 <h2 id="party-at-the-table">Party at the table</h2>
 <p>Choose the character you want to play and open <strong>Party</strong> on its sheet. One dial hosts the table's private Wi-Fi. Bring the dials close for the invitation. You can play without a phone or home network.</p>
 <ul>
@@ -90,22 +90,41 @@
 <p>If the screen says <strong>Departure unfinished</strong>, the host may already have removed your seat. Stay solo until the host checks the roster. After the old seat is removed, ask for a new invitation. <strong>Forget</strong> clears the local connection only.</p>
 <p>Personal effect timers keep their last known remaining time when you go solo. An unanswered shared turn advance needs a duration ruling; the dial does not guess the missing turn's outcome.</p>
 <h3 id="read-a-host-save-on-both-dials">Read a host save on both dials</h3>
-<p>For this player-founded save flow, seat a separate player before the guest DM: it uses a host, another player and the DM. With two dials, create the table as DM to use the founding DM desk.</p>
-<p>The approved guest DM opens <strong>Party → Ask host for save</strong>. The host returns to their character sheet and taps <strong>Roll save</strong> once. Both dials show the d20, the signed sheet modifier and the total. The host taps <strong>Done</strong> to continue. Before either player rolls, the DM can also tap <strong>Ask player for save</strong> to ask the other player. Each player rolls on their own sheet. Leave <strong>Party</strong> open on the DM dial to see both original dice, modifiers and totals. The encounter holds up to eight save requests.</p>
+<p><strong>A trap catches both players.</strong> Orphen hosts as a player. Igrisbaldo joins first. Once both approve the guest DM, everyone returns to their own sheet. The DM decides who is caught, keeps the DC private and describes the outcome. For individual saves of any ability and group initiative, choose <strong>Create as DM</strong> when starting a campaign.</p>
+<ol type="1">
+<li>The guest DM opens <strong>Party → Ask host for save</strong>. Only Orphen gets a Dexterity save. If both players are caught, wait for <strong>Ask DEX save</strong> and tap it once for Igrisbaldo. Skip that tap for a host-only save.</li>
+<li>Orphen taps <strong>Roll save</strong>, reads the result and taps <strong>Done</strong>. Igrisbaldo can use <strong>My die</strong> or <strong>Roll d20</strong>, check the modifier and tap <strong>Send total</strong>. Rolling alone leaves the DM waiting.</li>
+</ol>
 <table>
 <thead>
 <tr>
-<th>On the host’s sheet</th>
-<th>On the guest DM’s dial</th>
+<th>Host</th>
+<th>Other player</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><img src="screens/guide/host-save-receipt.webp" alt="Host receipt showing d20 4 plus 2 equals 6" /></td>
-<td><img src="screens/guide/guest-dm-save-receipt.webp" alt="Lanterns on the DM dial showing the same 4 plus 2 equals 6" /></td>
+<td><img src="screens/guide/guest-host.png" alt="Host receives a Dexterity save and can tap Roll save" /></td>
+<td><img src="screens/guide/guest-send.png" alt="Second player reviews 4 plus 1 and taps Send total" /></td>
 </tr>
 </tbody>
 </table>
+<p><strong>Read Party on the DM dial.</strong> With both requests queued, each name shows a total or <strong>waiting</strong>. If a player disconnects, have them reconnect on the same sheet and finish the request. Leave the first result in place.</p>
+<table>
+<thead>
+<tr>
+<th>Before Send total</th>
+<th>After Send total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/guest-waiting.png" alt="Orphen has 8 while Igrisbaldo is still waiting" /></td>
+<td><img src="screens/guide/guest-results.png" alt="The DM sees Orphen 8 and Igrisbaldo 5" /></td>
+</tr>
+</tbody>
+</table>
+<p>These four examples are desktop renders of the dial screens. <strong>Turn tracking in 0.1.33</strong> can stall after these saves. If the guest DM sees <strong>Waiting for the table</strong> and the actor stays the same, call turns aloud and track durations at the table. Keep the saved seats. Repeating the saves won’t advance the turn.</p>
 <h3 id="if-the-host-disappears">If the host disappears</h3>
 <p>Let the dials reconnect before rolling again. In a three-dial player-founded table, the DM and remaining player can recover a saved turn and reconcile the original roll when the missing dial returns. Choose <strong>Play solo</strong> to continue independently while the other dials resolve their table. An older <strong>Leaving the table</strong> screen also offers Play solo immediately. With two dials left, both must be present to form a majority. Eight independent radios and recovery through arbitrary sequences of outages are outside this release's hardware qualification.</p>
 <p><img src="screens/guide/party-second-takeover.png" alt="DM desk after a host change showing the recovered turn and save" /></p>
@@ -483,6 +502,7 @@
 </table>
 <p>These spell screens are desktop renders of the dial controls. Update the whole table before sharing. Only player seats appear. Turn for more names. Tap a selected name to remove it. Choosing names and backing out of the preview costs nothing.</p>
 <p><strong>Casting on a monster or someone using paper?</strong> Leave <strong>Targets</strong> empty and tap <strong>Cast</strong>. Say the result aloud. The DM keeps their own records. For a mixed group, choose just the players who need dial updates and announce the other results. Check range, defenses and who is affected together.</p>
+<p><strong>Does an area spell let you pick only one name?</strong> A spellbook saved before 0.1.33 can lack the area information for spells such as <em>Faerie Fire</em>. Agree who is in the area with the DM. If you cannot select everyone affected, clear the names, cast once and resolve the results aloud. Each player records their own result. Avoid casting again for each person.</p>
 <p><strong>Healing several allies?</strong> Choose the names and cast once. On the result, turn to check each name. <strong>Names</strong> lets you change the list without spending again or changing the roll. Tap <strong>Send</strong> when ready. Each recipient applies their own HP cap.</p>
 <table>
 <thead>
@@ -805,6 +825,26 @@
 <h2 id="update-the-dial-over-wi-fi">Update the dial over Wi-Fi</h2>
 <p>On the picker or sheet, tap the <strong>top status arc → Firmware</strong>. <strong>Installed</strong> and <strong>Build ID</strong> identify the software on your dial. Tap <strong>Check now</strong> on Wi-Fi to see an offer. Read the changes, then tap <strong>Install update</strong> or swipe up to dismiss the offer. Keep the dial powered through its restart.</p>
 <p>Questwheel 0.1.26 is the first player release. USB and Wi-Fi use the same application. During an update check, the dial can temporarily use saved internet Wi-Fi and then return to its private party. Export player data before installing an update. See <a href="install.html">installation and recovery</a>.</p>
+<h2 id="battle-smith-and-wizard-at-the-table">Battle Smith and Wizard at the table</h2>
+<p><strong>Before play</strong>, check your prepared spells on the character sheet. A level 5 Forge Battle Smith with one Wizard level has four first-level slots and three second-level slots shared between classes. The Wizard’s prepared list still comes from Wizard level 1. Seeing <strong>Cast</strong> on a spellbook entry does not guarantee it is prepared.</p>
+<p><strong>When you command your Steel Defender</strong>, account for your Bonus Action. Track its HP, reaction and three daily Repairs on its own sheet. Under <strong>Actions</strong>, use <strong>Steel Defender: Repair</strong> for the base roll. With Intelligence 15, add 2 to the displayed 2d8. For Force-Empowered Rend the same character adds 2 to the displayed 1d8 + 2, for 1d8 + 4 on a hit.</p>
+<p><strong>When you have time for a ritual</strong>, check the Wizard source and the ritual tag. For <em>Alarm</em> in your spellbook, use Ritual Adept with your book in hand. Allow ten extra minutes. If the preview offers a slot, swipe up and resolve the ritual at the table without spending one.</p>
+<table>
+<thead>
+<tr>
+<th>Actions</th>
+<th>Spellbook</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/defender-repair.png" alt="Repair displays base 2d8 and Roll dice" /></td>
+<td><img src="screens/guide/wizard-ritual.png" alt="Wizard Alarm displays Ritual option" /></td>
+</tr>
+</tbody>
+</table>
+<p>Desktop renders with example entries. The source and base dice help you check the full rule on your sheet.</p>
+<p><strong>After a short rest</strong>, a level 1 Wizard can use Arcane Recovery once per long rest to regain one spent first-level slot. Record it on your sheet and use that count if the dial differs. Track Tinker’s Magic uses and your replicated items there too. <a href="rules.html#published-supplements-and-class-versions">Rules coverage</a></p>
 <h2 id="playing-a-forge-artificer">Playing a Forge Artificer</h2>
 <p>Turn to <strong>Party</strong>, tap <strong>Sync</strong> and accept the update if your dial is missing a feature you gained on D&amp;D Beyond. Once your Forge Artificer has Flash of Genius, you can use it on your own roll or help another creature. For a failed check or save, tap <strong>Failed? Use reaction</strong> if you want to spend Flash of Genius. The dial keeps the die and adds your bonus. For someone else's failed roll, open <strong>Actions → Flash of Genius</strong>. Confirm that you can see the creature within range and have your Reaction available.</p>
 <p>A Cartographer can have two entries for <em>Faerie Fire</em>. Choose <strong>Cartographer Spells</strong> to spend a spell slot or <strong>Mapping Magic</strong> to spend a feature use. The cast preview shows the cost. <strong>Rest</strong> restores the appropriate uses and offers Undo. <a href="rules.html#published-supplements-and-class-versions">Supported features and sheet-managed effects</a></p>
@@ -904,6 +944,7 @@
 <li><a href="#what-the-table-decides" id="toc-what-the-table-decides">What the table decides</a></li>
 </ul></li>
 <li><a href="#update-the-dial-over-wi-fi" id="toc-update-the-dial-over-wi-fi">Update the dial over Wi-Fi</a></li>
+<li><a href="#battle-smith-and-wizard-at-the-table" id="toc-battle-smith-and-wizard-at-the-table">Battle Smith and Wizard at the table</a></li>
 <li><a href="#playing-a-forge-artificer" id="toc-playing-a-forge-artificer">Playing a Forge Artificer</a></li>
 <li><a href="#timers-over-your-game" id="toc-timers-over-your-game">Timers over your game</a></li>
 </ul></li>
