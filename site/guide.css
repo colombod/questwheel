@@ -279,6 +279,18 @@ a:hover { color: #e5fff7; }
   .hero h1 { font-size:clamp(3.35rem,10vw,5.2rem); }
   .setup-path { align-items:start; flex-direction:column; gap:.55rem; padding-block:1.5rem; }
   .reading table { font-size:.92rem; }
+  /* Pair each step with its screen when three round displays would shrink
+     to unreadable thumbnails. Only the single-row spell sequences use this. */
+  .reading table:has(img:is([src$="party-savecall.png"],[src$="party-six.png"],[src$="party-rolled.png"],[src$="party-spell-picked.png"])) {
+    display:grid; grid-template-columns: minmax(5rem,1fr) minmax(0,2fr);
+    & :is(thead,tbody,tr) { display:contents; }
+    & th { grid-column:1; align-content:center; }
+    & td { grid-column:2; }
+    & :is(th,td):first-child { grid-row:1; }
+    & :is(th,td):nth-child(2) { grid-row:2; }
+    & :is(th,td):nth-child(3) { grid-row:3; }
+    & td img { width:min(100%,16rem); margin:auto; }
+  }
   .reading :is(th,td) { min-width:0; padding:.55rem .6rem; }
   .reading td img { min-width:5.4rem; width:min(30vw,12rem); max-width:100%; }
 }
