@@ -154,16 +154,24 @@ export const questwheel035 = Object.freeze({
   "sha256": "99bc23070d89ef0ef98fda23b7a2e878ffadb5791604da1e3cc38e410f742ff5",
   "md5": "7fa9e4323c6dfe8ae9d4646a9de83493"
 });
+export const questwheel036 = Object.freeze({
+  "version": "0.1.36",
+  "buildId": "72f2f1713",
+  "size": 3131056,
+  "md5": "2a542eb442852141fdda806bb2ae18cf",
+  "sha256": "74f330e0c61ab0969500049c3ed88411f21de1ae966dbe2b72d1b4401404d63d"
+});
 const routes = [
-  { source: questwheel034, channel: "release", target: questwheel035 },
-  { source: questwheel033, channel: "release", target: questwheel035 },
-  { source: questwheel032, channel: "release", target: questwheel035 },
-  { source: questwheel031, channel: "release", target: questwheel035 },
-  { source: questwheel030, channel: "release", target: questwheel035 },
-  { source: questwheel029, channel: "release", target: questwheel035 },
-  { source: questwheel028, channel: "release", target: questwheel035 },
-  { source: questwheel027, channel: "release", target: questwheel035 },
-  { source: questwheel026, channel: "release", target: questwheel035 },
+  { source: questwheel035, channel: "release", target: questwheel036 },
+  { source: questwheel034, channel: "release", target: questwheel036 },
+  { source: questwheel033, channel: "release", target: questwheel036 },
+  { source: questwheel032, channel: "release", target: questwheel036 },
+  { source: questwheel031, channel: "release", target: questwheel036 },
+  { source: questwheel030, channel: "release", target: questwheel036 },
+  { source: questwheel029, channel: "release", target: questwheel036 },
+  { source: questwheel028, channel: "release", target: questwheel036 },
+  { source: questwheel027, channel: "release", target: questwheel036 },
+  { source: questwheel026, channel: "release", target: questwheel036 },
   { source: questwheel025, channel: "release", target: questwheel026 },
   { source: questwheel024, channel: "release", target: questwheel025 },
   { source: staged023, channel: "release", target: questwheel024 },
