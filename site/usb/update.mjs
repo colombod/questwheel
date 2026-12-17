@@ -161,17 +161,25 @@ export const questwheel036 = Object.freeze({
   "md5": "2a542eb442852141fdda806bb2ae18cf",
   "sha256": "74f330e0c61ab0969500049c3ed88411f21de1ae966dbe2b72d1b4401404d63d"
 });
+export const questwheel037 = Object.freeze({
+  "version": "0.1.37",
+  "buildId": "06342f19d",
+  "size": 3143584,
+  "md5": "4405f53237037db82cbaa15e6f7abf30",
+  "sha256": "d1bd70ec64d0131604879c6ee91054a6b42888a7285ff8be80e08de72fc8df29"
+});
 const routes = [
-  { source: questwheel035, channel: "release", target: questwheel036 },
-  { source: questwheel034, channel: "release", target: questwheel036 },
-  { source: questwheel033, channel: "release", target: questwheel036 },
-  { source: questwheel032, channel: "release", target: questwheel036 },
-  { source: questwheel031, channel: "release", target: questwheel036 },
-  { source: questwheel030, channel: "release", target: questwheel036 },
-  { source: questwheel029, channel: "release", target: questwheel036 },
-  { source: questwheel028, channel: "release", target: questwheel036 },
-  { source: questwheel027, channel: "release", target: questwheel036 },
-  { source: questwheel026, channel: "release", target: questwheel036 },
+  { source: questwheel036, channel: "release", target: questwheel037 },
+  { source: questwheel035, channel: "release", target: questwheel037 },
+  { source: questwheel034, channel: "release", target: questwheel037 },
+  { source: questwheel033, channel: "release", target: questwheel037 },
+  { source: questwheel032, channel: "release", target: questwheel037 },
+  { source: questwheel031, channel: "release", target: questwheel037 },
+  { source: questwheel030, channel: "release", target: questwheel037 },
+  { source: questwheel029, channel: "release", target: questwheel037 },
+  { source: questwheel028, channel: "release", target: questwheel037 },
+  { source: questwheel027, channel: "release", target: questwheel037 },
+  { source: questwheel026, channel: "release", target: questwheel037 },
   { source: questwheel025, channel: "release", target: questwheel026 },
   { source: questwheel024, channel: "release", target: questwheel025 },
   { source: staged023, channel: "release", target: questwheel024 },
