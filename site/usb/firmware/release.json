@@ -1,8 +1,8 @@
 {
-  "version": "0.1.38",
-  "buildId": "c2f7c710d",
-  "size": 3143840,
-  "sha256": "bbe1aa2f69ecab10ebaebad4b6a3b515f1c7ea475229d4072a970ccfb0bc9238",
-  "md5": "f52d1e860dd246feaad7c516465eae7c",
-  "kitSha256": "f27c3036bddac3e0eaaf9338f3d5dacaa6c554ec56a8872062025fc618a877f4"
+  "version": "0.1.39",
+  "buildId": "1673b2cbe",
+  "size": 3061008,
+  "sha256": "94b365aa7771cad1af2cb6af48aa24ee69dded32681355e1ed9af461a9213195",
+  "md5": "d87ae011d97d28a1d477f85eecd115a2",
+  "kitSha256": "cbc1e3b066b9cb74f66801f2487755c6cb09541cd2aedce470191de53e8dddd5"
 }
