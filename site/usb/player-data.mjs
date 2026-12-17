@@ -1,14 +1,26 @@
 // Addresses and build identities are supplied by the installer, never by an archive.
-import {checkFlash, checkRom, flashDigest, bootPlan, words, questwheel037,questwheel036, questwheel035, questwheel034, questwheel033, questwheel032, questwheel031, questwheel030, questwheel029, questwheel028, questwheel027, questwheel026, questwheel025, questwheel024, prelaunch, launch, offlinePack, gestures, questwheel014, questwheel015, questwheel016, questwheel017, questwheel021, release} from "./update.mjs";
+import {checkFlash, checkRom, flashDigest, bootPlan, words, questwheel038,questwheel037,questwheel036, questwheel035, questwheel034, questwheel033, questwheel032, questwheel031, questwheel030, questwheel029, questwheel028, questwheel027, questwheel026, questwheel025, questwheel024, prelaunch, launch, offlinePack, gestures, questwheel014, questwheel015, questwheel016, questwheel017, questwheel021, release} from "./update.mjs";
 import {digest} from "./factory.mjs";
 
 // Qualification build; the public installer target is selected independently.
 export const guardCandidate = {"version": "0.1.23", "buildId": "3e8bed975", "size": 3135888, "md5": "9f6f49c823e212ffdb257332bbc606b0"};
 
-const builds = [questwheel037,questwheel036,questwheel035,questwheel034,questwheel033,questwheel032,questwheel031,questwheel030,questwheel029,questwheel028,questwheel027,questwheel026,questwheel025,questwheel024,guardCandidate,prelaunch, launch, offlinePack, gestures, questwheel014, questwheel015, questwheel016, questwheel017, questwheel021, release];
+const builds = [questwheel038,questwheel037,questwheel036,questwheel035,questwheel034,questwheel033,questwheel032,questwheel031,questwheel030,questwheel029,questwheel028,questwheel027,questwheel026,questwheel025,questwheel024,guardCandidate,prelaunch, launch, offlinePack, gestures, questwheel014, questwheel015, questwheel016, questwheel017, questwheel021, release];
 // Each forward edge names exact builds and the data conversion the target runs.
 // Adding a new target to the download catalog must never create an import route.
 const migrations = new Map([
+  ["06342f19d/c2f7c710d", "preserve-session-v7-clock-and-party-banks"],
+  ["72f2f1713/c2f7c710d", "preserve-session-v7-clock-and-party-banks"],
+  ["a6536ad7a/c2f7c710d", "preserve-session-v7-clock-and-party-banks"],
+  ["de30bb81b/c2f7c710d", "preserve-session-v7-clock-and-party-banks"],
+  ["062e3ee2b/c2f7c710d", "preserve-session-v7-clock-and-party-banks"],
+  ["8c9c8b005/c2f7c710d", "preserve-session-v7-clock-and-party-banks"],
+  ["2ecfcb14b/c2f7c710d", "preserve-session-v7-clock-and-party-banks"],
+  ["d9a8c85c4/c2f7c710d", "preserve-session-v7-clock-and-party-banks"],
+  ["d09de7749/c2f7c710d", "preserve-session-v7-clock-and-party-banks"],
+  ["26d25c4cf/c2f7c710d", "preserve-session-v7-clock-and-party-banks"],
+  ["f250d22d7/c2f7c710d", "preserve-session-v7-clock-and-party-banks"],
+  ["7d09f6f80/c2f7c710d", "preserve-session-v7-clock-and-party-banks"],
   ["72f2f1713/06342f19d", "preserve-session-v7-clock-and-party-banks"],
   ["a6536ad7a/06342f19d", "preserve-session-v7-clock-and-party-banks"],
   ["de30bb81b/06342f19d", "preserve-session-v7-clock-and-party-banks"],
