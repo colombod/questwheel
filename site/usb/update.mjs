@@ -147,15 +147,23 @@ export const questwheel034 = Object.freeze({
   "sha256": "10c0d331476b691502d37db66a4d28a296081b63976f7b778ef92f620ab94ad7",
   "md5": "df1a1b74c3169e59687692239a5911e0"
 });
+export const questwheel035 = Object.freeze({
+  "version": "0.1.35",
+  "buildId": "a6536ad7a",
+  "size": 3125872,
+  "sha256": "99bc23070d89ef0ef98fda23b7a2e878ffadb5791604da1e3cc38e410f742ff5",
+  "md5": "7fa9e4323c6dfe8ae9d4646a9de83493"
+});
 const routes = [
-  { source: questwheel033, channel: "release", target: questwheel034 },
-  { source: questwheel032, channel: "release", target: questwheel034 },
-  { source: questwheel031, channel: "release", target: questwheel034 },
-  { source: questwheel030, channel: "release", target: questwheel034 },
-  { source: questwheel029, channel: "release", target: questwheel034 },
-  { source: questwheel028, channel: "release", target: questwheel034 },
-  { source: questwheel027, channel: "release", target: questwheel034 },
-  { source: questwheel026, channel: "release", target: questwheel034 },
+  { source: questwheel034, channel: "release", target: questwheel035 },
+  { source: questwheel033, channel: "release", target: questwheel035 },
+  { source: questwheel032, channel: "release", target: questwheel035 },
+  { source: questwheel031, channel: "release", target: questwheel035 },
+  { source: questwheel030, channel: "release", target: questwheel035 },
+  { source: questwheel029, channel: "release", target: questwheel035 },
+  { source: questwheel028, channel: "release", target: questwheel035 },
+  { source: questwheel027, channel: "release", target: questwheel035 },
+  { source: questwheel026, channel: "release", target: questwheel035 },
   { source: questwheel025, channel: "release", target: questwheel026 },
   { source: questwheel024, channel: "release", target: questwheel025 },
   { source: staged023, channel: "release", target: questwheel024 },
