@@ -282,7 +282,7 @@ a:hover { color: #e5fff7; }
   .reading table { font-size:.92rem; }
   /* Pair each step with its screen when round displays would shrink
      to unreadable thumbnails. Scope this to single-row sequences. */
-  .reading table:has(img:is([src$="party-savecall.png"],[src$="party-six.png"],[src$="party-rolled.png"],[src$="party-spell-picked.png"],[src$="guest-host.png"],[src$="guest-waiting.png"],[src$="defender-repair.png"])) {
+  .reading table:has(img:is([src$="party-savecall.png"],[src$="party-six.png"],[src$="party-rolled.png"],[src$="party-spell-picked.png"],[src$="guest-host.png"],[src$="guest-waiting.png"],[src$="defender-hp.png"],[src$="defender-repair.png"],[src$="smith-shield.png"])) {
     display:grid; grid-template-columns: minmax(5rem,1fr) minmax(0,2fr);
     & :is(thead,tbody,tr) { display:contents; }
     & th { grid-column:1; align-content:center; }
