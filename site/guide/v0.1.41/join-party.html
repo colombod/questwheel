@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111923">
+  <meta name="color-scheme" content="dark">
+  <title>Join the table as a player · Firmware 0.1.41 · Questwheel</title>
+  <link rel="stylesheet" href="../../guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to guide</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="../../index.html"><img src="../../dragon-eye.jpg" alt="" width="42" height="42"><span>Questwheel</span></a>
+      <details class="guide-menu" open><summary>Guide menu</summary><nav aria-label="Guide navigation"><a href="start.html">Start here</a><a href="install.html">Updates &amp; recovery</a><a href="index.html">Manual</a><a href="features.html">Features</a><a href="rules.html">Rules</a><a class="usb-link" href="../../usb/index.html">USB installer</a></nav></details>
+      <script>
+        const menu = document.querySelector(".guide-menu");
+        const narrow = matchMedia("(max-width: 58rem)");
+        function fitMenu() { menu.open = !narrow.matches; }
+        fitMenu(); narrow.addEventListener("change",fitMenu);
+        menu.addEventListener("keydown",event => { if (narrow.matches && event.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); } });
+      </script>
+    </div>
+  </header>
+  <main id="main"><header class="chapter"><div>
+<p>Party guide · Firmware 0.1.41</p><h1>Join the table as a player</h1></div><img src="screens/guide/local-wifi.png" alt="">
+</header>
+<article class="reading lesson">
+<nav aria-label="Learning guides"><a href="start.html">First session</a> · <a href="index.html">Full manual</a></nav>
+<h2>Open the invitation</h2><p>Tap <strong>Turn Wi-Fi on</strong> if prompted. Creating a party starts an invitation. Hosting again? Open <strong>Invite / manage</strong>. After approval, wait for the guest’s sheet to open and the connected count to rise. Tap <strong>Invite next</strong> to add another player. If the host is unreachable, keep the host nearby and tap <strong>Retry join</strong>. If a player lost their link, confirm their character together before the host chooses <strong>Relink player</strong>. This keeps the seat and retires the old link.</p>
+
+
+<p class="lesson-intro">Choose the character you’ll play before you join. The host runs the table’s private Wi-Fi, so you can leave your phone in your pocket.</p>
+
+<h2>Meet at your table</h2>
+<p>Hosting? Open <strong>Party</strong>, tap the suggested name, turn to each letter and tap <strong>Add</strong>. Tap <strong>Done</strong> and <strong>Create as player</strong>. You can host the connection while your DM runs the story on paper.</p>
+<figure><img src="screens/guide/party-name.png" alt="Turn to a letter and tap Add on the party name editor"><figcaption>Choose a name of up to 16 characters.</figcaption></figure>
+<ol><li>Tap <strong>Join party</strong>. Turn until the dial code matches your host’s. Tap <strong>View party</strong>.</li>
+<li>If six pairing digits appear, compare them on both screens. If they match, tap <strong>Confirm</strong> and have your host tap <strong>Codes match</strong>.</li>
+<li>Check the host and party names, then tap <strong>Join as player</strong>. The host taps <strong>Approve player</strong>. Your sheet opens when you’re in.</li></ol>
+<figure><img src="screens/guide/nearby-host.png" alt="Check the inviting dial code before you view a party"><figcaption>Two groups in the same room? Pick the code on your host’s screen.</figcaption></figure>
+
+<h2>When the DM asks you to roll</h2>
+<p>On your sheet, read the roll name. Tap <strong>My die</strong> to enter the face of a physical die, or <strong>Roll d20</strong> to roll on the dial. Review the modifier, settle any effects and tap <strong>Send total</strong>. If someone else is asked, keep playing.</p>
+<figure><img src="screens/guide/guest-send.png" alt="Review the modifier and tap Send total to report 5">
+<figcaption>The DM is still waiting at this point. Desktop render of a player’s review screen.</figcaption></figure>
+<p>Hosting as a player? A guest DM’s first Dexterity request gives you <strong>Roll save</strong> instead. Tap it once, read the result, then tap <strong>Done</strong>.</p>
+<p>If a DM asks to join a player-founded table, the host taps <strong>Approve DM</strong> to cast their own vote. Each other player sees the candidate’s name on their sheet and taps <strong>Approve</strong> or <strong>Decline</strong>. After the vote, the host swipes up to return to their sheet, where the DM’s save request and roll control appear. A saved seat lets you return later.</p>
+
+<p>To play alone, open <strong>Party → Play solo</strong> and confirm. This works even with every other dial absent. Swipe up from a pending roll or vote to reach Party.</p>
+
+<h2>Two heroes in two campaigns?</h2>
+<p>Choose <strong>Play solo</strong> to keep your seat. Swipe up from your sheet, turn the ring to your other hero and tap the portrait. If that hero has a saved seat, open <strong>Party → Return to party</strong>. Check the party name and confirm. Have the host return first.</p>
+<p>If you were the DM, your turn order stays with the game you paused. To resume it, repeat these steps with your original hero.</p>
+
+
+<h2>Playing in a different game?</h2>
+<p>If you host, <strong>Play solo</strong> pauses your game. Open <strong>Party → Join party</strong> to visit a friend’s game. When you’re done, tap <strong>Leave party</strong> while connected, then return to your own table. <strong>Destroy party</strong> ends the named game for everyone.</p>
+<figure><img src="screens/guide/paused-host.png" alt="Return to your game or find another host while your own table is paused"><figcaption>Leave the saved game here until the next session.</figcaption></figure>
+
+
+<h2>Back for the next session?</h2>
+<p>Choose the hero you played last time. Open <strong>Party → Return to party</strong> and confirm the name. If the host played solo too, have them return first. Guests who stayed in the party reconnect automatically. Wait for <strong>Party online</strong> before sending a roll.</p>
+<p>Only updating your character? Turn to <strong>Party / Sync</strong> and tap <strong>Sync</strong>. Review the changes, then choose <strong>Apply update</strong> or <strong>Keep current</strong>. Your seat stays saved.</p>
+
+<p class="lesson-next"><a href="dm-seat.html">Next · Take the DM seat</a></p>
+</article>
+</main>
+  <script>
+    // Keep dialogue audible when moving between stories.
+    const stories = document.querySelectorAll(".film video");
+    for (const story of stories) {
+      story.addEventListener("play", () => {
+        for (const other of stories) if (story !== other) other.pause();
+      });
+    }
+  </script>
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <a class="footer-brand" href="../../index.html">Questwheel</a>
+      <div><a href="../../index.html#hardware">Hardware &amp; ports</a><a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a feature</a><a href="https://github.com/colombod/questwheel/releases">Releases</a><a href="https://github.com/colombod/questwheel">Questwheel on GitHub</a></div>
+    </div>
+    <p class="independence">Questwheel is an independent fan project. It is not affiliated with or endorsed by Wizards of the Coast.</p>
+  </footer>
+</body>
+</html>
