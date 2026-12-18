@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111923">
+  <meta name="color-scheme" content="dark">
+  <title>Run initiative and call for a save · Firmware 0.1.43 · Questwheel</title>
+  <link rel="stylesheet" href="../../guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to guide</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="../../index.html"><img src="../../dragon-eye.jpg" alt="" width="42" height="42"><span>Questwheel</span></a>
+      <details class="guide-menu" open><summary>Guide menu</summary><nav aria-label="Guide navigation"><a href="start.html">Start here</a><a href="install.html">Updates &amp; recovery</a><a href="index.html">Manual</a><a href="features.html">Features</a><a href="rules.html">Rules</a><a class="usb-link" href="../../usb/index.html">USB installer</a></nav></details>
+      <script>
+        const menu = document.querySelector(".guide-menu");
+        const narrow = matchMedia("(max-width: 58rem)");
+        function fitMenu() { menu.open = !narrow.matches; }
+        fitMenu(); narrow.addEventListener("change",fitMenu);
+        menu.addEventListener("keydown",event => { if (narrow.matches && event.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); } });
+      </script>
+    </div>
+  </header>
+  <main id="main"><header class="chapter"><div>
+<p>DM guide · Firmware 0.1.43</p><h1>Run initiative and call for a save</h1></div><img src="screens/guide/party-founding-order.webp" alt="">
+</header>
+<article class="reading lesson">
+<nav aria-label="Learning guides"><a href="start.html">First session</a> · <a href="index.html">Full manual</a></nav>
+
+<h2>Start the protected player’s turn</h2>
+<p>A bard casts Heroism on a fighter. Check willingness and reach, then advance to the fighter. With a +3 casting modifier, the fighter gains 3 temporary HP. Next turn, 1 remaining becomes 3. If the bard loses concentration, end it on the caster’s dial.</p>
+<p>For Warding Bond, check the rings and distance. A hit for 9 becomes 4 on the protected player and 4 on the caster. Enter the hit on the protected dial once. End the link in <strong>Effects</strong> when the pair moves more than 60 feet apart.</p>
+
+
+<h2>Who keeps time?</h2>
+
+
+<p>Whether you created the party or joined as its approved DM, look for the current actor in Timers. Players see <strong>Time follows the DM</strong> once the turn order is running. Until then, each player tracks their own clock. Advancing a turn leaves the decision to use a die or end an effect with its owner.</p>
+
+
+<p>Once your shared initiative order is running, swipe down to <strong>Timers</strong>. Check the current actor, tap <strong>Next turn</strong> and <strong>Confirm</strong> once. Players can inspect, use or clear their own dice. The person hosting the connection gets no extra turn controls.</p>
+<p>A 2014 Bard grants a d6 on their turn. It stays at 100 rounds while the next player acts. It drops to 99 when the order reaches the Bard again. Players without a shared clock advance their own time.</p>
+
+<p class="lesson-intro">Mira founded Lanterns as DM. Orphen and Igrisbaldo have joined as players. Here’s the sequence to follow. These captures come from separate recorded sessions, so initiative values differ between examples.</p>
+
+<h2>Before combat</h2>
+<p>Need a save now? Tap a player, turn to the ability and ask. Keep the DC and your monster notes at the table. The images here show earlier screens.</p>
+<h2>Get the order</h2>
+<ol><li>Open <strong>DM desk</strong> and ask everyone for initiative. If an order is already showing, tap <strong>New initiative</strong> first.</li>
+<li>Roll on the dial or choose <strong>My die</strong> and turn to the face rolled. Review the total and tap <strong>Send total</strong>.</li>
+<li>Look for names still waiting. Agree on any ties at the table.</li></ol>
+
+
+<figure><img src="screens/guide/party-founding-order.webp" alt="The founding DM’s ranked initiative list" loading="lazy">
+<figcaption>Example order: Orphen 9, Igrisbaldo 4. Tap a name to request that player’s save.</figcaption>
+</figure>
+<h2>Ask only Orphen for a Dexterity save</h2>
+<ol>
+<li>Tap Orphen’s row. Check the name on the <strong>Dexterity save</strong> screen. Swipe up now if you picked the wrong player.</li>
+<li>Tap <strong>Ask this player</strong>. Orphen rolls on his own sheet. He checks the total and taps <strong>Send total</strong>. Igrisbaldo receives no request.</li>
+<li>Read Orphen’s save below the ranked names. Use <strong>New initiative</strong> only when you intend to start another initiative collection.</li></ol>
+<figure><img src="screens/guide/targeted-player.png" alt="Orphen’s Dexterity save shows d20 6 + 2 = 8">
+<figcaption>Read the roll, then swipe up to return to your sheet.</figcaption>
+</figure>
+<figure><img src="screens/guide/targeted-dm.png" alt="Mira sees the same 6 + 2 = 8 below the initiative order">
+<figcaption>A separate captured session: Orphen 18, Igrisbaldo 11. Asking Orphen for a save leaves that order unchanged; Igrisbaldo receives no request.</figcaption>
+</figure>
+<p class="lesson-next"><a href="dm-recovery.html">Next · Keep the encounter after a disconnect</a></p>
+
+<p>Finish the first request before asking for another save. Check the name and ability beside each result.</p>
+</article>
+</main>
+  <script>
+    // Keep dialogue audible when moving between stories.
+    const stories = document.querySelectorAll(".film video");
+    for (const story of stories) {
+      story.addEventListener("play", () => {
+        for (const other of stories) if (story !== other) other.pause();
+      });
+    }
+  </script>
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <a class="footer-brand" href="../../index.html">Questwheel</a>
+      <div><a href="../../index.html#hardware">Hardware &amp; ports</a><a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a feature</a><a href="https://github.com/colombod/questwheel/releases">Releases</a><a href="https://github.com/colombod/questwheel">Questwheel on GitHub</a></div>
+    </div>
+    <p class="independence">Questwheel is an independent fan project. It is not affiliated with or endorsed by Wizards of the Coast.</p>
+  </footer>
+</body>
+</html>
