@@ -1,6 +1,6 @@
 # Questwheel
 
-**Current release for players and DMs · 0.1.39.** Player releases begin at 0.1.26.
+**Current release for players and DMs · 0.1.40.** Player releases begin at 0.1.26.
 
 Bring your D&D character to the dial. Prepare spells, roll checks and join your friends by the host’s dial code.
 
