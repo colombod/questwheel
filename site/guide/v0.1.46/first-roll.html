@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111923">
+  <meta name="color-scheme" content="dark">
+  <title>Play your first turn · Firmware 0.1.46 · Questwheel</title>
+  <link rel="stylesheet" href="../../guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to guide</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="../../index.html"><img src="../../dragon-eye.jpg" alt="" width="42" height="42"><span>Questwheel</span></a>
+      <details class="guide-menu" open><summary>Guide menu</summary><nav aria-label="Guide navigation"><a href="start.html">Start here</a><a href="install.html">Updates &amp; recovery</a><a href="index.html">Manual</a><a href="features.html">Features</a><a href="rules.html">Rules</a><a class="usb-link" href="../../usb/index.html">USB installer</a></nav></details>
+      <script>
+        const menu = document.querySelector(".guide-menu");
+        const narrow = matchMedia("(max-width: 58rem)");
+        function fitMenu() { menu.open = !narrow.matches; }
+        fitMenu(); narrow.addEventListener("change",fitMenu);
+        menu.addEventListener("keydown",event => { if (narrow.matches && event.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); } });
+      </script>
+    </div>
+  </header>
+  <main id="main"><header class="chapter"><div>
+<p>Player guide · Firmware 0.1.46</p><h1>Play your first turn</h1></div><img src="screens/guide/skills.png" alt="">
+</header>
+<article class="reading lesson">
+<nav aria-label="Learning guides"><a href="start.html">First session</a> · <a href="index.html">Full manual</a></nav>
+<figure><img src="screens/guide/portrait-rolls.png" alt="Round Dice and Initiative buttons on the lower edges of the character portrait"><figcaption>Tap Dice on the left for a free roll or Initiative on the right when the DM calls for it. Example sheet rendered with the dial software.</figcaption></figure>
+
+<h2>Your first spell in a fight</h2>
+<p>Choose a slot, then tap <strong>Targets</strong> for players at your table. Leave the list empty for a monster. Tell the DM who you hit. With Hex, a miss costs no damage roll. For a table hit, swipe down, turn to Hex and tap <strong>Hex hit</strong> once. Use <strong>Move Hex</strong> on a later turn after the target falls.</p>
+<p>With Aid, you can pick up to three characters. A level 2 slot takes someone from 12/20 to 17/25. Check both numbers on their sheet. For a ritual, choose <strong>Ritual</strong> instead of a slot and add ten minutes at the table.</p>
+
+<h2>The DM calls for initiative</h2><p>Tap <strong>Initiative</strong> beside <strong>Dice</strong>. Choose your roll mode, then spin or tap the modifier. Call out the total. If the DM sent a request to the dial, answer it directly and tap <strong>Send total</strong>.</p>
+<figure><img src="screens/guide/initiative-roll.png" alt="Choose the roll mode before you spin." loading="lazy"><figcaption>Choose the roll mode before you spin.</figcaption></figure>
+
+<p class="lesson-intro">Try a skill check, build a handful of dice, then practice recording damage and undoing it.</p>
+<h2>Roll when the DM asks for History</h2>
+<ol>
+<li>From the picker, tap your portrait to open the sheet. Swipe sideways or turn the ring until you see <strong>Checks / Saves</strong>. Tap <strong>Checks</strong> and browse to <strong>History</strong>. For a Dexterity saving throw, open <strong>Saves</strong> and tap <strong>DEX</strong>.</li>
+<li>Choose <strong>Normal</strong>, <strong>Adv.</strong> or <strong>Disadv.</strong>, then spin the ring or tap the large modifier. Read the total to the DM. Swipe up to go back one screen.</li></ol>
+<figure><img src="screens/guide/save-total.png" alt="A saving throw with its die, bonus and total" loading="lazy">
+<figcaption>The large total already includes the character’s modifier.</figcaption>
+</figure>
+<h2>Make a mixed roll</h2>
+<ol>
+<li>On the sheet, tap <strong>Dice</strong> below the portrait. In the empty tray, tap d6 three times and d8 once. Hold a die to remove one every half-second. Lift to stop.</li>
+<li>Spin or tap the center to roll the pool. Swipe up to return.</li></ol>
+<h2>Take damage and undo it</h2>
+<ol>
+
+<li>Tap your HP at the bottom of the sheet. If it says <strong>Estimated</strong>, check your maximum against your character sheet. Tap the numbers to correct it if needed.</li>
+<li>Tap <strong>Damage</strong>, turn the ring to set the amount and confirm the hit details. Try <strong>Undo</strong> on the receipt to restore your HP.</li></ol>
+<p>Reading an inscription? Open <strong>Comprehend Languages</strong>. A Wizard with the spell in their book can take ten extra minutes and keep their slot. <a href="index.html#read-an-inscription">Compare the two casting choices</a>.</p>
+<p>To spend a potion or cast from your spellbook, follow <a href="index.html#use-your-pack-and-purse">Pack</a> or <a href="index.html#cast-a-spell">Cast a spell</a>. If you want a spell or an item use to count before you stop, finish its confirmation first.</p>
+
+<h2>How long do I have to use this die?</h2>
+<p>Swipe down from a roll or sheet. Turn the ring to <strong>Bardic Inspiration</strong>. Swipe up to get straight back to the roll.</p>
+<figure><img src="screens/guide/aid-personal.png" alt="Bardic Inspiration with Your clock and the rounds remaining"><figcaption>Playing without a DM clock? The die is yours to track. On the clock overview tap Next turn, then Confirm, when your turn ends. Your friend advancing their own turn leaves your timer alone.</figcaption></figure>
+<figure><img src="screens/guide/aid-shared.png" alt="A received die showing Time follows the DM"><figcaption>When the DM keeps time, the count drops when play returns to the turn that granted the die. Tap the reminder above your roll to use it, or clear it in Effects. A 2014 Bard’s die must be used before you know the outcome.</figcaption></figure>
+
+
+<h2>How long can I keep flying?</h2>
+<p>Choose <strong>Draconic Flight → Use</strong>. Swipe down and turn the ring to its timer. Ten minutes gives you 100 rounds. If you retract your wings, tap <strong>End effect</strong> and confirm. The use stays spent.</p>
+<figure><img src="screens/guide/flight-timer.png" alt="Draconic Flight with 100 rounds remaining and End effect"><figcaption>Landed early? End the flight here. Use Undo on the action only if you spent the use by mistake.</figcaption></figure>
+<p>For a table ruling, open the spell or ability first, swipe down and tap <strong>Add timer</strong>. Choose the duration and tap <strong>Start timer</strong>. This tracks time without spending another use.</p>
+<h2>My friend cast Guidance on me. Who keeps time?</h2>
+<p>Check <strong>Effects</strong> for the skill you agreed on. Swipe down and turn to <strong>Guidance</strong> to check how long you have. If your friend ends concentration, the spell ends early.</p>
+<figure><img src="screens/guide/guidance-personal.png" alt="Guidance with ten rounds left on Your clock"><figcaption>Without a DM, advance your own clock. Your friend taking a turn leaves your counter alone.</figcaption></figure>
+<figure><img src="screens/guide/guidance-shared.png" alt="Guidance with nine rounds left and Time follows the DM"><figcaption>With a DM, one full trip around the turn order takes one round off the spell. You can still use the die or clear the effect.</figcaption></figure>
+
+<h2>Check spell timers</h2>
+<p>Swipe down for timers over your current screen. Swipe up to return without changing your roll or selection. <a href="index.html#timers-over-your-game">Using the timer clock</a>.</p>
+
+<h2>Get an ally back on their feet</h2>
+<p>Choose <strong>Cure Wounds → Cast… → Targets</strong>, tap your ally and swipe up. Check the name and tap <strong>Cast &amp; send</strong>. They see how many HP they regained. You can undo it until your next action or turn. <a href="index.html#cast-on-a-party-member">See how it works</a>.</p>
+
+
+<p>For <a href="index.html#share-bless-with-party-players">Bless</a>, choose names the same way. The extra d4 appears automatically on eligible rolls.</p>
+
+
+<h2>Catch the scouts in the light</h2>
+<p>With your DM’s go-ahead, open <strong>Faerie Fire → Cast → Circle Magic</strong>. Turn to <strong>Expand</strong>, tap <strong>Helpers</strong> and count the casters lending a hand. Tap <strong>Start</strong> and wait for them before casting.</p>
+<figure><img src="screens/guide/circle-lead.png" alt="Expand with two helpers adds twenty feet to one dimension"><figcaption>Mark the area together before choosing who’s caught in it. <a href="index.html#battle-smith-and-wizard-at-the-table">See both casters’ turns</a>.</figcaption></figure>
+
+<p>For <strong>Faerie Fire</strong>, agree who is in the area. Select the affected players and cast once. Call out the results for everyone the DM tracks separately.</p>
+<h2>Fight beside your Steel Defender</h2>
+<p>Keep your Bonus Action for a spell? Turn the ring in <strong>Actions → Rend</strong> to give up one attack instead. <a href="index.html#battle-smith-and-wizard-at-the-table">Try a Battle Smith turn and a Wizard ritual</a>.</p>
+<figure><img src="screens/guide/defender-rend.png" alt="Rend has a plus five attack roll and deals 1d8 plus four force damage"><figcaption>Choose how to pay before you roll.</figcaption></figure>
+
+<p class="lesson-next"><a href="join-party.html">Next · Join the table as a player</a></p>
+</article>
+</main>
+  <script>
+    // Keep dialogue audible when moving between stories.
+    const stories = document.querySelectorAll(".film video");
+    for (const story of stories) {
+      story.addEventListener("play", () => {
+        for (const other of stories) if (story !== other) other.pause();
+      });
+    }
+  </script>
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <a class="footer-brand" href="../../index.html">Questwheel</a>
+      <div><a href="../../index.html#hardware">Hardware &amp; ports</a><a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a feature</a><a href="https://github.com/colombod/questwheel/releases">Releases</a><a href="https://github.com/colombod/questwheel">Questwheel on GitHub</a></div>
+    </div>
+    <p class="independence">Questwheel is an independent fan project. It is not affiliated with or endorsed by Wizards of the Coast.</p>
+  </footer>
+</body>
+</html>

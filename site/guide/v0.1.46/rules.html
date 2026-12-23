@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111923">
+  <meta name="color-scheme" content="dark">
+  <title>Rules coverage · Firmware 0.1.46 · Questwheel</title>
+  <link rel="stylesheet" href="../../guide.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to guide</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="../../index.html"><img src="../../dragon-eye.jpg" alt="" width="42" height="42"><span>Questwheel</span></a>
+      <details class="guide-menu" open><summary>Guide menu</summary><nav aria-label="Guide navigation"><a href="start.html">Start here</a><a href="install.html">Updates &amp; recovery</a><a href="index.html">Manual</a><a href="features.html">Features</a><a href="rules.html" aria-current="page">Rules</a><a class="usb-link" href="../../usb/index.html">USB installer</a></nav></details>
+      <script>
+        const menu = document.querySelector(".guide-menu");
+        const narrow = matchMedia("(max-width: 58rem)");
+        function fitMenu() { menu.open = !narrow.matches; }
+        fitMenu(); narrow.addEventListener("change",fitMenu);
+        menu.addEventListener("keydown",event => { if (narrow.matches && event.key === "Escape") { menu.open = false; menu.querySelector("summary").focus(); } });
+      </script>
+    </div>
+  </header>
+  <main id="main"><header class="chapter"><div><p>Firmware 0.1.46</p><h1 id="which-dd-rules-does-my-dial-use">Which D&amp;D rules does my dial use?</h1></div><img src="screens/guide/saves.png" width="112" height="112" alt=""></header><div class="reading-layout">
+  <article class="reading">
+<p>The dial supports player characters built with <strong>D&amp;D fifth edition</strong>, using the <strong>2014 or 2024 rules</strong>, including mixed sheets. The version of each class, spell or feature on your saved sheet determines which supported rule applies. There is no global edition setting. Earlier D&amp;D editions and other tabletop systems need a different rules engine.</p>
+<p>For a character created in Setup, enter the totals your table uses. The dial applies those modifiers, rolls entered attack and damage dice, tracks HP and spends configured slots or counters. A class or spell name on a local sheet is a label. Resolve its individual effects at the table. Local JSON files can opt in to Aid, Heroism, Warding Bond or Hex with the matching 2024 spell ID, name and level. Heroism also requires a casting ability from 1 (Strength) to 6 (Charisma). Unknown effects remain manual.</p>
+<h2 id="preparing-spells-from-a-local-character--0145">Preparing spells from a local character · 0.1.45</h2>
+<p>After a Long Rest, open preparation and pick the spell to replace. Choose its replacement from the same class and confirm <strong>Prepare</strong>. Only spells supplied in your file appear. A Wizard needs the replacement in their spellbook. A 2024 Paladin or Ranger can swap one per class per Long Rest. Check your <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes">class rules</a> or <a href="https://www.dndbeyond.com/sources/dnd/efota/the-artificer">Forge Artificer</a>.</p>
+<p>For example, a Druid can replace Cure Wounds with Moonfire. After casting Innervate on yourself or receiving it from another player, turn the dial to <strong>Innervate L4</strong> when casting Moonfire to keep your ordinary slots. Check the cost before confirming.</p>
+<p><img src="screens/guide/druidExchange.png" alt="Druid reviewing the replacement" /> <img src="screens/guide/druidSpend.png" alt="Moonfire with the Innervate slot selected" /></p>
+<h3 id="sending-innervate">Sending Innervate</h3>
+<p>Choose <strong>Targets</strong>, tap one player and return to the cast. Tap <strong>Cast &amp; send</strong>. <strong>Awaiting reply</strong> means the grant is still pending. Wait for <strong>Recorded</strong> before using it. If the recipient has no compatible dial, leave the choice on <strong>At table</strong> and record the slot manually.</p>
+<table>
+<thead>
+<tr>
+<th>Pick one player</th>
+<th>Check the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/innFriend.png" alt="Selecting Birch" /></td>
+<td><img src="screens/guide/innSent.png" alt="Pending delivery" /></td>
+</tr>
+</tbody>
+</table>
+<p>The recipient can spend the slot on a prepared spell of levels 1–4. It lasts through a Short Rest and expires on a Long Rest. Only the caster can undo the gift. A correction withdraws an unused slot and leaves an already cast spell in play.</p>
+<h3 id="reading-a-ritual-from-a-local-spellbook">Reading a ritual from a local spellbook</h3>
+<p><a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Wizard">Wizard Ritual Adept</a> lets you read a ritual from your book even when it is unprepared. For <a href="https://www.dndbeyond.com/spells/2618993-comprehend-languages/">Comprehend Languages</a>, the ordinary cast uses an action and a slot. The ritual adds ten minutes and saves the slot. The hour of understanding starts when casting finishes. A prepared 2024 Wizard can use ordinary ritual casting without the book. For an unprepared spell, confirm access to the spellbook. The table tracks interruptions.</p>
+<h2 id="ongoing-spells-and-rituals">Ongoing spells and rituals</h2>
+<p>For a <a href="https://www.dndbeyond.com/sources/dnd/efota/the-artificer">Forge Artificer</a>, prepare the ritual first. Choose <strong>Ritual</strong> when you have ten extra minutes, or turn to a slot to cast at normal speed. Check tools and components at the table.</p>
+<table>
+<thead>
+<tr>
+<th>Ritual</th>
+<th>Normal casting time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/forgeDetectRite.png" alt="Detect Magic without a slot" /></td>
+<td><img src="screens/guide/forgeDetectPaid.png" alt="Detect Magic using a level one slot" /></td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="https://www.dndbeyond.com/sources/dnd/phb-2024/spell-descriptions">2024 spell entries</a> and <a href="https://www.dndbeyond.com/sources/dnd/br-2024/spells#CombiningSpellEffects">overlap rule</a> determine when a recognized effect changes the sheet. See <a href="index.html#when-a-spell-changes-the-next-turn">the worked examples</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Spell</th>
+<th>Dial</th>
+<th>Player and DM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.dndbeyond.com/spells/2618988-hex">Hex</a></td>
+<td>2024 timer and bonus dice for selected party spell attacks and confirmed weapon hits</td>
+<td>Choose the ability, adjudicate checks and confirm hit outcomes and transfer eligibility. Apply weapon damage at the table. Use <strong>Hex hit</strong> only when the attack omitted Hex.</td>
+</tr>
+<tr>
+<td><a href="https://www.dndbeyond.com/spells/2618845-aid">Aid</a></td>
+<td>Up to three recipients, 4800 rounds, highest increase to current and maximum HP only. The dial subtracts the ending increase from both, floored at zero.</td>
+<td>Identify creatures in range and confirm HP before play.</td>
+</tr>
+<tr>
+<td><a href="https://www.dndbeyond.com/spells/2619151-heroism">Heroism</a></td>
+<td>Each recipient’s turn, strongest temporary pool, concentration link. <a href="https://www.dndbeyond.com/spells/2144-heroism">Legacy text</a> removes its own grant on expiry.</td>
+<td>Willingness, touch, immunity to Frightened and any choice to retain a smaller pool.</td>
+</tr>
+<tr>
+<td><a href="https://www.dndbeyond.com/spells/2619203-warding-bond">Warding Bond</a></td>
+<td>+1 AC and saves, resistance and shared damage for a paired recipient, one hour without concentration.</td>
+<td>Rings, willingness, distance and any further damage modifications. End either link before pairing again.</td>
+</tr>
+</tbody>
+</table>
+<p>Under the <a href="https://www.dndbeyond.com/sources/dnd/br-2024/spells">2024 rules</a>, a prepared ritual qualifies. Wizards can also read unprepared rituals from their spellbook. Tome grants require the book. A <a href="https://www.dndbeyond.com/sources/dnd/phb-2014/bard">2014 Bard</a> can use a known Bard ritual. A <a href="https://www.dndbeyond.com/sources/dnd/phb-2014/warlock">2014 Warlock</a> needs an appropriate grant such as Book of Ancient Secrets. Choices are per source. Physical possession of books and tools is confirmed by the player.</p>
+<h2 id="when-does-an-effect-end">When does an effect end?</h2>
+<p>A minute is ten rounds of game time. A successful save or lost concentration can end an effect early. The dial tracks the clock. Players and the DM still decide when a condition, trigger or extension applies.</p>
+<ul>
+<li>A structured spell duration starts on casting. <strong>Shield</strong> ends at the start of your next turn. A 2024 <strong>Hex</strong> cast with a level 2 slot lasts up to four hours.</li>
+<li><strong>Innate Sorcery</strong> lasts one minute. <strong>Draconic Flight</strong> lasts ten minutes unless ended earlier. <strong>Magical Cunning</strong> takes one minute to perform. That minute is the cost of the rite.</li>
+<li><strong>Add timer</strong> records a table ruling. It does not roll saves, add arbitrary modifiers, extend Rage or spend resources. End a reminder when its condition stops applying.</li>
+<li>For received effects, distinguish a roll benefit from a named reminder. A reminder such as <strong>Faerie Fire</strong> tells you when to check the spell. The table decides visibility and advantage.</li>
+</ul>
+<p><a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spellcasting">2014 spellcasting</a> · <a href="https://www.dndbeyond.com/sources/dnd/br-2024/spells">2024 spell durations</a> · <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes">2024 features</a> · <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-origins">2024 species</a></p>
+<h2 id="character-features-in-the-development-build">Character features in the development build</h2>
+<h3 id="choose-a-beast-and-attack">Choose a Beast and attack</h3>
+<ol type="1">
+<li>Open <strong>Actions → Wild Shape</strong>. Turn to the shift option you want. Tap <strong>Choose form</strong> and turn to a Beast. Use <strong>Use sheet</strong> for another creature.</li>
+<li>Confirm you have seen the Beast (2014) or know the form (2024). The dial checks level, movement and the available challenge ratings. <strong>Select</strong> previews your choice. <strong>Shift</strong> spends the use and turn cost.</li>
+<li>Tap <strong>Next</strong> or reopen Wild Shape. Tap the button with your Beast’s name to see its stats and attack. Turn to choose Normal, Advantage or Disadvantage. <strong>Roll attack</strong> spends an Action when tracking turns. On a hit tap <strong>Hit</strong> or <strong>Critical</strong>. On a miss go back.</li>
+<li><strong>Revert</strong> spends a Bonus Action. Use <strong>Undo</strong> immediately to restore the previous form.</li>
+</ol>
+<p>For Wolf and Dire Wolf, check Pack Tactics before rolling. If a non-incapacitated ally is within 5 feet of the target, factor in Advantage. Turn the dial to the final mode after considering Disadvantage.</p>
+<p>A <a href="https://www.dndbeyond.com/posts/1755-the-2024-circle-of-the-moon-druid-and-changes-to">2024 Moon Druid</a> of Druid level 6 or higher can tap <strong>Piercing</strong> to choose <strong>Radiant</strong> before confirming the hit. The choice applies to this attack only. At Druid level 14, start turn tracking before attacking. After <strong>Hit</strong> or <strong>Critical</strong>, tap <strong>Add Lunar Form</strong> if you want to use it on this hit. Read the extra Radiant damage separately. A critical hit doubles its dice. <strong>Undo Lunar Form</strong> restores that benefit and leaves the attack spent. For a miss, return without confirming a hit. With tracking off, roll the extra dice at the table. If you selected Primal Strike, <a href="index.html#add-damage-in-wild-shape">choose an element here</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Optional damage</th>
+<th>Critical hit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/lunarOffer.png" alt="Lunar Form choice" /></td>
+<td><img src="screens/guide/lunarCrit.png" alt="Critical damage by type" /></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Before rolling</th>
+<th>Choose damage</th>
+<th>Announce the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/packAttack.png" alt="Wolf attack" /></td>
+<td><img src="screens/guide/moonType.png" alt="Radiant selected" /></td>
+<td><img src="screens/guide/moonHit.png" alt="Wolf hit" /></td>
+</tr>
+</tbody>
+</table>
+<p>On a Crocodile hit, tell the DM the escape DC and both conditions. The <a href="https://www.dndbeyond.com/sources/dnd/br-2024/creature-stat-blocks">2024 rules</a> limit these conditions to Medium or smaller creatures. The <a href="https://www.dndbeyond.com/monsters/16834-crocodile">2014 attack</a> prevents biting a different target until the grapple ends. The table tracks the target.</p>
+<p><img src="screens/guide/formDamage.png" alt="Crocodile damage and conditions" /></p>
+<p><img src="screens/guide/formCroc.png" alt="Choosing Crocodile as a Moon Druid" /> <img src="screens/guide/formAttack.png" alt="Rolling the Crocodile attack" /></p>
+<p><strong>Potent Spellcasting.</strong> Refresh your linked sheet after choosing this <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes">2024 class feature</a>. Open <strong>Spells</strong> and check the class under the spell name. The damage formula for a qualifying Druid or Cleric cantrip already includes Wisdom. Choose the correct copy if two classes grant the spell.</p>
+<p>At Druid level 15, eligible Druid cantrips with a range of at least 10 feet gain 300 feet. For example, <a href="https://www.dndbeyond.com/spells/2618840-starry-wisp">Starry Wisp</a> shows 360 feet and 3d8 + 3 at level 15 with Wisdom 16. The Bard copy stays at 60 feet and 3d8. For the Cleric’s level 14 benefit, see below.</p>
+<p><strong>Improved Blessed Strikes.</strong> If you chose Potent Spellcasting and your Cleric cantrip damaged a creature, open <strong>Actions → Potent Spellcasting</strong>. Confirm the damage. Skip this step if the target took none. Choose yourself, another player within 60 feet of you, or <strong>At table</strong> for a creature without a dial. Tap <strong>Give</strong> to offer twice your Wisdom modifier in temporary HP.</p>
+<p>If you already have temporary HP, compare the amounts. <strong>Replace</strong> takes the new amount. Back out to keep the old one. A receiving player with temporary HP chooses whether to replace theirs. The Cleric can undo the offer. With <strong>At table</strong>, tell the recipient the amount and handle it there.</p>
+<table>
+<thead>
+<tr>
+<th>Confirm damage</th>
+<th>Compare temporary HP</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/giftConfirm.png" alt="Damage confirmation" /></td>
+<td><img src="screens/guide/giftReplace.png" alt="Self replacement choice" /></td>
+<td><img src="screens/guide/giftResult.png" alt="Cleric result" /></td>
+</tr>
+</tbody>
+</table>
+<p><img src="screens/guide/potentWisp.png" alt="Druid Starry Wisp preview" /></p>
+<p><strong>Primal Strike.</strong> If you selected this <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes">2024 Elemental Fury option</a> at Druid level 7, refresh your linked sheet. After a weapon hit or a Beast hit tracked at the table against a creature on your turn, open <strong>Actions → Primal Strike</strong>. Turn to the element and Hit or Critical, then tap <strong>Roll</strong>. Tell the DM the extra damage separately. A miss needs no entry. The player confirms the hit, target and critical status.</p>
+<p>Both attack types share one use on your turn. <strong>Undo</strong> restores the extra damage choice and keeps the original attack spent. Start turn tracking before rolling. The dial increases the dice at Druid level 15. If the same hit also qualifies for Lunar Form, resolve that choice on the Beast result first.</p>
+<table>
+<thead>
+<tr>
+<th>Choose on hit</th>
+<th>Add the result</th>
+<th>After use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/primalCritical.png" alt="Lightning critical" /></td>
+<td><img src="screens/guide/primalDamage.png" alt="Extra Lightning" /></td>
+<td><img src="screens/guide/primalSpent.png" alt="Turn limit" /></td>
+</tr>
+</tbody>
+</table>
+<p>Wolf, Crocodile and Dire Wolf have quick references in both editions. Giant Owl is available only in 2014. The <a href="https://www.dndbeyond.com/sources/dnd/br-2024/creature-stat-blocks">revised creature</a> is a Celestial.</p>
+<p>Open <strong>Checks</strong> or <strong>Saves</strong> as usual. Look for your form in the center. The dial applies the form’s physical scores and keeps your mental scores. It compares trained bonuses and includes the revised Moon Druid’s positive Wisdom bonus to Constitution saves from Druid level 6. Choose Advantage or Disadvantage when the situation calls for it. Check equipment and custom overrides at the table.</p>
+<table>
+<thead>
+<tr>
+<th>Skills</th>
+<th>Saves</th>
+<th>Dexterity result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/wolfSkills.png" alt="Wolf skills" /></td>
+<td><img src="screens/guide/wolfSaves.png" alt="Wolf saves" /></td>
+<td><img src="screens/guide/wolfResult.png" alt="Wolf Dexterity save" /></td>
+</tr>
+</tbody>
+</table>
+<p>For a named <a href="https://www.dndbeyond.com/classes/3-druid">2014 form</a>, tap HP and enter the whole hit once. Health shows the Beast’s HP above your saved Druid HP. Healing stops at the Beast maximum. At zero the dial previews your return and applies only excess damage to you. Undo restores both pools. Party healing updates the Beast automatically. Party damage uses the same pools. If Warding Bond protects the Beast, a 9-point hit deals 4 after resistance. With 3 temporary HP the Beast loses 1 HP, and the protector takes 4. A caster correction can restore the original form only before it expires or is replaced. For a table-sheet form, track Beast HP yourself and enter only overflow. Keep the book handy for special abilities, equipment and situational modifiers. The <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes">2024 form</a> uses your own HP and temporary HP. The DM and player decide situational roll modifiers and conditions.</p>
+<table>
+<thead>
+<tr>
+<th>After taking 4 damage</th>
+<th>After healing 2, previewing a hit for 13</th>
+<th>After applying the hit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/wolfHurt.png" alt="Wolf at 7 HP" /></td>
+<td><img src="screens/guide/wolfOverflow.png" alt="Four excess damage" /></td>
+<td><img src="screens/guide/wolfReturned.png" alt="Druid at 19 HP" /></td>
+</tr>
+</tbody>
+</table>
+<h3 id="wild-shape-in-portable-builds">Wild Shape in portable builds</h3>
+<p>The <a href="https://www.dndbeyond.com/classes/3-druid">2014 Druid</a> and <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Druid">2024 Druid</a> use different limits and rest recovery. A portable build derives both from the same functions as a linked sheet. Circle membership and class upgrades require explicit grants. Track which forms you know or have seen at the table.</p>
+<h3 id="cast-in-beast-form-as-a-2024-moon-druid">Cast in Beast form as a 2024 Moon Druid</h3>
+<p>Use <strong>Actions → Wild Shape</strong>. At level 3 a Moon Druid can take 9 temporary HP, then open <strong>Spells → Cure Wounds → Cast</strong>. Pick a recipient or resolve at the table. Confirm the slot. <strong>Undo cast</strong> restores the Action and slot and keeps the transformation.</p>
+<p><img src="screens/guide/moonShape.png" alt="Wild Shape for a level 3 Moon Druid" /> <img src="screens/guide/moonResult.png" alt="Cure Wounds after transforming" /></p>
+<p>The <a href="https://www.dndbeyond.com/posts/1755-the-2024-circle-of-the-moon-druid-and-changes-to">2024 Moon Druid</a> exception follows Druid level. Cure Wounds, Moonbeam and Starry Wisp unlock at 3, Conjure Animals at 5, Fount of Moonlight at 7 and Mass Cure Wounds at 9. Use the circle's copy if another class grants the same spell. Refresh the linked sheet or regenerate the portable file to pick up fixed preparations. For Moonbeam, Conjure Animals and <a href="https://roll20.net/compendium/dnd5e/Spells%3AFount%20of%20Moonlight?expansion=32231">Fount of Moonlight</a>, the portable record carries concentration and the duration. Handle area placement, repeated damage, resistance and triggered reactions at the table. Use your Beast sheet for its attacks.</p>
+<h3 id="cast-at-druid-level-18">Cast at Druid level 18</h3>
+<p>Refresh your linked sheet. In Beast form open <strong>Spells</strong> and choose <strong>Cast</strong>. The preview checks the spell before offering a slot.</p>
+<ul>
+<li><a href="https://www.dndbeyond.com/classes/3-druid">2014 Beast Spells</a> allows Druid spells without material components.</li>
+<li><a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes">2024 Beast Spells</a> allows ordinary materials. A specified cost or consumption blocks the cast. For example, <a href="https://www.dndbeyond.com/spells/2618966-chromatic-orb">Chromatic Orb</a> requires a priced diamond.</li>
+</ul>
+<p>If the sheet lacks component details, check the spell in your book and sync. To cast outside Beast form, use <strong>Actions → Wild Shape → Revert</strong> first. Resolve special component waivers at the table.</p>
+<p><img src="screens/guide/beastCost.png" alt="Chromatic Orb blocked in Beast form" /></p>
+<h3 id="wild-shape-at-druid-level-20">Wild Shape at Druid level 20</h3>
+<p>With the linked <a href="https://www.dndbeyond.com/classes/3-druid">2014 Archdruid</a> feature, <strong>Actions → Wild Shape</strong> shows <strong>Unlimited</strong>. Use the indicated Action or Bonus Action. The form lasts up to ten hours. Turn to <strong>Revert</strong> to return early as a Bonus Action. <strong>Undo</strong> restores the previous form and turn cost. Use the Beast sheet for unlisted forms.</p>
+<p><img src="screens/guide/archActive.png" alt="Unlimited Wild Shape after transforming" /></p>
+<p>The 2014 Archdruid can cast Druid spells with ordinary materials while transformed. Priced or consumed materials still matter. The <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes">2024 Archdruid</a> has four uses. The <a href="index.html#recover-wild-shape-on-initiative">Initiative roll</a> restores one use when empty. Use <a href="index.html#create-a-slot-with-nature-magician">Nature Magician</a> to convert one to four available uses into a slot.</p>
+<p>These controls are under offline review. The examples below describe the candidate. Keep the current released guide for installed dials.</p>
+<p><strong>After a hit or a rest</strong> follow this sequence.</p>
+<pre class="text"><code>Actions → choose feature → turn for an option → check the cost
+                    ↓
+          choose Target if offered
+                    ↓
+     At table     Self     named player
+                    ↓
+           confirm → check result → Undo or Next</code></pre>
+<p><strong><a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes">Fighter</a>.</strong> A wounded level 5 revised Fighter has two of three Second Winds left. <strong>Actions → Second Wind → Use</strong> spends a Bonus Action and rolls 1d10 + 5. A roll of 4 restores up to 9 HP. One use remains. A Short Rest takes the counter back to two. For Action Surge, finish the first action and use the feature while tracking your turn. Keep the same turn. The additional action cannot be a Magic action. The <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes#Fighter">2014 Fighter</a> has no such restriction. Both editions allow only one use per turn, even with two uses at Fighter 17. Finishing the first action before tapping Surge is the dial’s recording order. An additional Attack action includes Extra Attack again, a <a href="https://www.reddit.com/r/dndnext/comments/1rq85u6/dm_not_letting_fighter_have_4_attacks_with_action/">common table question</a>.</p>
+<p>Second Wind shows the roll beside your HP before and after healing. If you have Tactical Shift, decide where to move at the table, even when your HP was already full. After the DM confirms a failed ability check, tap <strong>Failed? Tactical Mind</strong> on the check result. If you also have Flash of Genius, choose <strong>Mind</strong>. Tell the DM the new total. <strong>Passed</strong> spends one Second Wind. <strong>Still failed</strong> spends nothing. <strong>Cancel</strong> or <strong>Undo</strong> restores the original total. Trying again on that same result keeps the same d10. For a check rolled at the table, open <strong>Actions → Second Wind</strong> and turn to <strong>Tactical Mind</strong> instead. Use just one path per check. Neither offers movement.</p>
+<p><img src="screens/guide/mindCheck.png" alt="Failed check with Second Wind available" /> <img src="screens/guide/mindDecision.png" alt="Player confirms the new check outcome" /></p>
+<p>The <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes">2014 Fighter</a> has one use per Short or Long Rest and neither upgrade.</p>
+<p><img src="screens/guide/windCapped.png" alt="Capped recovery and optional movement" /> <img src="screens/guide/windMind.png" alt="Tactical Mind outcome" /></p>
+<p><strong><a href="https://www.dndbeyond.com/spells/2618988-hex">Hex</a> · 2024 weapon attacks.</strong> With Hex active, open <strong>Actions</strong> and choose a weapon. Before each attack select the cursed creature or <strong>Other target</strong>. Confirm the outcome after the roll. Each hit on the cursed creature adds 1d6 Necrotic, or 2d6 on a critical. A miss adds nothing. The total includes Hex. Use the separate amounts for resistance and apply the damage at the table. Choosing another target for one attack leaves the curse where it was.</p>
+<p><img src="screens/guide/hexTable.png" alt="Choose a creature tracked by the DM" /> <img src="screens/guide/hexLinked.png" alt="Choose a cursed party member" /> <img src="screens/guide/hexWeaponCrit.png" alt="Critical hit with separate piercing and necrotic damage" /></p>
+<p><strong>Moving the curse.</strong> Once the target drops to 0 HP, on a later turn open <strong>Timers → Hex → Move Hex</strong>. Choose a visible creature within 90 feet. Turn to a party member or use <strong>At table</strong> for a DM-tracked creature. Confirming spends your Bonus Action and preserves the remaining duration. It deals no damage. If the roster changes and the target is unavailable, choose again. Use <strong>Undo move</strong> on the caster’s dial to correct a selection before the next action or turn.</p>
+<p><img src="screens/guide/hexMove.png" alt="Choose a linked target" /> <img src="screens/guide/hexMoved.png" alt="Caster can undo the move" /></p>
+<p>For attacks rolled separately, choose <strong>Hex hit</strong> and select the outcome once per hit. Skip this step if the dial already included the Necrotic damage.</p>
+<p><img src="screens/guide/hexTableHit.png" alt="Choose a normal or critical hit" /></p>
+<p><strong><a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes">Ranger</a> · 2024.</strong> Choose the quarry with the DM. Use <strong>Actions → Hunter’s Mark</strong> to spend a Favored Enemy use. Leave <strong>At table</strong> selected for a DM-tracked creature. For a character on another dial, tap <strong>Target</strong>, turn through the roster and tap the name before casting. To pay with a slot instead, open <strong>Spells → Hunter’s Mark</strong>. Favored Enemy keeps this spell prepared even if the imported spell list omitted it. Check the concentration timer in <strong>Effects</strong>. Only the free uses return on a Long Rest through the Favored Enemy counter.</p>
+<p><strong>When attacking with a weapon.</strong> Pick the attack style. While the mark is active, tap the quarry or <strong>Other target</strong> before each roll. Against the quarry, <strong>Auto</strong> applies Precise Hunter when granted. Tap <strong>Disadv.</strong> if it also applies, so the two cancel. Confirm the outcome with the DM. The result shows a total and separate damage types. For example, 9 Piercing and 5 Force make 14 before any resistance. Use <strong>Next</strong> to choose again for Extra Attack. If the receipt already shows the mark, skip <strong>My hit</strong>.</p>
+<p><img src="screens/guide/weaponQuarry.png" alt="Select the quarry" /> <img src="screens/guide/weaponPrecise.png" alt="Advantage against the quarry" /> <img src="screens/guide/weaponMarked.png" alt="Separate weapon and Force damage" /> <img src="screens/guide/weaponOther.png" alt="Second attack against someone else" /></p>
+<p><strong>For a hit rolled at the table.</strong> Casting <a href="https://www.dndbeyond.com/spells/2619166-hunters-mark">Hunter’s Mark</a> deals no immediate damage. On your own attack roll against the quarry, use <strong>Timers → Hunter’s Mark → My hit</strong> once per confirmed hit. Choose <strong>Hit</strong> or <strong>Critical</strong> and report the Force damage. Skip misses and other creatures. If a connected attack says <strong>Mark included on hit</strong>, the result already includes those dice. When rolling at the table, report Force separately.</p>
+<p><strong>When a linked spell hits with two damage types.</strong> Read both amounts to the DM. If the target resists Cold, 15 Cold becomes 7 and 5 Force stays 5. Turn from 20 to <strong>12</strong> and tap <strong>Confirm</strong>. The next attack or final review follows. Use <strong>Send</strong> after reviewing all hits. Hunter’s Mark and Hex dice shown here are already rolled. Reopening before confirmation restores the rolls and resets the wheel adjustment.</p>
+<p><img src="screens/guide/splitHit.png" alt="Cold and Force damage before adjusting for resistance" /></p>
+<p><strong>When the quarry drops to zero.</strong> Tap <strong>Move mark</strong>. Name a visible creature within 90 feet. Leave <strong>At table</strong> selected or turn to a connected character, then tap <strong>Move mark</strong> to confirm. The dial keeps the existing timer and spends a Bonus Action when tracking turns. If the roster changes, check the selection again. Use <strong>Undo move</strong> to correct it before the next action. Recasting spends another use or slot.</p>
+<p><img src="screens/guide/markTargets.png" alt="Choose a quarry" /> <img src="screens/guide/quarry.png" alt="Active mark" /> <img src="screens/guide/quarryHit.png" alt="Table hit decision" /> <img src="screens/guide/quarryBeam.png" alt="Connected Force attack" /> <img src="screens/guide/quarryMove.png" alt="Choose an off-dial quarry" /> <img src="screens/guide/quarryLast.png" alt="Choose a connected quarry" /> <img src="screens/guide/quarryLinked.png" alt="Correct a transfer" /></p>
+<p>With the corresponding revised Ranger grants, Relentless Hunter protects the active mark against damage while conscious, Precise Hunter reminds you of Advantage on the free cast, and Foe Slayer changes the mark die to d10. On a linked attack showing <strong>Precise Hunter</strong>, tap <strong>Roll 2d20</strong>. If the attack also has Disadvantage, tap <strong>Normal</strong> to use one die under the <a href="https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game">2024 Advantage rules</a>. For Chromatic Orb, choose the damage type first. Each leap checks the new target. For Living Flame, choose <strong>Attack</strong> to see the roll options against your quarry. <strong>Heal</strong> skips the attack. <strong>Back to cast</strong> returns to the paid cast without rolling or spending another slot. Resolve checks to find the quarry with the DM.</p>
+<p><img src="screens/guide/quarryAdvantage.png" alt="Precise Hunter against the selected quarry" /></p>
+<table>
+<thead>
+<tr>
+<th>Spend a Favored Enemy use</th>
+<th>Spend a spell slot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/markFree.png" alt="Cast using Favored Enemy" /></td>
+<td><img src="screens/guide/markPaid.png" alt="Prepared Hunter’s Mark in Spells" /></td>
+</tr>
+</tbody>
+</table>
+<p><img src="screens/guide/markCast.png" alt="Slot-paid cast awaiting hits" /></p>
+<p><strong>Divine Strike.</strong> If you chose Divine Strike for <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Cleric">2024 Blessed Strikes</a>, refresh your linked sheet. After a weapon attack hits a creature on your turn, open <strong>Actions → Divine Strike</strong>. Turn to Necrotic or Radiant and choose Hit or Critical. Tap <strong>Roll</strong> and add the result to that hit. Skip this step on a miss or on someone else’s turn.</p>
+<p>The dial rolls 1d8 at Cleric level 7 and 2d8 from level 14. Critical doubles those dice. <strong>Undo</strong> restores your use for this turn. A multiclass Druid’s Primal Strike keeps its own use. The player confirms which attack hit and tells the DM the damage.</p>
+<table>
+<thead>
+<tr>
+<th>Level 14 hit</th>
+<th>Critical choice</th>
+<th>Extra damage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/divineHit.png" alt="Necrotic hit" /></td>
+<td><img src="screens/guide/divineCritical.png" alt="Radiant critical" /></td>
+<td><img src="screens/guide/divineDamage.png" alt="Radiant result and Undo" /></td>
+</tr>
+</tbody>
+</table>
+<p><strong><a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Cleric">Cleric</a>.</strong> A level 7 revised Cleric sees an ally at zero HP within 30 feet. With your Holy Symbol, open <strong>Actions → Channel Divinity → Spark · heal</strong>. Select the ally and tap <strong>Heal</strong>. With Wisdom 16, rolls of 2 and 4 restore 9 HP. This uses the Magic action and one Channel Divinity use. You cannot target yourself. For radiant or necrotic damage, use <strong>Harm</strong>. Compare the target’s Constitution save with your Cleric DC. A successful save reduces 9 to 4. Choose <strong>At table</strong> for a creature without a dial.</p>
+<p>For <strong>Turn Undead</strong>, the DM resolves each chosen Undead creature’s Wisdom save within 30 feet. On failure it is Frightened and Incapacitated and tries to flee for up to one minute. Damage, your incapacitation or your death ends the effect early. With <strong>Turn + Sear</strong>, apply the displayed radiant damage to each failed save. That damage does not end the effect. Keep track of those creatures with the DM.</p>
+<p><strong>Flurry of Blows.</strong> <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes#Monk">2014 Monk</a> needs the Attack action first. <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Monk">2024 Monk</a> can open with Flurry. A third strike needs Heightened Focus and ten Monk levels. <a href="index.html#monk">See the turn</a>.</p>
+<p><strong>Patient Defense.</strong> <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Monk">Revised Monk</a> level 10 with Heightened Focus rolls two Martial Arts dice for the paid choice. Follow the <a href="https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game#TemporaryHitPoints">temporary HP rule</a> when choosing which amount to keep. <a href="index.html#monk">See the dial choices</a>.</p>
+<p><strong>Heroic Inspiration (2024).</strong> <a href="https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game#InteractionswithRerolls">Playing the Game</a> governs the <a href="index.html#reroll-with-heroic-inspiration">choice of die</a>. Preserve the other die, modifier and roll mode. Hold at most one use. The player confirms awards and handoffs. Drunkard’s Luck grants on drinking if empty and permits an optional grant on checks and saves while active. An attack alone cannot grant it.</p>
+<p><strong>Champion critical hits.</strong> <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes#Champion">2014 Champion</a> applies to weapon attacks, including <a href="https://www.dndbeyond.com/sources/dnd/sae/players-handbook-2014">unarmed melee weapon attacks</a>. <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Champion">2024 Champion</a> covers weapons and Unarmed Strikes. Use the kept die after replacements. <a href="index.html#resolve-a-champion-critical-hit">Resolve the critical</a> at 19 or 20 with Improved Critical, or 18 through 20 with Superior Critical. <a href="https://www.dndbeyond.com/sources/dnd/br-2024/magic-items-a-z#AdamantineArmor">Adamantine Armor</a> can reduce it to a normal hit. The player confirms the target’s protection.</p>
+<p><strong><a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Champion">Champion, Heroic Warrior</a> (2024).</strong> At Fighter level 10 or higher, a Champion without Heroic Inspiration can <a href="index.html#start-a-champion-turn">accept it when starting their combat turn</a>. The player confirms combat. A held use precludes a new award, including a handoff. Declining consumes the opportunity for that turn.</p>
+<p><strong><a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-origins#Human">Human, Resourceful</a> (2024).</strong> Award Heroic Inspiration only on a <a href="index.html#rest-as-a-2024-human">completed Long Rest</a>. An existing use stays held. A player may pass the new award to another eligible PC. No automatic transfer or stacking.</p>
+<p><strong>Warrior of Mystic Brews.</strong> The <a href="https://www.dndbeyond.com/sources/dnd/wow/chapter-1-character-classes">Warcraft class chapter</a> governs the <a href="index.html#bottle-a-mystic-brew">bottle and drinking choices</a>. Use revised Monk levels for the Martial Arts die and the character’s proficiency bonus for the save DC. Confirm supplies, container, elapsed drinking time and damage type at the table. A second source of resistance does not halve the same damage again. <a href="index.html#dash-into-patient-defense">Stumbling Monk</a> adds an immediate Patient Defense after another Bonus Action. The original Bonus Action stays spent. <a href="index.html#strike-with-blue-lightning">Blue Lightning</a> uses the same Reaction as Deflect Attacks. Confirm damage reduction, sight, reach, total cover and target eligibility with the DM. Handle remaining damage in Health.</p>
+<p><strong>Wizard and Bard.</strong> After a Short Rest, a level 7 revised Wizard can turn through combinations in <strong>Actions → Arcane Recovery</strong>. Two level 1 slots and one level 2 slot use all four levels. Choose <strong>Recover</strong> to restore them together. A revised Bard with Font of Inspiration can select a slot to regain one spent die without giving it away yet. A revised Inspiration recipient uses it after failing a D20 Test within an hour. A legacy recipient decides before learning the outcome and has ten minutes.</p>
+<p><strong><a href="https://www.dndbeyond.com/sources/dnd/efota/the-artificer">Artificer</a>.</strong> After a Long Rest with supplies, turn to <strong>Roll free brew</strong> in Experimental Elixir. A six lets you choose the effect of that roll. Use <strong>Next</strong> to make another choice. The dial closes free rolls on a tracked cast, strike, item use, turn start, action spend, paid brew or drink. Undoing the closing action immediately restores the previous rest choices. Extra brews need a slot. Drinking or administering spends one vial and a Bonus Action. For Swiftness, Resilience, Boldness and Flight, use the maker’s level to set the <a href="index.html#swiftness-resilience-boldness-and-flight">drinker’s timer</a>. The dial adds Resilience once to a known AC. Boldness adds a d4 to attacks and saves. A second Boldness does not stack, while Bless remains independent. Movement stays at the table. An Artillerist makes one cannon free after a Long Rest and pays a slot to create another. After a qualifying Battle Smith hit, choose Force or healing in Arcane Jolt. Check range before choosing the recipient.</p>
+<p><strong>Find a rule during play · development build.</strong> Open <strong>Actions → Traits &amp; gear</strong> and choose Species, Feats, Class features or Equipment. Turn the wheel to browse. The list shows names and sources. Consult your book for the full rule. Go back to Actions, Pack or Spells to spend a use.</p>
+<p><strong>Use a feature when it matters.</strong> A Fighter who fails a check can roll Tactical Mind and tap <strong>Failed</strong> or <strong>Passed</strong>. Only success costs a Second Wind. A Rogue can tap the Cunning Strike line to choose effects before rolling Sneak Attack. A Monk shares Focus across Flurry, defense, movement and Stunning Strike. Choose Deflect’s redirect only after reducing the damage to zero. With Savage Attacker, select <strong>Savage</strong> on a weapon hit and tap the alternate total to keep it. The two rolls affect only the weapon dice.</p>
+<p><strong>When a hit would drop you.</strong> With 2024 Orc Relentless Endurance available, <strong>Health → Damage → Stay at 1</strong> pays the use and applies the hit together. Ordinary damage stays available. A hit that kills outright never offers the choice. This choice applies to manually entered hits.</p>
+<p><strong>Throw something.</strong> Open <strong>Pack</strong> and select the item. Acid, Alchemist’s Fire, Holy Water, Oil and Net can replace one attack. Tell the DM the Dexterity save DC. Only apply the indicated result on a failure against an eligible target. Oil also offers <strong>Switch to pour</strong> for the separate action.</p>
+<p><strong><a href="https://www.dndbeyond.com/sources/dnd/wow/chapter-1-character-classes">Warcraft</a>.</strong> A Demon Hunter with three fragments who uses Soul Cleave in place of one attack has two fragments left. At level 11, using Disrupt for Counterspell costs those two and a Reaction. Check the trigger first. Metamorphosis consumes a fragment as well as a spell slot. Confirm both balances before casting. Choose the benefit for this cast independently of the spell-list specialization. For Death Coil, choose how many dice to spend and resolve the target’s save or Undead healing at the table. For Moonfire, roll the first damage now. Only a failed save leads to the second roll at the end of the target’s next turn. Open <strong>Play effect</strong> for the later trigger. Turn to the event that actually happened. <strong>Roll</strong> is a calculator. <strong>Resolve</strong> or <strong>Record</strong> updates the displayed count. Record actual healing for Regrowth, including the first heal. For Curse of Agony choose the result of the Constitution save before rolling damage. A success still deals the current die and ends the curse. Resolve any later HP changes at the table. Clear the count and end the timer separately if the effect ends early.</p>
+<p><strong>Spell-Storing Item.</strong> With the revised level 11 Artificer feature, finish a Long Rest and open <strong>Actions → Spell-Storing Item</strong>. Turn to a spell under <strong>Store after rest</strong> and tap <strong>Store</strong>. At Intelligence 18 you get eight charges. <strong>Use here</strong> spends a charge and your Magic action while tracking turns. If an ally holds the item, choose <strong>Other holder</strong> and mark <strong>Holder turn start</strong> on their next turn. They handle concentration. Resolve the effect at the table. Rest alone leaves the remaining charges unchanged. Only eligible spells present in the imported class list appear.</p>
+<p><strong>Choose the effect before you roll.</strong> For Living Flame, decide which creature to heal and which to attack. For Holy Nova, assign each creature to harm or healing. Each affected player resolves their own save against damage. For Azure Strike, choose distinct targets and check distance. The DM handles creatures without a dial. Everyone needs the same development build for shared spell results.</p>
+<p><strong><a href="https://www.dndbeyond.com/spells/2619171-ice-knife">Ice Knife</a>.</strong> Include the target and everyone within 5 feet of it, then turn to the creature you attack. On a hit, confirm any separate Force or Necrotic dice with the piercing damage. A critical hit doubles the attack dice only. Even on a miss, everyone in the burst makes a Dexterity save. <strong>Saved</strong> avoids the Cold damage and leaves the hit intact. <strong>Failed</strong> keeps both amounts. Check resistance with the DM before adjusting either amount.</p>
+<p><img src="screens/guide/knifeHit.png" alt="Critical hit with Hex before the Cold burst" /></p>
+<p><strong><a href="https://www.dndbeyond.com/spells/2618966-chromatic-orb">Chromatic Orb</a>.</strong> Select the damage type before rolling. After a hit with matching damage dice, choose a new creature within 30 feet or finish. The paid slot caps the leaps. Check positions at the table.</p>
+<p><strong>Staying alive.</strong> <a href="https://www.dndbeyond.com/spells/2619067-spare-the-dying">Spare the Dying</a> stabilizes a living creature at zero without healing it. For <a href="https://www.dndbeyond.com/spells/2618866-false-life">False Life</a>, keep your existing temporary HP or take the new pool. They never add together.</p>
+<h2 id="what-does-an-ability-spend">What does an ability spend?</h2>
+<p>Sync once after updating. Recognized abilities start with the uses spent on the linked sheet. After that the dial tracks its own uses across ordinary syncs. Record a rest on the dial. Undo reverses the most recent saved action.</p>
+<table>
+<thead>
+<tr>
+<th>Ability</th>
+<th>Cost at the table</th>
+<th>Refill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bardic Inspiration (2024 Bard, development build)</td>
+<td>Bonus Action. Choose another creature within 60 feet that can see or hear you. Give one die.</td>
+<td>Long Rest, also Short Rest or one slot with Font.</td>
+</tr>
+<tr>
+<td>Bardic Inspiration (2014 Bard)</td>
+<td>Spend a Bonus Action to give one other creature within 60 feet that can hear you a die. Uses equal your Charisma modifier, minimum one.</td>
+<td>Long Rest. With Font of Inspiration at Bard 5, also Short Rest.</td>
+</tr>
+<tr>
+<td>Healing Touch (Celestial Vestige)</td>
+<td>On the candidate build, Divine Power uses the Vestige’s Bonus Action. It heals another creature it touches, including you, for 2d8 + your Charisma modifier.</td>
+<td>Once per day, restored on a Long Rest. From Vestige Warlock 6, also on a Short Rest or use of Magical Cunning.</td>
+</tr>
+<tr>
+<td>Dragonborn Breath Weapon (2024)</td>
+<td>Replace one attack in your Attack action. Choose a 15-foot cone or a 30-by-5-foot line. Dexterity save for half.</td>
+<td>Proficiency bonus uses per Long Rest</td>
+</tr>
+<tr>
+<td>Dragonborn Breath Weapon (2014)</td>
+<td>An action. Ancestry determines the area, damage and save.</td>
+<td>One use per Short or Long Rest</td>
+</tr>
+<tr>
+<td>Portal Step (Portal Jumper)</td>
+<td>Spend 15 feet of movement to teleport to a visible, unoccupied space within 15 feet. Once per turn.</td>
+<td>Proficiency bonus uses per Long Rest</td>
+</tr>
+<tr>
+<td>Cunning Diversion (Arcane Infiltrator)</td>
+<td>Dodge as a Bonus Action.</td>
+<td>Proficiency bonus uses per Long Rest</td>
+</tr>
+<tr>
+<td>Magical Cunning</td>
+<td>Complete the one-minute rite, then recover up to half your Pact Magic slots, rounded up. At Warlock 20, Eldritch Master restores all spent Pact slots. Vestige Power also restores spent Divine Power, even with full slots.</td>
+<td>Once per Long Rest</td>
+</tr>
+<tr>
+<td>Draconic Flight</td>
+<td>Bonus Action starting at character level 5.</td>
+<td>Once per Long Rest</td>
+</tr>
+<tr>
+<td>Innate Sorcery</td>
+<td>Bonus Action. Apply the listed benefits to Sorcerer spells at the table.</td>
+<td>Twice per Long Rest</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Give now, roll later.</strong> A <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes">2014 Bard</a> gives a d6, increasing to d8, d10 and d12 at Bard levels 5, 10 and 15. Within 10 minutes the recipient can use one die after rolling a check, attack or save, before learning the outcome. A creature can hold only one. Giving spends the use even if the die expires. The recipient chooses when to spend or clear it. The DM advances shared time. Without a DM clock, the recipient tracks the remaining time independently of the giver. The 2024 Bard uses different timing. Automated grants here cover the 2014 class.</p>
+<p><strong>When the vestige acts.</strong> Confirm the Celestial Vestige is present and in reach. Use <strong>Self</strong> if it touches your character. End one applicable condition at the table (Blinded, Deafened or Poisoned). The attack replacement is for Vestige’s Strike. Healing Touch uses no spell slot. In <strong>Actions → Companion</strong>, turn between Strike using your Bonus Action and Strike in place of one of your attacks. Your own Bonus Action stays available when you choose Healing Touch. Use <strong>Incapacitated?</strong> if you cannot command your Vestige. Confirm when you can act again with <strong>Resume commands</strong>.</p>
+<p><strong>Rolling for a companion on the candidate build.</strong> Tap <strong>Companion</strong> at the top of Checks or Saves, or in the first row of Actions or Spells. If you have several companions, tap beside the name to change creatures. Turn to the ability and choose the normal roll, Advantage or Disadvantage. For a familiar, enter the modifier from its form. A Steel Defender or Vestige already includes your proficiency. The lower arc takes you back to your own view.</p>
+<p><strong>Delivering a touch spell.</strong> In <strong>Spells → Companion</strong>, choose the familiar, turn to your spell, then check that the familiar is within 100 feet of you and can touch the target. <strong>Yes · preview</strong> opens your spell costs. Choose targets as usual. <strong>Cast</strong> pays your cost and uses the familiar’s Reaction together during turn tracking. Backing out before casting spends neither. Your next turn leaves its Reaction spent. Use <strong>Start familiar turn</strong> when the familiar acts again.</p>
+<h3 id="summoning-a-familiar-2024">Summoning a familiar (2024)</h3>
+<p><strong>Wizard.</strong> Open <strong>Spells → Find Familiar</strong> outside combat. With the spell in your book, you can choose the ritual even if it’s unprepared. If prepared, turn to a slot for the normal cast. Check materials and complete the cast at the table. Choose a legal form from your book. Tap <strong>Set HP</strong>, dial in its base HP and tap <strong>Cast</strong>. Tap the cost at the top to change it before confirming.</p>
+<table>
+<thead>
+<tr>
+<th>Ritual from the book</th>
+<th>Changing form with a slot</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/petRitual.png" alt="Wizard ritual" /></td>
+<td><img src="screens/guide/petChange.png" alt="New form HP" /></td>
+<td><img src="screens/guide/petReady.png" alt="Cast and Undo" /></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pact of the Chain.</strong> In <strong>Actions → Companion</strong>, use <strong>Chain summon</strong>. Check the materials, enter base HP and confirm. This spends your Magic action and leaves your slots alone. Investment uses the same familiar. If you already have one, <a href="https://www.dndbeyond.com/spells/2618877-find-familiar">Find Familiar</a> changes its form. Undo restores the prior HP and the cost.</p>
+<table>
+<thead>
+<tr>
+<th>Choose the Chain option</th>
+<th>Enter the chosen form’s HP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/chainSummon.png" alt="Chain summon" /></td>
+<td><img src="screens/guide/chainForm.png" alt="Base form HP" /></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Taking a turn.</strong> Roll initiative separately and enter the total. Use <strong>Start familiar turn</strong> when the familiar acts. Your own turn does not refresh its Reaction. Delivering a touch spell spends the familiar’s Reaction, as does a Chain attack in place of your own attack. A normal familiar cannot attack. Select <strong>Order Attack</strong> with Investment to use your Bonus Action. Use the form's stat block for its attack, movement and special effects. The DM calls the familiar’s place in the order.</p>
+<p><strong>Starting another familiar turn.</strong> Follow the familiar’s place in initiative. After it acts or reacts, starting it again before your own turn advances brings up <strong>Next familiar turn?</strong>. Choose <strong>Cancel</strong> if you’re still on the same turn. Choose <strong>Start turn</strong> when the DM calls the familiar again. Your turn alone never refreshes its Reaction.</p>
+<p><img src="screens/guide/petNextTurn.png" alt="Confirm a new familiar turn" /></p>
+<p><strong>Leaving a familiar behind.</strong> Open <strong>Actions → Companion</strong>. If you want the same familiar back later, choose <strong>Dismiss for now</strong>. When you need it again, choose <strong>Return</strong> and check for a free space within 30 feet. Each step uses your Magic action.</p>
+<p>Choose <strong>Release familiar → Review → Release</strong> only to end the bond. This uses your Magic action. You’ll need a new <a href="https://www.dndbeyond.com/spells/2618877-find-familiar">Find Familiar cast</a> to summon again. Release doesn’t refund a used free cast. If you chose the wrong option, tap <strong>Undo</strong> before your next action or turn.</p>
+<table>
+<thead>
+<tr>
+<th>Temporary dismissal</th>
+<th>Permanent release</th>
+<th>Correct a mistake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/petDismiss.png" alt="Dismiss for now" /></td>
+<td><img src="screens/guide/petRelease.png" alt="Confirm release" /></td>
+<td><img src="screens/guide/petGone.png" alt="Release result and Undo" /></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Familiar Friend.</strong> After completing the spell, choose <strong>Faithful Companion</strong> for the free cast without materials. If you handled the cast away from the dial, choose <strong>Record familiar</strong> or <strong>Record new form</strong>. Skip this step after casting on the dial. Enter the form's base HP. The dial adds twice your character level. A Long Rest restores the free cast. <strong>Helpful Friend</strong> has its own proficiency-based uses and restores them on a Long Rest.</p>
+<p><strong>Elemental Familiar.</strong> Choose the energy when you cast. To use <strong>Energy Pulse</strong>, the familiar must be within 120 feet. The command spends your Bonus Action and its Reaction. Each creature in the 5-foot burst makes a Dexterity save using the casting ability for Find Familiar. On failure apply the displayed damage and knock creatures of Medium size or smaller Prone. Handle positioning and resistance at the table.</p>
+<p><strong>Curse of Agony.</strong> Resolve the first Constitution save when cast. On failure, return at the end of that creature’s turn. <strong>Play effect</strong> shows the next die. A successful save still takes the current roll and ends the curse. When the creature has no tracked turn, confirm the turn end yourself. A second target still needs a separate table record.</p>
+<p><strong>Which armor counts?</strong> The <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes">2014 Sorcerer rule</a> applies while unarmored. When it beats the exported <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/equipment">worn armor</a>, the dial shows Draconic Resilience and lets you choose the suit under <strong>Actions → Defenses → AC</strong>. Mage Armor supplies an alternative base. Shield can add +5 temporarily. A separate linked sheet adjustment starts on after sync. Older saves did not distinguish an intentional off setting from the default, so check that switch once after updating.</p>
+<p>Use <strong>Turn</strong> to track attack and Bonus Action costs and the Portal Step turn limit. Without turn tracking you call the timing. Count movement, check sight and space, choose targets, resolve saves and apply damage at the table. These counters never pay with a spell slot. Your own initiative roll uses Dexterity and includes the recognized 2024 Alert proficiency bonus. Pick disadvantage if surprised under the 2024 rules.</p>
+<h2 id="when-can-i-change-my-spells">When can I change my spells?</h2>
+<p>Use your own class level and edition for each list. The <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes">2024 classes</a>, <a href="https://www.dndbeyond.com/sources/dnd/br-2024/creating-a-character">multiclass rules</a> and <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes">2014 classes</a> describe when to change spells. On a linked sheet or a local file with preparation choices, the dial exchanges one prepared leveled spell for another of that class at a time. It preserves your imported count and excludes cantrips and identified fixed grants. Record the rest on the dial. The table confirms access to your book. The dial checks rest type and each class’s exchange allowance again before saving. Shared slots do not expand either class list.</p>
+<ul>
+<li>Wizards prepare from their spellbook after a Long Rest. A 2024 Wizard of level 5 or higher can also replace one prepared spell after a Short Rest with Memorize Spell. A Wizard can use an unprepared ritual by reading the book and adding ten minutes.</li>
+<li>Clerics and Druids can change their list after a Long Rest. A 2024 Paladin or Ranger can replace one per Long Rest. For missing choices, add alternatives to the character build and import or sync it again.</li>
+<li>Artificers can exchange prepared spells after a Long Rest. For a prepared ritual such as Detect Magic, check your tools, then turn between <strong>Ritual</strong> for ten extra minutes and <strong>Spell L1</strong> to spend a slot. Confirm after completing the cast. Removing it from your prepared list closes both options for that class. A Wizard copy stays independent.</li>
+<li>A Sorcerer, Bard or Warlock can replace one leveled spell on gaining a level in that class. Use Beyond for level changes, learning, copying and special class grants. Review and apply the sync to use that list here.</li>
+</ul>
+<h2 id="what-happens-when-i-use-a-feature">What happens when I use a feature?</h2>
+<ul>
+<li><strong>The dial calculates or spends.</strong> Spin for an Arcana check to roll with your imported modifier. Cast <em>Eldritch Blast</em> as a Warlock 4 / Sorcerer 2 and the dial offers two beams because your total character level is 6. Cast a spell using a recognized slot or feature and the preview shows what you will spend.</li>
+<li><strong>The dial prompts and you decide.</strong> For a die given aloud, record Bardic Inspiration under <strong>Effects</strong> to see it on eligible rolls. You decide when the effect applies. A Cartographer’s Guided Precision reminder leaves the target and once-per-turn use to you.</li>
+<li><strong>Your table resolves the rest.</strong> A spell may display a save DC and damage dice. The target rolls its save and your table applies the outcome. Track general Concentration, conditions and initiative order separately. A homebrew action can show its imported dice without automating the rest of its description.</li>
+</ul>
+<h2 id="rulebooks-and-expansions">Rulebooks and expansions</h2>
+<p>Find the source of the <strong>specific feature</strong> on your sheet. The table lists individual mechanics supported from each book. An imported name or description alone cannot grant a weapon bonus, spend a charge or apply an effect.</p>
+<table>
+<thead>
+<tr>
+<th>Book on your sheet</th>
+<th>What the dial handles</th>
+<th>What you handle at the table</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Player’s Handbook (2014)</strong> and corresponding Basic Rules</td>
+<td>Six ability checks, 18 skills, six saves, proficiency, advantage and disadvantage. HP, death saves and stabilization. Imported weapon attacks, supported armor and shields, regular and Pact slots, Font of Magic, Metamagic costs and legacy Sorcerous Restoration.</td>
+<td>Apply situational effects and adjudicate targets. Legacy Twinned Spell has a point cost in <strong>Magic</strong>. You decide whether the spell qualifies. The dedicated Armor of Agathys ward requires the revised spell. <a href="https://www.dndbeyond.com/sources/dnd/phb-2014">2014 PHB</a></td>
+</tr>
+<tr>
+<td><strong>Player’s Handbook (2024)</strong> and Free Rules</td>
+<td>The same core rolls, HP, death saves and gear. Revised Sorcerer slot creation, Sorcerous Restoration, eligible Twinned casts, and the Agathys ward. The Warlock’s imported grants can enable Pact Magic, Pact Weapon, Armor of Shadows and Agonizing Blast.</td>
+<td>Track initiative order, conditions and general Concentration on your sheet. Many classes use the common roll and casting features without dedicated class-resource counters. <a href="https://www.dndbeyond.com/sources/dnd/phb-2024">2024 PHB</a></td>
+</tr>
+<tr>
+<td><strong>Player’s Handbook (2014 and 2024) · development build</strong></td>
+<td><a href="#cunning-action">Cunning Action</a> spends the shared Bonus Action and opens Stealth for Hide.</td>
+<td>Confirm concealment and discovery.</td>
+</tr>
+<tr>
+<td><strong>Monsters of the Multiverse · development build</strong></td>
+<td><a href="#goblin--nimble-escape">Nimble Escape</a> and <a href="#fury-of-the-small--proficiency-based-grant">Fury of the Small</a> with the matching grants.</td>
+<td>Confirm target size, damage and turns outside shared initiative.</td>
+</tr>
+<tr>
+<td><strong>Xanathar’s Guide to Everything</strong></td>
+<td>For the legacy Hexblade, Hex Warrior’s designated weapon can use the granted attack ability when the sheet enables Hex Weapon, marks the equipped item, and the character is proficient with it. The Two-Handed property disqualifies this selection.</td>
+<td>Track Hexblade’s Curse and other subclass effects. Hex Weapon and Pact Weapon are separate grants. An old weapon mark alone grants neither bonus. <a href="https://www.dndbeyond.com/sources/dnd/xgte">Xanathar’s</a></td>
+</tr>
+<tr>
+<td><strong>Tasha’s Cauldron of Everything</strong></td>
+<td>Legacy Artificer spells and slots use sheet data. For a Sorcerer who learned them, <strong>Magic</strong> can spend the cost of Seeking Spell or Transmuted Spell.</td>
+<td>Resolve the reroll or change of damage type yourself. Manage legacy Infuse Item, item charges and specialist abilities on the sheet. <a href="https://www.dndbeyond.com/sources/dnd/tcoe">Tasha’s</a></td>
+</tr>
+<tr>
+<td><strong>Eberron: Rising from the Last War</strong></td>
+<td>The legacy Artificer uses the common class slot table, casting ability, and imported spell and action entries. Questwheel 0.1.45 tracks original Flash of Genius uses and Reactions on checks, initiative and saves.</td>
+<td>Track infusions and remaining specialist resources. A legacy Artificer does not receive the revised class’s recovery rules. <a href="https://www.dndbeyond.com/sources/dnd/erftlw">Rising from the Last War</a></td>
+</tr>
+<tr>
+<td><strong>Forgotten Realms: Heroes of Faerûn</strong></td>
+<td><a href="https://www.dndbeyond.com/posts/2083-circle-magic-and-new-spells-gain-mastery-over-the">Circle Magic</a> with the Intelligence feat. <a href="index.html#battle-smith-and-wizard-at-the-table">Lead or contribute</a> on separate dials.</td>
+<td>The DM enables this optional rule. Check range, components, reactions, interruptions and concentration together. Spell-specific alternatives stay on the sheet.</td>
+</tr>
+<tr>
+<td><strong>Eberron: Forge of the Artificer</strong></td>
+<td>The revised Artificer has multiclass slot rounding, Flash of Genius spending and recovery, and Cartographer’s two ways to cast <em>Faerie Fire</em>. Battle Smith has Defender actions, HP, Repair uses, Steel Bond rolls and Hit Dice. Track Tinker’s Magic and level 5 replicas in Actions. Guided Precision supplies reminders. The feature table below gives the level and rest conditions.</td>
+<td>Track equipment changes, stored spells, map placement and Guided Precision’s turn and target. Alchemist, Armorer and Artillerist can use eligible base-class features. The development build adds elixirs, model selection, cannons, increased attunement capacity and Spell-Storing Item charges as described above. <a href="https://www.dndbeyond.com/sources/dnd/efota">Forge of the Artificer</a></td>
+</tr>
+<tr>
+<td><strong><a href="https://www.dndbeyond.com/sources/dnd/wow/chapter-1-character-classes">World of Warcraft</a> · development build</strong></td>
+<td>Selected Death Knight and Demon Hunter grants, 67 spells, 47 guided workflows and 35 specific initial party results including Ebon Might, Innervate, Living Flame and Holy Nova.</td>
+<td>Check species, pets, runes, later triggers, defenses, conditions, gear, professions and renown at the table.</td>
+</tr>
+<tr>
+<td><strong><a href="https://www.dndbeyond.com/sources/dnd/efota/the-artificer">Forge of the Artificer</a> · development build</strong></td>
+<td>Selected model, elixir, cannon, Jolt and Portal Jump controls. <a href="#conjured-cauldron--cast-cost">Conjured Cauldron</a> and <a href="#alchemical-eruption">Alchemical Eruption</a>.</td>
+<td>Check model benefits, movement, range, other creatures, ongoing effects and item interactions.</td>
+</tr>
+<tr>
+<td><strong><a href="https://www.dndbeyond.com/sources/dnd/au/chapter-1-character-options">Arcana Unleashed</a>.</strong> For an Arcane Archer with Intelligence 16, an eligible shot spends one of three uses. A Short Rest restores all three. Check the option you learned before applying the effect.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Spell-Storing Item.</strong> With the revised level 11 Artificer feature, finish a Long Rest and open <strong>Actions → Spell-Storing Item</strong>. Turn to a spell under <strong>Store after rest</strong> and tap <strong>Store</strong>. At Intelligence 18 you get eight charges. <strong>Use here</strong> spends a charge and your Magic action while tracking turns. If an ally holds the item, choose <strong>Other holder</strong> and mark <strong>Holder turn start</strong> on their next turn. They handle concentration. Resolve the effect at the table. Rest alone leaves the remaining charges unchanged. Only eligible spells present in the imported class list appear.</p>
+<p><strong>Choose the effect before you roll.</strong> For Living Flame, decide which creature to heal and which to attack. For Holy Nova, assign each creature to harm or healing. Each affected player resolves their own save against damage. For Azure Strike, choose distinct targets and check distance. The DM handles creatures without a dial. Everyone needs the same development build for shared spell results.</p>
+<p><strong>Staying alive.</strong> <a href="https://www.dndbeyond.com/spells/2619067-spare-the-dying">Spare the Dying</a> stabilizes a living creature at zero without healing it. For <a href="https://www.dndbeyond.com/spells/2618866-false-life">False Life</a>, keep your existing temporary HP or take the new pool. They never add together.</p>
+<p><strong><a href="https://www.dndbeyond.com/sources/dnd/au/chapter-1-character-options">Arcana Unleashed</a> · development build</strong> | Arcane Shot, Benign Transposition and Hypnotic Presence counters. | Resolve the option, position, save and resulting conditions. | | <strong>Arcana Unleashed</strong> | A Vestige Patron Warlock sheet imports through the ordinary checks, spells, actions and equipment paths. A linked Celestial Vestige can use Healing Touch and track its Divine Power. | Handle position, condition removal and other patron-specific effects from the sheet. The patron name alone grants no Pact Weapon benefit on the dial. <a href="https://www.dndbeyond.com/sources/dnd/au">Arcana Unleashed</a> |</p>
+<p><strong>Weapon choices.</strong> <a href="https://www.dndbeyond.com/sources/dnd/br-2024/equipment#Finesse">Finesse</a>, <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes">Martial Arts and Pact of the Blade</a> permit a choice at attack time. The importer keeps eligible alternatives with the selected weapon. Fixed attack overrides stay fixed. A revised bonded weapon with the linked Charisma grant can also change damage type independently of the ability. Unverified bonds receive no pact choices.</p>
+<p><strong>Weapon attacks.</strong> Core Fighter, Barbarian, Ranger, Paladin and Monk attacks use class levels for Extra Attack. For 2014 and 2024 Paladins and Monks, the dial resolves eligible Smite or Flurry payments, weapon damage and critical dice. Players decide the target and hit outcome. For <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/combat#OpportunityAttacks">2014</a> and <a href="https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game#OpportunityAttacks">2024</a>, the table decides whether movement provokes. On another creature’s turn the dial resolves one melee reaction, preserving the Attack action. A qualifying 2014 melee weapon hit can spend a slot for Divine Smite. <a href="https://www.dndbeyond.com/spells/2618833-divine-smite">Revised Divine Smite</a> needs a Bonus Action and is unavailable on that turn. Resolve own-turn exceptions, masteries, reaction spell replacements and subclass riders at the table. <a href="index.html#resolve-a-weapon-attack">Worked martial turns</a></p>
+<p><strong>Other sources.</strong> The importer accepts recognized entries regardless of the source book. A feat, magic item or homebrew action may therefore appear and have rollable dice. Its presence establishes only the displayed roll or cost. Unresolved entries can say <strong>Check your sheet</strong>. The Dungeon Master’s Guide, Monster Manual, other settings, playtest material and third-party books have no separately verified book-wide support here.</p>
+<p><strong>Reading a mixed-edition sheet.</strong> A character can have a revised Sorcerer class and a legacy spell. The class determines Sorcery Point costs and recovery. The spell’s own record determines which spell-specific effect the dial can run. For example, choosing the legacy <em>Armor of Agathys</em> leaves its temporary HP and retaliation to the player, even on a revised character. The common roll and casting rules are drawn from the <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014">2014 Basic Rules</a> and <a href="https://www.dndbeyond.com/sources/dnd/br-2024">2024 Free Rules</a>.</p>
+<h2 id="which-spells-have-their-own-rules">Which spells have their own rules?</h2>
+<table>
+<thead>
+<tr>
+<th>Imported spell version</th>
+<th>Additional behavior beyond the common spell roller</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Eldritch Blast</em>, both editions</td>
+<td>One attack per beam. The second, third and fourth beams arrive at <strong>total character levels 5, 11 and 17</strong>. A Warlock 4 / Sorcerer 2 gets two. An imported Agonizing Blast damage bonus applies to each beam that hits.</td>
+</tr>
+<tr>
+<td><em>Magic Missile</em>, both editions</td>
+<td>Two darts plus the slot level. A level 2 slot gives four darts. Players whose table uses a shared damage roll can reuse the displayed result.</td>
+</tr>
+<tr>
+<td><em>Mage Armor</em> and <em>Shield</em>, both editions</td>
+<td>Supported self-casts update AC. Body armor prevents Mage Armor. Armor of Shadows can supply the self-only at-will cast. Advance game time for expiry. Resolve Shield’s protection from <em>Magic Missile</em> at the table.</td>
+</tr>
+<tr>
+<td><em>Armor of Agathys</em>, 2024</td>
+<td>Track the one-hour ward, temporary HP choice, overlapping castings, and cold retaliation on a qualifying melee hit. Enter damage after reductions. With a confirmed HP maximum, the dial subtracts overflow from ordinary HP.</td>
+</tr>
+<tr>
+<td><em>Sorcerous Burst</em>, <em>Chromatic Orb</em> and <em>Witch Bolt</em>, 2024</td>
+<td>Respectively add bounded extra dice on maximum faces, flag matching dice for a possible leap, and keep the follow-up damage from doubling on a critical. The player resolves targets and ongoing effects.</td>
+</tr>
+<tr>
+<td><em>Faerie Fire</em>, 2024, on an eligible Forge Cartographer</td>
+<td>Distinguish the slot cast from the feature-use cast and display the applicable concentration reminder.</td>
+</tr>
+</tbody>
+</table>
+<p>Other spells can use their imported attack bonus or save DC, damage or healing dice, casting modifier and supported upcast increments. A target’s saving throw, a conditional rider or a resource with no recognized counter still needs the player.</p>
+<h2 id="published-supplements-and-class-versions">Published supplements and class versions</h2>
+<p>A refreshed linked sheet with revised Alert adds proficiency to an initiative request, counting existing training only once. The player and DM agree any swap with a willing ally. Resolve other initiative bonuses on the total review screen. <a href="https://www.dndbeyond.com/sources/dnd/br-2024/feats">2024 feats</a></p>
+<p>The engine uses the class, unlocked feature and spell grant on the accepted character sheet. The 2014 and revised versions of a class can coexist in the library. For multiclass slots the importer reads the divisor and rounding direction from each casting class or subclass. A level 3 Forge Artificer plus a level 2 Wizard has four level 1 slots and three level 2 slots. A level 3 legacy Paladin plus the same Wizard has four and two. A separate Warlock pool remains available for Pact Magic. An unknown multiclass rounding rule sends slot expenditure to sheet review. <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/customization-options#Multiclassing">2014 multiclassing</a> · <a href="https://www.dndbeyond.com/sources/dnd/br-2024/creating-a-character#Multiclassing">2024 multiclassing</a> · <a href="https://www.dndbeyond.com/api/config/json">D&amp;D Beyond class configuration</a></p>
+<table>
+<thead>
+<tr>
+<th>Forge Artificer feature</th>
+<th>Behavior on the dial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Battle Smith (Artificer 5)</td>
+<td>Extra Attack gives two attacks with the Attack action. The always-prepared subclass spells can appear separately from Wizard copies. Check Battle Ready eligibility, weapon ability choice and focus requirements at the table.</td>
+</tr>
+<tr>
+<td>Steel Bond and Hit Dice</td>
+<td>The revised Defender adds the owner’s proficiency once to all six checks and saves. Roll its own d8 + 2 one at a time after a Short Rest, up to its HP cap. The pool resets on a Long Rest.</td>
+</tr>
+<tr>
+<td>Rock Gnome (2024)</td>
+<td><a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-origins">Clockwork</a> tracks three fixed effects, the owner’s Bonus Action, dismantling and eight hours of game time through rests or time advances. Declare the precise effect at the table.</td>
+</tr>
+<tr>
+<td>Standard attunement</td>
+<td><a href="https://www.dndbeyond.com/sources/dnd/br-2024/equipment">Focus on one eligible item</a> during a Short Rest. Track three local bonds, one per item type. Check prerequisites, forced endings, curses and bonuses on the sheet. No automatic equip, replica grant or upload.</td>
+</tr>
+<tr>
+<td>Circle Magic</td>
+<td>A paid action, minute or hour spell offers relevant options. Augment adds 1,000 feet per helper up to a mile. Distribute shares concentration at the table. Expand adds 10 feet per helper to one dimension. Prolong adds 1, 8 or 24 hours at 1, 4 or 7 helpers. Safeguard uses linked cubes equal to the casting modifier plus helpers, minimum one. Supplant reduces one consumed priced component by up to 50 GP per helper. Confirm cost against the text. Helpers pay on success for Expand, Prolong and Supplant, matching or exceeding the spell level for Supplant. Each player records their own result and Undo. Unresolved timers and repeated Magic actions stay with the table.</td>
+</tr>
+<tr>
+<td>Steel Defender</td>
+<td>Track HP, AC, three Repairs, orders, Rend, Deflect Attack, revival and replacement. With turn tracking, a level 5 Battle Smith can trade one attack for Rend. For a fallen Defender, open <strong>Restore or replace</strong>, confirm touch and choose a slot within an hour. A level 5 Defender stays at 0 HP for ten rounds and then returns with 30 HP. Advance local game time or track turns. After the window, use Smith’s Tools at the end of a Long Rest to replace it. The table checks distance, visibility, incapacitation, movement and the death time on older saves. For the Forge Defender, open <strong>Defender Hit Dice</strong> from the companion or owner actions after a Short Rest. Both use the same Defender dice and leave owner dice unchanged. Use Checks or Saves to switch to the Defender.</td>
+</tr>
+<tr>
+<td>Tinker’s Magic and Replicate Magic Item</td>
+<td>Pick an item, track uses and clear ordinary creations at a Long Rest. For <a href="https://www.dndbeyond.com/sources/dnd/efota/the-artificer#ReplicateMagicItem">Forge</a>, track 2–6 distinct replicas by Artificer level. A Long Rest renews creation uses and leaves existing replicas active. At capacity a new item replaces the oldest. The table handles tools, placement, equipment, consumables, transfer and attunement.</td>
+</tr>
+<tr>
+<td>Wizard multiclass</td>
+<td>Open Spellbook to change preparation or sync your Beyond choices. The Wizard source distinguishes prepared spells from book rituals and other entries. Arcane Recovery uses Wizard levels. At Wizard 5, recover one level 3 slot or a combination worth up to three levels. <a href="#wizard-recovery-by-edition">Check the reset for your edition</a>.</td>
+</tr>
+<tr>
+<td>Flash of Genius (Forge Artificer 7)</td>
+<td>The player confirms a failed check or save and an available Reaction. The dial adds the Intelligence modifier, with a minimum bonus of +1, and spends one use. The same pool is available from Actions for another creature's roll.</td>
+</tr>
+<tr>
+<td>Advanced Artifice (14) and Soul of Artifice (20)</td>
+<td>A Long Rest restores all uses. A Short Rest restores one with Refreshed Genius, or all with Magical Guidance and at least one active magic item bond when recording the rest. Linked and portable sheets use the current bonds, including changes made in Actions.</td>
+</tr>
+<tr>
+<td>Cartographer Spells and Mapping Magic</td>
+<td>The two grants of <em>Faerie Fire</em> keep separate sources. Only the ordinary slot casting can lead a circle. Mapping Magic spends one of its own uses, based on Intelligence with a minimum of one, and recharges on a Long Rest.</td>
+</tr>
+<tr>
+<td>Guided Precision</td>
+<td>Eligible spell and attack details remind the player of the once-per-turn damage adjustment. <em>Faerie Fire</em> details show its protection against losing Concentration from damage. The player tracks the turn, affected target and optional damage adjustment.</td>
+</tr>
+<tr>
+<td>Item and map features</td>
+<td>The Actions page shows entries supplied by the sheet. Replicated-item inventory, charge and drain transactions, Spell-Storing Item charges on released builds, deployed maps and subclass companions still require the sheet.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="index.html#battle-smith-and-wizard-at-the-table">Worked Battle Smith and Wizard example</a> · <a href="https://www.dndbeyond.com/posts/2106-whats-new-with-the-artificer-in-eberron-forge-of">Revised Artificer</a> · <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Wizard">2024 Wizard</a></p>
+<p>Tap <strong>Undo</strong> to reverse the latest recorded spend or rest. If you gain a feature on Beyond, refresh the sheet and review the change. <a href="index.html#playing-a-forge-artificer">Play a Forge Artificer on the dial</a></p>
+<p>If a rule you use at the table is missing, tell us which edition and book it comes from and what you would expect to happen on the dial. <a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a rule or feature</a></p>
+<h3 id="homunculus-servant-forge">Homunculus Servant (Forge)</h3>
+<p>Outside turn tracking, open <strong>Spells → Homunculus Servant</strong> with <a href="https://www.dndbeyond.com/spells/3107729-homunculus-servant">the spell</a> prepared. Choose <strong>Ritual</strong> for 70 minutes and no slot, or turn to a spell slot for a one-hour cast. Check the gem and finish casting at the table. Tap <strong>Cast</strong> once. The dial records the cost and puts the servant in <strong>Actions → Companion</strong>. A new summon replaces the existing servant. <strong>Undo cast</strong> restores both the prior servant and any spent slot.</p>
+<table>
+<thead>
+<tr>
+<th>Ritual</th>
+<th>Ready to play</th>
+<th>Replacing an existing servant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/forgeRitual.png" alt="Ritual at level 2" /></td>
+<td><img src="screens/guide/forgeCreated.png" alt="Servant with 15 HP" /></td>
+<td><img src="screens/guide/forgeReplace.png" alt="Level 4 replacement preview" /></td>
+</tr>
+</tbody>
+</table>
+<p>If you already handled the entire cast away from the dial, use <strong>Actions → Companion → Record summon</strong> and enter the level (2 for a ritual). This records only the creature. Skip this step if you cast through <strong>Spells</strong>.</p>
+<p>Start its turn immediately after yours. A command costs you no Bonus Action. Force Strike uses your base Artificer spell attack bonus. Apply any additional modifiers at the table. On a hit, use the displayed damage. A critical hit doubles the dice and adds the cast level once. For a Touch spell, switch to the Homunculus in Spells. Confirm it can reach the target and is within 120 feet of you. You pay for the spell and the servant spends its Reaction. For a Dexterity save that normally halves damage on success, first check that the servant is not incapacitated. Evasion reduces damage to zero on success. On failure, choose <strong>Fail · half</strong> and enter the full amount. The dial rounds down and applies the loss only after confirmation.</p>
+<h3 id="explosive-cannon-forge">Explosive Cannon (Forge)</h3>
+<p>When your cannon takes damage, decide before recording the damage whether to use <a href="https://www.dndbeyond.com/sources/dnd/efota/the-artificer#Level9ExplosiveCannon">Detonate</a>. If you are within 60 feet and have your Reaction, turn one step back from Create to Detonate. Confirming destroys the selected cannon and spends your Reaction. Roll once for everyone within 20 feet. The dial shows full Force damage and half for a successful Dexterity save. The table determines who is in the blast. Undo restores the selected cannon and Reaction together.</p>
+<h3 id="barbarian-rage">Barbarian Rage</h3>
+<p>Refresh your linked sheet. In <strong>Actions → Rage</strong>, tap <strong>Use</strong> to spend a Bonus Action. A <a href="https://www.dndbeyond.com/classes/9-barbarian">2014 Barbarian</a> at class level 20 has unlimited uses. Each Rage still lasts at most ten rounds. Use <strong>Start Turn</strong> or advance elapsed time to count down.</p>
+<p>To stop voluntarily, choose <strong>End Rage</strong> and spend a Bonus Action. If Rage already ended, turn to <strong>Rage ended</strong> and tap <strong>Record</strong>. This costs no action. In 2014, record an early end for unconsciousness. Before Persistent Rage, also check at turn end whether you attacked a hostile creature or took damage since the last turn. If neither happened, record the end. Undo restores the previous state and turn cost.</p>
+<p>With <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Barbarian">2024 Rage</a> and shared initiative, the DM finishing your next turn ends Rage unless you extended it. Confirm an attack roll against an enemy (even a miss) or forcing an enemy to make a save. Otherwise spend a Bonus Action. The dial cannot decide whether a target was an enemy. Starting your local action tracker does not advance shared time. Both editions use your own initiative seat for their duration limit.</p>
+<p>With <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Barbarian">2024 Persistent Rage</a>, you can skip round-by-round extensions. Advance turns or elapsed time for up to ten minutes. Record unconsciousness or putting on heavy armor as an early end. When rolling Initiative, you can choose <strong>Actions → Persistent Rage → Use</strong> to refill spent Rages. Save that choice for another encounter by skipping it. You decide when Initiative is being rolled, including with physical dice. The dial does not check the timing. A Long Rest restores the recovery option. The 2014 feature has no refill.</p>
+<table>
+<thead>
+<tr>
+<th>Start with the grant</th>
+<th>Choose recovery</th>
+<th>Check both balances</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/persistentStart.png" alt="Enter Rage" /></td>
+<td><img src="screens/guide/persistentRestore.png" alt="Initiative recovery" /></td>
+<td><img src="screens/guide/persistentPaid.png" alt="Restored Rage" /></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Enter</th>
+<th>End voluntarily</th>
+<th>Record a forced end</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/legacyRage.png" alt="Unlimited Rage" /></td>
+<td><img src="screens/guide/legacyEnd.png" alt="Spend Bonus Action" /></td>
+<td><img src="screens/guide/legacyUnconscious.png" alt="Record unconsciousness" /></td>
+</tr>
+</tbody>
+</table>
+<p>Without heavy armor, 2014 Rage gives Advantage on Strength checks and saves. The damage bonus applies to Strength melee weapon attacks. Check thrown attacks and special cases at the table.</p>
+<p><a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Barbarian">2024 Barbarian</a> and <a href="https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game#CriticalHits">Critical Hits</a> govern this calculation. A Strength weapon or unarmed hit during Rage adds 2 at Barbarian levels 1–8, 3 at 9–15 and 4 at 16–20. A critical adds dice only. An absent attack ability, another ability or a miss must never earn this bonus. Resolve subclass riders at the table.</p>
+<h3 id="combat-superiority-2024-assisted">Combat Superiority (2024, assisted)</h3>
+<p><a href="https://www.dndbeyond.com/sources/dnd/phb-2024/character-classes">Player’s Handbook, Fighter</a> and <a href="https://www.dndbeyond.com/sources/dnd/wow/chapter-1-character-classes">Warcraft, Warrior</a>. A Battle Master with Combat Superiority has one shared pool. At Fighter levels 3, 7, 10, 15 and 18 it is respectively 4d8, 5d8, 5d10, 6d10 and 6d12. Either rest restores all spent dice. A paid use costs one die. Only use one maneuver per attack. Resolve the trigger and targets at the table. At level 15, Relentless can substitute a d8 once per turn without using the pool. In 0.1.45 the separate Free d8 choice requires the Relentless grant and turn tracking. Shared turns allow a fresh use on another actor’s turn. A Reaction still needs to be available. A Bonus Action maneuver waits for your turn. Without shared initiative, handle additional turns at the table. Know Your Enemy recovery always costs a regular die.</p>
+<p>On a recorded strike, Precision Attack requires a miss. A hit or critical hit offers learned Disarming Attack, Distracting Strike, Goading Attack, Maneuvering Attack, Menacing Attack, Pushing Attack, Trip Attack and Warcraft Mortal Strike. Sweeping Attack also requires melee. Check the target, reach, size and any additional requirements at the table. These choices share one maneuver per recorded attack, paid or free. Confirm the revised total after Precision with the DM. The dial does not recalculate the hit or apply damage. Pre-attack choices and attacks outside the tracker need table adjudication.</p>
+<p>Know Your Enemy requires its own level 7 grant. Use a Bonus Action on a visible creature within 30 feet. Ask the DM for immunities, resistances and vulnerabilities. Long Rest restores the use. Alternatively spend one available Superiority Die to restore it without spending an action.</p>
+<h3 id="awareness-on-initiative">Awareness on initiative</h3>
+<p><a href="https://www.dndbeyond.com/sources/dnd/efota/the-artificer">Forge of the Artificer, Cartographer</a> grants the d4 to an eligible creature carrying its map. Making the set does not by itself qualify the creator. Confirm the map is still active and held. The creator's death or replacement of the set ends the old maps. Initiative determines order and has no failure trigger for <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes">2024 Bardic Inspiration</a>. Legacy Inspiration has a different trigger.</p>
+<p>Forge Cartographer level 5 Guided Precision protects concentration on Faerie Fire against damage. Incapacitation, replacement and other concentration spells still need review. The protection is attached on cast. Older ongoing effects without that marker still require adjudication.</p>
+<p><a href="https://www.dndbeyond.com/classes/9-barbarian">2014 Barbarian</a> and <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes">2024 Barbarian</a> grant Feral Instinct at Barbarian level 7. A linked qualifying grant adds initiative Advantage, independently of Alert proficiency. <a href="https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game">2024 surprise</a> is a reason to choose Disadvantage. It cancels Advantage. Resolve the different legacy surprise and Rage requirements at the table.</p>
+<p><a href="https://www.dndbeyond.com/sources/dnd/au/chapter-1-character-options#VestigePatron">Published Semblance of Life</a> uses <a href="https://www.dndbeyond.com/sources/dnd/phb-2024/spell-descriptions/#SummonCelestial">the 2024 spirit stat blocks</a>. Use half the Warlock level rounded down, capped at 9. Spending the owner’s action transforms the actor for up to 600 rounds. Depleting the form's temporary HP ends it. Long Rest recovers the use. Do not spend a summoning slot or introduce concentration.</p>
+<h3 id="cunning-strike-and-swashbuckler">Cunning Strike and Swashbuckler</h3>
+<p><a href="https://www.dndbeyond.com/sources/dnd/phb-2024/character-classes-continued">2024 Rogue</a> and <a href="https://www.dndbeyond.com/sources/dnd/wow/chapter-1-character-classes">Warcraft</a> govern the grant checks. Pay once from Sneak Attack before doubling remaining dice on a critical hit. Improved Cunning Strike allows two different effects. Use character proficiency and Dexterity for saves. Panache adds Goad (1) and Awe (3) at Rogue 9. Dashing Strikes adds Invigorate and Parrying Stance (2 each) at 13. Players confirm positioning, target eligibility, rider outcomes and duration.</p>
+<h3 id="reliable-talent--2024-rogue">Reliable Talent · 2024 Rogue</h3>
+<p><a href="https://www.dndbeyond.com/classes/2190883-rogue">2024 Rogue</a> at class level 7 with the explicit grant can choose 10 for a kept 1–9 on a proficient skill check. Keep the original dice visible. Apply the difference once, retaining other modifiers. A save, attack, initiative or half proficiency cannot qualify through this path. Tool checks without recorded training stay at the table.</p>
+<p><a href="https://www.dndbeyond.com/classes/12-rogue">2014 Rogue</a> unlocks this feature at Rogue 11. The shared implementation covers skills with full proficiency or Expertise. Resolve other legacy checks that add proficiency at the table. No grant is inferred from total character level.</p>
+<h3 id="prayer-of-mending--warcraft">Prayer of Mending · Warcraft</h3>
+<p><a href="https://www.dndbeyond.com/sources/dnd/wow/chapter-1-character-classes#spell-wow--prayer-of-mending">Warcraft chapter 1</a> gives the Cleric a one-minute ward without concentration. Damage to the current bearer triggers 1d8 plus the caster's modifier. A level-three cast allows five heals, plus one per higher slot level. Preserve the heal even if no other ally is within 30 feet of the bearer. End on that answer or the final heal. Otherwise the player chooses the next ally at the table.</p>
+<h3 id="warcraft-concentration">Warcraft concentration</h3>
+<p>The <a href="https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary#Concentration">2024 concentration rules</a> and <a href="https://www.dndbeyond.com/sources/dnd/wow/chapter-1-character-classes">Warcraft chapter 1</a> require Regrowth, Blistering Scales and Emerald Blossom to end on loss of concentration. A new concentration cast replaces the previous effect. The player reports the save result after damage. A non-concentration ward, debt or curse survives this change.</p>
+<h3 id="regrowth--final-restoration">Regrowth · final restoration</h3>
+<p><a href="https://www.dndbeyond.com/sources/dnd/wow/chapter-1-character-classes#spell-wow--regrowth">Warcraft Regrowth</a> ends after the running total reaches or passes 24. Apply the full heal subject to the recipient's <a href="https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game#Healing">HP maximum</a>. With 22 restored, another 6 actual HP ends the spell and restores 6. If only 1 HP was missing, record 1 and continue. If none was missing, leave the count unchanged. Undo reverses the latest counter entry.</p>
+<h3 id="time-dilation--warcraft">Time Dilation · Warcraft</h3>
+<p><a href="https://www.dndbeyond.com/sources/dnd/wow/chapter-1-character-classes#spell-wow--time-dilation">Time Dilation</a> is a Reaction to damage. Roll 4d8 for the immediate reduction and a separate 4d8 for the deferred loss. The player applies the reduction at the table. At each target turn end, roll 1d8 capped at the remaining debt. Reopening the tracker must never offer a fresh damage reduction. The target records the announced loss once on their own dial. This reduces current HP directly. Damage resistance, Warding Bond damage transfer and temporary HP absorption do not apply. Reaching zero still changes the character’s state. For <a href="https://www.dndbeyond.com/classes/3-druid">2014 Wild Shape</a>, the Beast has its own HP. The rule carries excess damage across reversion. The dial caps direct loss at the active pool and reverts at zero. The DM adjudicates any remainder. The 2024 form uses the Druid’s own HP.</p>
+<p>When a target disappears from the original encounter, the next confirmed turn end can be recorded manually for Time Dilation and Curse of Agony. That choice persists for the cast. It is a dial policy for tracking table decisions. Leaving a party alone cannot cause a payment or a curse roll.</p>
+<h3 id="college-of-valor--bard-6">College of Valor · Bard 6</h3>
+<p>The <a href="https://www.dndbeyond.com/sources/dnd/phb-2024/character-classes">2024 Player's Handbook</a> allows two attacks on the Bard's turn and one action cantrip in place of one attack. Test both orders, a miss, ordinary Magic, Undo and a fresh turn. An ordinary spell, Bonus Action cantrip or second cantrip cannot use that substitution. Apply the <a href="https://www.dndbeyond.com/sources/dnd/br-2024/creating-a-character#ExtraAttack">multiclass limit</a> by taking the larger attack allowance.</p>
+<h3 id="college-of-valor--bard-14">College of Valor · Bard 14</h3>
+<p><a href="https://roll20.net/compendium/dnd5e/Subclasses%3ACollege%20of%20Valor?expansion=32231">2024 Battle Magic</a> requires a completed Action spell. Test a normal cast and a cantrip substitution. A weapon attack consumes the Bonus Action even on a miss. Exclude unarmed strikes, spent bonuses and stale turns. Unverified casting times do not unlock this attack.</p>
+<h3 id="valor-under-the-original-handbook">Valor under the original handbook</h3>
+<p>The <a href="https://www.dndbeyond.com/classes/1-bard">2014 Bard</a> gains two attacks at Bard 6. Cantrip substitution belongs to the revised feature. For Battle Magic at Bard 14, verify the class that granted the spell. A Wizard Action spell qualifies with the 2024 feature and fails with the original feature. An unknown source never counts as a Bard grant.</p>
+<h3 id="original-artificer-weapon-attacks">Original Artificer weapon attacks</h3>
+<p><a href="https://www.dndbeyond.com/posts/854-artificer-101-a-beginners-guide-to-making-magical">D&amp;D Beyond’s Artificer guide</a> identifies the level-five specialists with Extra Attack. Require the Armorer or Battle Smith grant on the original Artificer class. Check a miss followed by the second attack, then Undo. Do not unlock the revised Steel Defender commands from the original attack grant.</p>
+<p><a href="https://rpg.stackexchange.com/a/172386">Battle Ready in play</a> and <a href="https://www.dndbeyond.com/sources/dnd/efota/the-artificer">Forge of the Artificer</a> distinguish martial weapon proficiency from the Intelligence option. Apply proficiency once to attack rolls. Offer Intelligence for a magic weapon even if it lacks a numerical enhancement. Do not infer a magic weapon merely from the owner's class.</p>
+<h3 id="original-artificer-attunement">Original Artificer attunement</h3>
+<p>Use <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/magic-items">2014 attunement</a> with the <a href="https://dnd5e.wikidot.com/artificer">original class progression</a>. Magic Item Adept, Savant and Master set capacity to four, five and six at Artificer levels 10, 14 and 18 respectively. Select the highest unlocked grant. Do not combine counts or use total character level. The <a href="https://www.dndbeyond.com/posts/2106-whats-new-with-the-artificer-in-eberron-forge-of">Forge revision</a> changes prerequisites. Adjudicate exceptions and curses at the table.</p>
+<h3 id="flash-of-genius-by-edition">Flash of Genius by edition</h3>
+<p>The <a href="https://www.dndbeyond.com/sources/dnd/sac/sage-advice-compendium">2014 timing ruling</a> places the decision after the die and before consequences. Use the <a href="https://dnd5e.wikidot.com/artificer">original Artificer</a> Intelligence modifier as rolled, with a minimum of one use per Long Rest. Initiative is a Dexterity check. Confirm the Reaction is available, particularly when <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/combat">surprised</a>. The <a href="https://www.dndbeyond.com/sources/dnd/efota/the-artificer">Forge feature</a> requires failure and floors the modifier at +1. Do not offer it for initiative. The player confirms failure and eligibility at the table.</p>
+<h3 id="spell-storing-item-level-11">Spell-Storing Item, level 11</h3>
+<p>The <a href="https://dnd5e.wikidot.com/artificer">original Artificer</a> uses <a href="https://www.dndbeyond.com/sources/dnd/sac/sage-advice-compendium">Use an Object</a>. Check level 1–2 and one Action. A <a href="https://rpg.stackexchange.com/questions/174416/does-an-artificers-spell-storing-item-bypass-the-need-for-costly-consumed-mater/176099">consumed component example</a> distinguishes this from <a href="https://www.dndbeyond.com/sources/dnd/efota/the-artificer">Forge</a>. Forge uses a Magic action, allows level 3, excludes consumed materials and locks the item until the start of the user's next turn. Neither edition requires preparation. A use spends one charge, never a slot. The holder handles the effect and concentration. Replacing the spell after a Long Rest resets charges to twice the Intelligence modifier with a minimum of two. Rest alone preserves the stored spell.</p>
+<h3 id="concentration-on-a-stored-spell">Concentration on a stored spell</h3>
+<p>In both versions of Spell-Storing Item, track concentration on the creature using the item. Storing it, handing it over or announcing a holder's next turn must not start concentration for the Artificer. Use <a href="https://www.dndbeyond.com/spells/2619208-web">Web</a> as the one-hour example with an anchored area. Earlier endings, including loss of support for the web, depend on the scene. Clear those in Effects.</p>
+<h3 id="consume-soul">Consume Soul</h3>
+<p><a href="https://www.dndbeyond.com/sources/dnd/wow/chapter-1-character-classes#spell-wow--consume-soul">World of Warcraft, Demon Hunter</a> uses the failed Constitution save and actual Force damage as separate facts. A successful save still allows damage but grants no temporary HP. On failure halve the actual damage, round down and apply the <a href="https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game">temporary HP choice</a>. Neither a preview nor a raw damage roll authorizes a change.</p>
+<p>The pending table choice is a continuation of the paid action. Returning to it grants no additional damage roll or use. Preserve the same Undo boundary and close the choice on the next action or turn.</p>
+<h3 id="guided-prayer">Guided Prayer</h3>
+<p><a href="https://www.dndbeyond.com/sources/dnd/wow/chapter-1-character-classes#spell-wow--guided-prayer">Warcraft, Paladin</a> and <a href="https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary#Bloodied">2024 Bloodied</a>. After recording damage, reject a cast above half of confirmed maximum HP. Track one Reaction and one spell slot. A missing activation field on an older matching spell must not permit a free Reaction. Preview and refusal do not roll healing. Undo restores the payment and HP. The player confirms the damage event, any untracked HP and the next eligible attack. TimedEffects.lean compares sixteen combinations of 31 and 32 maximum HP, four current values and both Reaction states.</p>
+<h3 id="vampiric-blood">Vampiric Blood</h3>
+<p><a href="https://www.dndbeyond.com/sources/dnd/wow/chapter-1-character-classes#spell-wow--vampiric-blood">Warcraft, Death Knight, Blood</a> and <a href="https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game">2024 healing</a>. For the identified concentration spell, apply +10 maximum only, up to ten rounds. Roll one d6 per slot level once on actual healing. End concentration by restoring the ceiling and capping current HP. Health, potion, feature, non-concentration self-healing casts and received heal commits use the active owner clock. The self-heal result for Lay on Hands, Arcane Jolt and Healing elixir shows HP before and after settlement. The table result keeps the rolled or allocated amount. Record the capped gain for sender correction. No roll on preview, temporary HP or maximum changes. A <a href="https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary#ShortRest">standard short rest</a> outlasts this spell, so its completion does not trigger bonus dice.</p>
+<h3 id="wizard-recovery-by-edition">Wizard recovery by edition</h3>
+<p>The <a href="https://www.dndbeyond.com/classes/8-wizard">2014 Wizard</a> uses a daily limit. The <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Wizard">2024 Wizard</a> uses a Long Rest limit. Both require the Short Rest decision and a budget of half the Wizard level rounded up, restricted to expended level 1–5 slots. A <a href="https://www.reddit.com/r/dndnext/comments/10uxinv">player discussion</a> illustrates why the distinction matters when the party skips sleep. Only the table can tell whether a campaign day has passed. Confirm it when reusing the 2014 feature, never from device time.</p>
+<p>Preparation Undo corrects a recording error. It returns the exchange allowance only when it also restores the previous pair. Undoing Arcane Recovery leaves the same rest open for preparation. Reversing the rest itself closes that opportunity.</p>
+<h3 id="forge-battle-smith-arcane-jolt">Forge Battle Smith, Arcane Jolt</h3>
+<p>Combine <a href="https://www.dndbeyond.com/sources/dnd/efota/the-artificer">Forge of the Artificer</a> with <a href="https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game#CriticalHits">2024 critical hits</a>. After the player confirms the qualifying hit, roll 2d6 Force at 9 or 4d6 at 15. Double those dice on a critical hit. Restorative Energy keeps the normal dice. Measure its 30 feet from the target hit. <a href="https://www.reddit.com/r/3d6/comments/1hcr1fg">Players discuss reactions on other turns</a>. Do not equate once per turn with once per round. Use a new observed turn for off-turn hits. This ruling covers the Forge grant. The portable <code>forge.defender</code> rank is the Artificer level. The owner and Defender share one pool equal to the Intelligence modifier (minimum one), refreshed on a Long Rest. A linked sheet must supply the feature and consistent subclass evidence.</p>
+<h3 id="once-per-turn-on-a-hit">Once per turn on a hit</h3>
+<p><a href="https://www.dndbeyond.com/sources/dnd/sae/sage-advice-compendium">Sage Advice</a> confirms that an eligible Sneak Attack can occur on another creature’s turn. In tracked shared initiative each feature has an independent use at the active position in the round. A clock refresh, critical result or a second attack by the Defender cannot create a fresh turn. Player and DM still determine eligibility and handle unrepresented turns.</p>
+<h3 id="restorative-reagents--linked-imports">Restorative Reagents · linked imports</h3>
+<p><a href="https://www.dndbeyond.com/sources/dnd/efota/the-artificer">Forge of the Artificer, Alchemist 9</a> grants a separate <a href="https://www.dndbeyond.com/spells/2619016-lesser-restoration">Lesser Restoration</a> cast. Use INT modifier with a floor of one, refresh on Long Rest and require Alchemist’s Supplies at the table. The linked spell needs an explicit matching class grant and a unique, consistent limited-use record. Missing balances require review. No free cast is inferred from level. A version 2 portable build identifies the grant separately from an ordinary slot cast. It starts with a fresh allowance derived from INT. Use a session backup to recover spent uses. Live provider payloads remain unverified.</p>
+<h3 id="alchemical-savant--forge-edition">Alchemical Savant · Forge edition</h3>
+<p><a href="https://www.dndbeyond.com/sources/dnd/efota/the-artificer">Forge Alchemist 5</a> requires the supplies focus. The player identifies the focus and chooses the roll. Use max(1, INT modifier) on one healing, acid, fire or poison roll for that spell. The bonus stays flat on a <a href="https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game#CriticalHits">critical hit</a>. Do not add it to attack rolls, temporary HP or fixed values.</p>
+<p>Local play tracks the choice while the cast is open. Connected direct rolls and attack drafts include the chosen bonus in the result. A new qualifying roll can use the bonus if it remains available. Reusing an existing group result does not create another roll. Delayed triggers need table bookkeeping. The player confirms that the grant permits the supplies focus. The dial does not grant a spell or authorize a focus from a damage type. A generic name-only spell has no typed roll to adjust. The earlier Artificer edition is outside this grant.</p>
+<h3 id="melfs-acid-arrow--2024">Melf’s Acid Arrow · 2024</h3>
+<p>For the <a href="https://www.dndbeyond.com/spells/2619032-melfs-acid-arrow">2024 spell</a>, let L be the slot level, from 2 to 9. Use (L + 2)d4 initially and Ld4 at the end of the target’s next turn. On a miss, halve the first total, round down, and skip the second roll. A <a href="https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game#CriticalHits">critical hit</a> doubles the attack dice. The later event has its own roll. Treating that roll separately follows the <a href="https://rpg.stackexchange.com/questions/110569/do-you-double-the-delayed-damage-for-melfs-acid-arrow-after-a-critical-hit">table interpretation</a> of attack damage. The spell has no special critical-hit clause.</p>
+<p>A Forge Alchemist who uses the supplies can apply Savant once before halving or save it for the later roll on a hit. The player supplies the attack outcome and confirms the target's turn end. The dial does not track monster HP or automatically deliver either damage event.</p>
+<h3 id="monk-saves-at-level-14">Monk saves at level 14</h3>
+<p><a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes#DiamondSoul">Diamond Soul</a> and <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Monk">Disciplined Survivor</a> grant proficiency on all saving throws. The player declares a failed save, chooses a die and spends a single point. Preserve the save modifier. There is no Fighter bonus. Both versions use the rest rules for the same pool as other techniques. Check the original Ki meditation requirement before confirming recovery. Local <strong>Saves</strong> and DM requests cover the six ability saves rolled on the dial. Handle other saving throws at the table.</p>
+<h3 id="indomitable--fighter-saves">Indomitable · Fighter saves</h3>
+<p>The <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes#Fighter">2014 Fighter</a> and <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Fighter">2024 Fighter</a> gain one use at Fighter 9, two at 13 and three at 17. Recover on a Long Rest. Only the revised grant adds the Fighter level. The player declares a failed save. Use the replacement result and preserve other modifiers.</p>
+<p>With two dice, choose one die to replace, then apply Advantage or Disadvantage to the pair. See the <a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/using-ability-scores#AdvantageandDisadvantage">original</a> and <a href="https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game#AdvantageDisadvantage">revised</a> reroll rules and a <a href="https://www.reddit.com/r/onednd/comments/1ofqsbh">player question</a>. Local Saves and DM requests support one use on a dial roll. Resolve additional rerolls or physical dice with the DM and record the spend in Actions.</p>
+<h3 id="indomitable-might--local-rolls">Indomitable Might · local rolls</h3>
+<p>Roll normally from <strong>Checks</strong>. If the total is below your Strength score, tap <strong>Indomitable Might</strong> to use that score. Tap <strong>Undo</strong> to get the original total back without rerolling. For example, with Strength 20 an Athletics total of 14 becomes 20. The modifier is already accounted for.</p>
+<p>This level 18 feature follows the ability used for the check. It works with Strength-based Athletics and with Stealth switched to Strength through Primal Knowledge. It does not change attack rolls. The <a href="https://www.dndbeyond.com/classes/9-barbarian">2014 feature</a> covers checks. The <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Barbarian">2024 feature</a> also works under <strong>Saves → Strength</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Choose after rolling</th>
+<th>Tell the table or undo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="screens/guide/mightChoice.png" alt="Athletics total 14" /></td>
+<td><img src="screens/guide/mightApplied.png" alt="Strength total 20" /></td>
+</tr>
+</tbody>
+</table>
+<h3 id="damage-resistance--local-health-entry">Damage resistance · local Health entry</h3>
+<p><a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes#Barbarian">2014 Rage</a> and <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes#Barbarian">2024 Rage</a> offer physical resistance while the supported Rage is active without heavy armor. A <a href="https://www.dndbeyond.com/sources/dnd/efota/the-artificer">Forge Alchemist</a> needs the Chemical Mastery grant and Artificer level 15 for acid and poison. The player confirms the damage type. Apply <a href="https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game#DamageandHealing">save adjustments before resistance</a>, halve once even with Warding Bond, then absorb with temporary HP. Use damage taken for the concentration check. Handle vulnerability, mixed damage components and untyped incoming spells at the table. The Poisoned immunity hint does not remove a condition automatically.</p>
+<h3 id="conjured-cauldron--cast-cost">Conjured Cauldron · cast cost</h3>
+<p><a href="https://www.dndbeyond.com/sources/dnd/efota/the-artificer">Forge Alchemist</a> at level 15 gets a separate Intelligence cast with Alchemist’s Supplies. A linked record needs the feature, matching spell and one Long Rest use. Portable v2 uses forge.cauldron, classLevel and ability 4 without live counters. The <a href="https://www.dndbeyond.com/spells/2618841-tashas-bubbling-cauldron">ordinary spell</a> retains its own slot and ladle requirement. Players confirm placement and potion type at the table. The <a href="https://www.dndbeyond.com/posts/1837-tashas-bubbling-cauldron-brew-up-your-favorite">2024 spell spotlight</a> distinguishes the pot’s duration from the life of each drawn potion. The batch begins with max(1, casting modifier) doses. The drawer pays the Bonus Action. Ally draws are reports. Expiry clears undrawn doses only. Consumption reduces the outstanding tally. Recasting resets both counts. The dial leaves potion effects, physical reach and individual custody to the table.</p>
+<h3 id="alchemical-eruption">Alchemical Eruption</h3>
+<p>The published <a href="https://www.dndbeyond.com/sources/dnd/efota/the-artificer">Forge Alchemist</a> Chemical Mastery grant requires Artificer level 15. Use the published damage types (Acid, Fire, Poison). Necrotic appeared in playtest material and is excluded. On the caster’s turn one qualifying target can take an additional 2d8 Force. This optional roll spends no slot or action. The player confirms the spell source, actual damage, type and target. The result is reported at the table. No recipient HP is inferred.</p>
+<h3 id="cunning-action">Cunning Action</h3>
+<p><a href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes">2014 Rogue</a> and <a href="https://www.dndbeyond.com/sources/dnd/br-2024/character-classes">2024 Rogue</a> both unlock these Bonus Action choices at Rogue level 2. Dash and Disengage leave movement on the map. Hide uses the ordinary Dexterity (Stealth) check. Only the <a href="https://www.dndbeyond.com/sources/dnd/br-2024/rules-glossary#HideAction">2024 Hide action</a> gets a DC 15 reminder. The DM adjudicates sight lines, cover and discovery. No automatic Invisible condition, Advantage or Sneak Attack follows a roll.</p>
+<h3 id="goblin--nimble-escape">Goblin · Nimble Escape</h3>
+<p>The <a href="https://www.dndbeyond.com/posts/1248-exploring-the-new-goblin-hobgoblin-and-kobold">D&amp;D Beyond Goblin overview</a> and <a href="https://dnd5e.wikidot.com/lineage%3Agoblin-mpmm">Monsters of the Multiverse trait reference</a> support Disengage and Hide. The species grant alone establishes neither Dash nor the table’s edition of Hide. Display a neutral Stealth prompt. A <a href="https://www.reddit.com/r/DND5EBuilds/comments/m6qcjv">player question on overlap</a> motivates one shared control when a Rogue has both grants.</p>
+<h3 id="fury-of-the-small--proficiency-based-grant">Fury of the Small · proficiency-based grant</h3>
+<p><a href="https://www.dndbeyond.com/posts/1248-exploring-the-new-goblin-hobgoblin-and-kobold">Monsters of the Multiverse</a> uses proficiency for both damage and uses per Long Rest. The <a href="https://dnd5e.wikidot.com/lineage%3Agoblin-mpmm">species entry</a> limits uses per turn. <a href="https://www.dndbeyond.com/sources/dnd/sae/sage-advice-compendium">Sage Advice</a> illustrates this distinction for Sneak Attack. A new creature’s turn can provide a new opportunity in the same round. The two abilities spend separately. Check size, damage source and the actual turn at the table. The earlier once-per-rest grant does not use this calculation.</p></article>
+    <aside class="contents" aria-label="Section navigation">
+    <details open>
+      <summary>On this page</summary>
+      <nav aria-label="Page contents"><ul>
+<li><a href="#which-dd-rules-does-my-dial-use" id="toc-which-dd-rules-does-my-dial-use">Which D&amp;D rules does my dial use?</a>
+<ul>
+<li><a href="#preparing-spells-from-a-local-character--0145" id="toc-preparing-spells-from-a-local-character--0145">Preparing spells from a local character · 0.1.45</a>
+<ul>
+<li><a href="#sending-innervate" id="toc-sending-innervate">Sending Innervate</a></li>
+<li><a href="#reading-a-ritual-from-a-local-spellbook" id="toc-reading-a-ritual-from-a-local-spellbook">Reading a ritual from a local spellbook</a></li>
+</ul></li>
+<li><a href="#ongoing-spells-and-rituals" id="toc-ongoing-spells-and-rituals">Ongoing spells and rituals</a></li>
+<li><a href="#when-does-an-effect-end" id="toc-when-does-an-effect-end">When does an effect end?</a></li>
+<li><a href="#character-features-in-the-development-build" id="toc-character-features-in-the-development-build">Character features in the development build</a>
+<ul>
+<li><a href="#choose-a-beast-and-attack" id="toc-choose-a-beast-and-attack">Choose a Beast and attack</a></li>
+<li><a href="#wild-shape-in-portable-builds" id="toc-wild-shape-in-portable-builds">Wild Shape in portable builds</a></li>
+<li><a href="#cast-in-beast-form-as-a-2024-moon-druid" id="toc-cast-in-beast-form-as-a-2024-moon-druid">Cast in Beast form as a 2024 Moon Druid</a></li>
+<li><a href="#cast-at-druid-level-18" id="toc-cast-at-druid-level-18">Cast at Druid level 18</a></li>
+<li><a href="#wild-shape-at-druid-level-20" id="toc-wild-shape-at-druid-level-20">Wild Shape at Druid level 20</a></li>
+</ul></li>
+<li><a href="#what-does-an-ability-spend" id="toc-what-does-an-ability-spend">What does an ability spend?</a>
+<ul>
+<li><a href="#summoning-a-familiar-2024" id="toc-summoning-a-familiar-2024">Summoning a familiar (2024)</a></li>
+</ul></li>
+<li><a href="#when-can-i-change-my-spells" id="toc-when-can-i-change-my-spells">When can I change my spells?</a></li>
+<li><a href="#what-happens-when-i-use-a-feature" id="toc-what-happens-when-i-use-a-feature">What happens when I use a feature?</a></li>
+<li><a href="#rulebooks-and-expansions" id="toc-rulebooks-and-expansions">Rulebooks and expansions</a></li>
+<li><a href="#which-spells-have-their-own-rules" id="toc-which-spells-have-their-own-rules">Which spells have their own rules?</a></li>
+<li><a href="#published-supplements-and-class-versions" id="toc-published-supplements-and-class-versions">Published supplements and class versions</a>
+<ul>
+<li><a href="#homunculus-servant-forge" id="toc-homunculus-servant-forge">Homunculus Servant (Forge)</a></li>
+<li><a href="#explosive-cannon-forge" id="toc-explosive-cannon-forge">Explosive Cannon (Forge)</a></li>
+<li><a href="#barbarian-rage" id="toc-barbarian-rage">Barbarian Rage</a></li>
+<li><a href="#combat-superiority-2024-assisted" id="toc-combat-superiority-2024-assisted">Combat Superiority (2024, assisted)</a></li>
+<li><a href="#awareness-on-initiative" id="toc-awareness-on-initiative">Awareness on initiative</a></li>
+<li><a href="#cunning-strike-and-swashbuckler" id="toc-cunning-strike-and-swashbuckler">Cunning Strike and Swashbuckler</a></li>
+<li><a href="#reliable-talent--2024-rogue" id="toc-reliable-talent--2024-rogue">Reliable Talent · 2024 Rogue</a></li>
+<li><a href="#prayer-of-mending--warcraft" id="toc-prayer-of-mending--warcraft">Prayer of Mending · Warcraft</a></li>
+<li><a href="#warcraft-concentration" id="toc-warcraft-concentration">Warcraft concentration</a></li>
+<li><a href="#regrowth--final-restoration" id="toc-regrowth--final-restoration">Regrowth · final restoration</a></li>
+<li><a href="#time-dilation--warcraft" id="toc-time-dilation--warcraft">Time Dilation · Warcraft</a></li>
+<li><a href="#college-of-valor--bard-6" id="toc-college-of-valor--bard-6">College of Valor · Bard 6</a></li>
+<li><a href="#college-of-valor--bard-14" id="toc-college-of-valor--bard-14">College of Valor · Bard 14</a></li>
+<li><a href="#valor-under-the-original-handbook" id="toc-valor-under-the-original-handbook">Valor under the original handbook</a></li>
+<li><a href="#original-artificer-weapon-attacks" id="toc-original-artificer-weapon-attacks">Original Artificer weapon attacks</a></li>
+<li><a href="#original-artificer-attunement" id="toc-original-artificer-attunement">Original Artificer attunement</a></li>
+<li><a href="#flash-of-genius-by-edition" id="toc-flash-of-genius-by-edition">Flash of Genius by edition</a></li>
+<li><a href="#spell-storing-item-level-11" id="toc-spell-storing-item-level-11">Spell-Storing Item, level 11</a></li>
+<li><a href="#concentration-on-a-stored-spell" id="toc-concentration-on-a-stored-spell">Concentration on a stored spell</a></li>
+<li><a href="#consume-soul" id="toc-consume-soul">Consume Soul</a></li>
+<li><a href="#guided-prayer" id="toc-guided-prayer">Guided Prayer</a></li>
+<li><a href="#vampiric-blood" id="toc-vampiric-blood">Vampiric Blood</a></li>
+<li><a href="#wizard-recovery-by-edition" id="toc-wizard-recovery-by-edition">Wizard recovery by edition</a></li>
+<li><a href="#forge-battle-smith-arcane-jolt" id="toc-forge-battle-smith-arcane-jolt">Forge Battle Smith, Arcane Jolt</a></li>
+<li><a href="#once-per-turn-on-a-hit" id="toc-once-per-turn-on-a-hit">Once per turn on a hit</a></li>
+<li><a href="#restorative-reagents--linked-imports" id="toc-restorative-reagents--linked-imports">Restorative Reagents · linked imports</a></li>
+<li><a href="#alchemical-savant--forge-edition" id="toc-alchemical-savant--forge-edition">Alchemical Savant · Forge edition</a></li>
+<li><a href="#melfs-acid-arrow--2024" id="toc-melfs-acid-arrow--2024">Melf’s Acid Arrow · 2024</a></li>
+<li><a href="#monk-saves-at-level-14" id="toc-monk-saves-at-level-14">Monk saves at level 14</a></li>
+<li><a href="#indomitable--fighter-saves" id="toc-indomitable--fighter-saves">Indomitable · Fighter saves</a></li>
+<li><a href="#indomitable-might--local-rolls" id="toc-indomitable-might--local-rolls">Indomitable Might · local rolls</a></li>
+<li><a href="#damage-resistance--local-health-entry" id="toc-damage-resistance--local-health-entry">Damage resistance · local Health entry</a></li>
+<li><a href="#conjured-cauldron--cast-cost" id="toc-conjured-cauldron--cast-cost">Conjured Cauldron · cast cost</a></li>
+<li><a href="#alchemical-eruption" id="toc-alchemical-eruption">Alchemical Eruption</a></li>
+<li><a href="#cunning-action" id="toc-cunning-action">Cunning Action</a></li>
+<li><a href="#goblin--nimble-escape" id="toc-goblin--nimble-escape">Goblin · Nimble Escape</a></li>
+<li><a href="#fury-of-the-small--proficiency-based-grant" id="toc-fury-of-the-small--proficiency-based-grant">Fury of the Small · proficiency-based grant</a></li>
+</ul></li>
+</ul></li>
+</ul></nav>
+    </details>
+    <script>
+      if (window.matchMedia('(max-width: 58rem)').matches) {
+        document.currentScript.previousElementSibling.open = false;
+      }
+    </script>
+  </aside>
+  </div>
+</main>
+  <script>
+    // Keep dialogue audible when moving between stories.
+    const stories = document.querySelectorAll(".film video");
+    for (const story of stories) {
+      story.addEventListener("play", () => {
+        for (const other of stories) if (story !== other) other.pause();
+      });
+    }
+  </script>
+  <footer class="colophon">
+    <div class="colophon-inner">
+      <a class="footer-brand" href="../../index.html">Questwheel</a>
+      <div><a href="../../index.html#hardware">Hardware &amp; ports</a><a href="https://github.com/colombod/questwheel/issues/new/?template=player-feature.yml">Request a feature</a><a href="https://github.com/colombod/questwheel/releases">Releases</a><a href="https://github.com/colombod/questwheel">Questwheel on GitHub</a></div>
+    </div>
+    <p class="independence">Questwheel is an independent fan project. It is not affiliated with or endorsed by Wizards of the Coast.</p>
+  </footer>
+</body>
+</html>
