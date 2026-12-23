@@ -571,13 +571,13 @@ export function characterProblem(file, modifierKeys) {
       }
       if (object(p) && ("savant" in p || "chemical" in p)) return false;
       if (!object(p) || typeof p.grant!=="string" || !/^phb(14|24)\.(rogue|monk|barbarian)$/.test(p.grant) ||
-          !integer(p.level,p.rage===true || p.sneakAttack?1:2,file.level) || ["evasion","reliable","feral","danger","cunningAction","might"].some(k=>k in p && p[k]!==true)) return false;
+          !integer(p.level,p.rage===true || p.sneakAttack?1:2,file.level) || ["uncannyDodge","evasion","reliable","feral","danger","cunningAction","might"].some(k=>k in p && p[k]!==true)) return false;
       const cls=p.grant.split(".")[1];
       if ("persistentRage" in p && (p.persistentRage!==true || p.rage!==true || p.level<15)) return false;
       if (("rage" in p || "heavyArmor" in p) && (p.rage!==true || cls!=="barbarian" ||
           typeof p.heavyArmor!=="boolean" || (p.level===1 && Object.keys(p).length!==4))) return false;
       total+=p.level;
-      if (passives.has(cls) || total>file.level || (p.cunningAction && p.level<2) || !(p.sneakAttack || p.evasion || p.reliable || p.feral || p.danger || p.cunningAction || p.rage || p.might) || (p.cunningAction && cls!=="rogue") ||
+      if (passives.has(cls) || total>file.level || (p.cunningAction && p.level<2) || (p.uncannyDodge && (cls!=="rogue" || p.level<5)) || !(p.uncannyDodge || p.sneakAttack || p.evasion || p.reliable || p.feral || p.danger || p.cunningAction || p.rage || p.might) || (p.cunningAction && cls!=="rogue") ||
           (p.might && (cls!=="barbarian" || p.level<18)) || (p.level<7 && (p.evasion || p.feral || p.reliable)) || (p.danger && cls!=="barbarian") ||
           (p.evasion && cls==="barbarian") || (p.feral && cls!=="barbarian") ||
           (p.reliable && (cls!=="rogue" || (p.grant==="phb14.rogue" && p.level<11)))) return false;
