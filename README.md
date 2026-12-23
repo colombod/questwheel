@@ -1,8 +1,8 @@
 # Questwheel
 
-**Current release for players and DMs · 0.1.43.** Player releases begin at 0.1.26.
+**Current release for players and DMs · 0.1.45.** Player releases begin at 0.1.26.
 
-Bring your D&D character to the dial. Prepare spells, roll checks and join your friends by the host’s dial code.
+Bring your D&D character to the dial. Track companions, prepare spells, roll checks and join your friends by the host’s dial code.
 
 One firmware includes both player and DM modes. On the dial, choose **Create as DM** to host the table, collect initiative and request a player’s Dexterity save. A player-founded table can instead approve a guest DM. No separate DM download or laptop is required.
 

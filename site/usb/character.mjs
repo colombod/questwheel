@@ -25,7 +25,7 @@ upload.onchange = async () => {
   if (!attachment) return;
   const status = el("open-status");
   try {
-    if (attachment.size > 16384) throw Error(t("Choose a version 1 Questwheel character file."));
+    if (attachment.size > 16384) throw Error(t("Choose a version 1 or 2 Questwheel character file."));
     const file = JSON.parse(await attachment.text());
     const problem = characterProblem(file, modifierKeys);
     if (problem) throw Error(t(problem));
@@ -35,7 +35,7 @@ upload.onchange = async () => {
     status.textContent = attachment.name;
     el("save-status").textContent = "";
   } catch (error) {
-    status.textContent = error instanceof SyntaxError ? t("Choose a version 1 Questwheel character file.") : error.message;
+    status.textContent = error instanceof SyntaxError ? t("Choose a version 1 or 2 Questwheel character file.") : error.message;
   }
 };
 form.addEventListener("invalid", event => {
