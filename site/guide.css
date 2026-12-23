@@ -282,7 +282,7 @@ a:hover { color: #e5fff7; }
   .reading table { font-size:.92rem; }
   /* Pair each step with its screen when round displays would shrink
      to unreadable thumbnails. Scope this to single-row sequences. */
-  .reading table:has(img:is([src$="party-savecall.png"],[src$="party-six.png"],[src$="party-rolled.png"],[src$="party-spell-picked.png"],[src$="guest-host.png"],[src$="guest-waiting.png"],[src$="defender-hp.png"],[src$="defender-repair.png"],[src$="smith-shield.png"])) {
+  .reading table:has(img:is([src$="focusChoice.png"],[src$="kiReady.png"],[src$="indReady.png"],[src$="surgeReady.png"],[src$="originalCommand.png"],[src$="originalPaid.png"],[src$="oldJolt.png"],[src$="joltList15.png"],[src$="order-next.png"],[src$="nature-cost.png"],[src$="evergreen-roll.png"],[src$="beast-both.png"],[src$="model-ready.png"],[src$="model-change.png"],[src$="reduce-targets.png"],[src$="twin-legacy.png"],[src$="misty-bonus.png"],[src$="stride-select.png"],[src$="blade-normal.png"],[src$="rapier-str.png"],[src$="critical-18.png"],[src$="champion-next.png"],[src$="human-rest.png"],[src$="heroic-pool.png"],[src$="heroic-ready.png"],[src$="lightning-deflect.png"],[src$="dash-defense.png"],[src$="flurry-modes.png"],[src$="patient-defense.png"],[src$="brew-time.png"],[src$="party-savecall.png"],[src$="party-six.png"],[src$="party-rolled.png"],[src$="party-spell-picked.png"],[src$="guest-host.png"],[src$="guest-waiting.png"],[src$="defender-hp.png"],[src$="defender-repair.png"],[src$="smith-shield.png"],[src$="ritual-book.png"],[src$="wizard-study-slots.png"])) {
     display:grid; grid-template-columns: minmax(5rem,1fr) minmax(0,2fr);
     & :is(thead,tbody,tr) { display:contents; }
     & th { grid-column:1; align-content:center; }

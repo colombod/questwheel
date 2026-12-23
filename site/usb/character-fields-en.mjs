@@ -39,6 +39,7 @@ function characterFields(fieldsRoot,file){
    let id=original.id;
    if(key==='resources' && !id){do{id=crypto.getRandomValues(new Uint16Array(1))[0]}while(!id||reserved.has(id));reserved.add(id);}
    readers.set(row,()=>{const next={...original};columns.forEach(([k,t,min],i)=>next[k]=min===undefined?fields[i].value.trim():fields[i].valueAsNumber);
+    if(key==='attacks' && next.weaponKind==='unarmed' && /^[0-9]+$/.test(next.damage))next.damage=Number(next.damage);
     if(key==='resources')next.id=id;return next;});
   }
   group.append(btn("Add row",()=>add()));
